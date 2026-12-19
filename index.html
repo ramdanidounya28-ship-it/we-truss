@@ -825,13 +825,7 @@ svg,.ring,.truss-ic,.brand-big{filter:none !important}
 .new-ev-cta > span{font-size:22px}
 .new-ev-cta .btn{margin-left:auto;padding:12px 20px;font-size:15px}
 .dash-blocks.one{grid-template-columns:minmax(0,560px)}
-.doc-blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;align-items:start;margin-top:8px}
-.doc-block{padding:14px}
-.doc-block-hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.doc-block-hd b{flex:1;display:flex;flex-direction:column;font-size:15px;line-height:1.25}
-.doc-block-hd small{color:var(--muted);font-weight:500;font-size:12.5px}
-.doc-block .doc-row{flex-wrap:wrap}
-@media (max-width:560px){ .doc-blocks{grid-template-columns:1fr} .new-ev-cta{flex-wrap:wrap} .new-ev-cta .btn{margin-left:0;width:100%} }
+@media (max-width:560px){ .new-ev-cta{flex-wrap:wrap} .new-ev-cta .btn{margin-left:0;width:100%} }
 
 /* ---------- Availability ---------- */
 .pill.last{color:var(--accent);border-color:rgba(242,169,126,.45);background:var(--accent-soft) !important}
@@ -1025,7 +1019,76 @@ select.field{appearance:auto}
 .c-sign > div{border-top:1px solid #bfae98;padding-top:8px;font-size:13px}
 .c-sign .sig{font:italic 24px Georgia,'Times New Roman',serif;color:#2a3d8f;min-height:34px}
 .c-sign small{display:block;color:#7a6a58}
-@media (max-width:560px){ .doc-row{flex-wrap:wrap} .doc-r{width:100%;justify-content:flex-start} .contract{padding:18px} .contract dl{grid-template-columns:1fr} .contract dt{margin-top:6px} .c-sign{grid-template-columns:1fr} }
+/* event page: readiness + To do + 3 tabs */
+.ev-ready{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ev-ready-tx > b{display:flex;align-items:center;gap:6px;font-size:15px;margin-bottom:8px}
+.ev-stat{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.ev-stat > span{display:inline-flex;align-items:center;gap:6px}
+.ev-stat b{color:var(--text);font-size:16px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.dot.ok{background:var(--acid)} .dot.wait{background:var(--amber)} .dot.bad{background:var(--red)}
+.ev-todo{margin:20px 0 4px}
+details.todo-box > summary{list-style:none;cursor:pointer;margin-bottom:0}
+details.todo-box > summary::-webkit-details-marker{display:none}
+details.todo-box[open] > summary{margin-bottom:10px}
+.todo-sum{flex:1;color:var(--muted);font-size:13px}
+details.todo-box:not([open]) .doc-chev{transform:rotate(-90deg)}
+.sub-h{display:flex;align-items:center;gap:6px;margin:26px 0 10px;font:700 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.info-tip{position:relative;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--line2);color:var(--muted);font:700 10px/1 var(--sans);font-style:normal;text-transform:none;letter-spacing:0;cursor:help;flex:none;vertical-align:middle}
+.info-bubble{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:230px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2);color:var(--text);font:500 12.5px/1.45 var(--sans);text-align:left;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+.info-tip:hover .info-bubble,.info-tip:focus .info-bubble{opacity:1}
+/* Documents: To do box, one section per event, clear rows */
+.todo-box{margin:18px 0 6px;padding:18px 20px;border:1px solid rgba(242,200,109,.35);border-radius:18px;background:linear-gradient(180deg,rgba(242,200,109,.07),rgba(242,200,109,.02))}
+.todo-box.done{border-color:rgba(120,200,150,.3);background:rgba(120,200,150,.05)}
+.todo-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.todo-hd > b{font:800 13px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.todo-box.done .todo-hd > b{color:var(--acid)}
+.todo-new{font-size:13px;color:var(--muted)}
+.todo-line{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.todo-line .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--amber)}
+.todo-line .dot.off{background:var(--dim)}
+.todo-line > b{font-size:20px;min-width:26px}
+.todo-l{flex:1;display:flex;flex-direction:column}
+.todo-l small{color:var(--muted);font-size:13px}
+.todo-ok{margin:0;color:var(--muted)}
+.doc-tools{margin:22px 0 14px}
+.doc-tools-r{display:flex;gap:8px;flex-wrap:wrap}
+.doc-ev{border:1px solid var(--line2);border-radius:18px;background:var(--panel);margin-bottom:16px;overflow:hidden}
+.doc-ev-hd{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;list-style:none;border-bottom:1px solid var(--line)}
+.doc-ev-hd::-webkit-details-marker{display:none}
+.doc-ev:not([open]) .doc-ev-hd{border-bottom:0}
+.doc-ev-hd .dateblock{width:52px;padding:4px 0}
+.doc-ev-hd .dateblock .d{font-size:20px}
+.doc-ev-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.doc-ev-tx b{font:800 18px/1.2 var(--head)}
+.doc-ev-tx small{color:var(--muted);font-size:13px;margin-top:2px}
+.doc-ev-sum{display:flex;align-items:center;gap:10px}
+.doc-ev-n{display:grid;place-items:center;min-width:28px;height:28px;border-radius:999px;background:var(--inset);border:1px solid var(--line2);font-size:12px;color:var(--muted)}
+.doc-chev{color:var(--muted);transition:transform .2s}
+.doc-ev:not([open]) .doc-chev{transform:rotate(-90deg)}
+.doc-sub{padding:14px 18px 16px}
+.doc-sub + .doc-sub{border-top:1px dashed var(--line)}
+.doc-sub h4{margin:0 0 10px;font:700 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.doc-list{gap:8px}
+.doc-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--inset);border-color:var(--line);padding:12px 14px}
+.doc-row.todo{border-color:rgba(242,200,109,.45);box-shadow:inset 3px 0 0 var(--amber)}
+.doc-ic{height:44px}
+.doc-st{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.doc-act{display:flex;align-items:center;gap:14px;justify-content:flex-end;min-width:96px}
+.doc-act .linkbtn{color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.doc-act .linkbtn:hover{color:var(--text)}
+.doc-empty{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px dashed var(--line2);border-radius:14px;color:var(--muted);font-size:14px}
+.doc-empty .linkbtn{cursor:pointer}
+@media (max-width:760px){
+  .doc-row{grid-template-columns:40px minmax(0,1fr)}
+  .doc-st{grid-column:2;justify-content:flex-start}
+  .doc-act{grid-column:1 / -1;justify-content:flex-end}
+  .doc-ev-hd{padding:14px;gap:10px}
+  .doc-ev-hd .dateblock{display:none}
+  .doc-ev-sum .pill{display:none}
+  .doc-sub{padding:12px 14px 14px}
+}
+@media (max-width:560px){ .contract{padding:18px} .contract dl{grid-template-columns:1fr} .contract dt{margin-top:6px} .c-sign{grid-template-columns:1fr} }
 @media (max-width:1100px){ .me-tx{display:none} .me{padding:3px} }   /* room for the 4th app tab */
 @media (max-width:440px){ .apptabs{gap:0} .apptabs button{padding:8px 4px;font-size:12.5px} }
 @media print{
@@ -1741,6 +1804,7 @@ const TR_ROWS = [
 ['Start for free — no credit card needed. More plans are on the way.','Start gratis — geen creditcard nodig. Meer abonnementen volgen.','Commencez gratuitement — sans carte bancaire. D’autres formules arrivent.','Starte kostenlos — keine Kreditkarte nötig. Weitere Abos folgen.'],
 ['Available now','Nu beschikbaar','Disponible','Jetzt verfügbar'],['Coming soon','Binnenkort','Bientôt','Demnächst'],['forever','voor altijd','pour toujours','für immer'],
 ['Our Shop','Onze shop','Notre boutique','Unser Shop'],['Categories','Categorieën','Catégories','Kategorien'],['Clothing','Kleding','Vêtements','Kleidung'],['Headwear','Hoofddeksels','Couvre-chefs','Kopfbedeckungen'],['Drinkware','Drinkflessen','Gourdes & tasses','Trinkflaschen'],['Bags','Tassen','Sacs','Taschen'],['Stickers','Stickers','Autocollants','Sticker'],['Crew gear','Crew gear','Équipement crew','Crew-Ausrüstung'],['we.TRUSS shop','we.TRUSS shop','Boutique we.TRUSS','we.TRUSS Shop'],['Clothing, bottles, stickers and bags for the people who make events happen.','Kleding, drinkflessen, stickers en tassen voor de mensen die events mogelijk maken.','Vêtements, gourdes, autocollants et sacs pour celles et ceux qui font vivre les événements.','Kleidung, Flaschen, Sticker und Taschen für die Menschen, die Events möglich machen.'],
+['To do','Te doen','À faire','Zu erledigen'],['Show','Tonen','Afficher','Anzeigen'],['Files','Bestanden','Fichiers','Dateien'],['Updates','Updates','Mises à jour','Updates'],['Sent updates','Verstuurde updates','Mises à jour envoyées','Gesendete Updates'],['Contract drafts ready to send','Contractontwerpen klaar om te versturen','Projets de contrat prêts à envoyer','Vertragsentwürfe bereit zum Versenden'],['Check them and send them for signature.','Controleer ze en verstuur ze ter ondertekening.','Vérifiez-les et envoyez-les pour signature.','Prüfe sie und schicke sie zur Unterschrift.'],['Waiting for the other side to sign','Wacht op ondertekening door de andere partij','En attente de signature de l’autre partie','Wartet auf Unterschrift der anderen Seite'],['Send a reminder if it takes too long.','Stuur een herinnering als het te lang duurt.','Envoyez un rappel si cela prend trop de temps.','Schick eine Erinnerung, wenn es zu lange dauert.'],['Contracts to sign','Te ondertekenen contracten','Contrats à signer','Zu unterschreibende Verträge'],['Read them and sign with one click.','Lees ze en onderteken met één klik.','Lisez-les et signez en un clic.','Lies sie und unterschreibe mit einem Klick.'],['New files shared with you','Nieuwe bestanden gedeeld met jou','Nouveaux fichiers partagés avec vous','Neue Dateien, die mit dir geteilt wurden'],['✓ All done — nothing needs your attention right now.','✓ Alles in orde — er is nu niets te doen.','✓ Tout est fait — rien ne demande votre attention pour l’instant.','✓ Alles erledigt — gerade ist nichts zu tun.'],['✓ All done — everyone has confirmed.','✓ Alles in orde — iedereen heeft bevestigd.','✓ Tout est fait — tout le monde a confirmé.','✓ Alles erledigt — alle haben bestätigt.'],['No contracts yet.','Nog geen contracten.','Pas encore de contrats.','Noch keine Verträge.'],['＋ Create contracts','＋ Contracten opstellen','＋ Créer des contrats','＋ Verträge erstellen'],['No contract yet — Jonas will send it here.','Nog geen contract — Jonas stuurt het hierheen.','Pas encore de contrat — Jonas l’enverra ici.','Noch kein Vertrag — Jonas schickt ihn hierher.'],['No files yet.','Nog geen bestanden.','Pas encore de fichiers.','Noch keine Dateien.'],['⬆ Upload a file','⬆ Bestand uploaden','⬆ Téléverser un fichier','⬆ Datei hochladen'],['🔒 Private files','🔒 Privébestanden','🔒 Fichiers privés','🔒 Private Dateien'],['Not linked to an event · only you can see them','Niet gekoppeld aan een evenement · alleen jij ziet ze','Non liés à un événement · vous seul les voyez','Keinem Event zugeordnet · nur du siehst sie'],['Who still needs to confirm, most urgent first','Wie nog moet bevestigen, dringendste eerst','Qui doit encore confirmer, le plus urgent d’abord','Wer noch bestätigen muss, Dringendstes zuerst'],['Something changed? Write it here and choose who it affects — only they get notified.','Is er iets veranderd? Schrijf het hier en kies wie het aangaat — alleen zij krijgen een melding.','Quelque chose a changé ? Écrivez-le ici et choisissez qui est concerné — eux seuls sont prévenus.','Hat sich etwas geändert? Schreib es hier und wähle, wen es betrifft — nur diese Personen werden benachrichtigt.'],['No updates sent yet. Write your first one above.','Nog geen updates verstuurd. Schrijf je eerste hierboven.','Aucune mise à jour envoyée. Écrivez la première ci-dessus.','Noch keine Updates gesendet. Schreib dein erstes oben.'],['Readiness = how many of the people involved have confirmed everything. 100% means everyone confirmed.','Gereedheid = hoeveel betrokkenen alles hebben bevestigd. 100% betekent dat iedereen heeft bevestigd.','Préparation = combien de personnes impliquées ont tout confirmé. 100 % signifie que tout le monde a confirmé.','Bereitschaft = wie viele Beteiligte alles bestätigt haben. 100 % heißt: alle haben bestätigt.'],['How many of the people involved have confirmed everything.','Hoeveel betrokkenen alles hebben bevestigd.','Combien de personnes impliquées ont tout confirmé.','Wie viele Beteiligte alles bestätigt haben.'],['Every update you sent, and who has already read it (✓) or not yet (○).','Elke update die je verstuurde, en wie hem al gelezen heeft (✓) of nog niet (○).','Chaque mise à jour envoyée, et qui l’a déjà lue (✓) ou pas encore (○).','Jedes Update, das du gesendet hast, und wer es schon gelesen hat (✓) oder noch nicht (○).'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2016,6 +2080,8 @@ function bookingParty(e, d, extra){
 }
 function countStatus(e,s){ return e.parties.filter(p => p.status === s).length; }
 function ringColor(r){ return r >= 80 ? 'var(--acid)' : r >= 50 ? 'var(--cyan)' : 'var(--mag)'; }
+// small ⓘ that explains a term on hover / tap
+function infoTip(text){ return `<span class="info-tip" tabindex="0" role="note"><span aria-hidden="true">i</span><span class="info-bubble">${text}</span></span>`; }
 function ring(r, big){ return `<div class="ring ${big?'big':''}" style="--p:${r};--c:${ringColor(r)}" title="Readiness: % of parties confirmed"><span>${r}%</span></div>`; }
 function pill(status){ const s = STATUS[status]; return `<span class="pill ${s.cls}">${s.label}</span>`; }
 function unreadUpdates(e,p){ return e.updates.filter(u => u.affects.includes(p.id) && !u.seenBy[p.id]); }
@@ -2462,7 +2528,7 @@ function promoterHome(){
           <div class="vn">${esc(e.venue)} · ${esc(e.city)}</div></div>
       </div>
       <div class="ev-mid">${ring(r)}
-        <div class="ringlbl"><b>Readiness</b>${e.parties.length - pr - wt} of ${e.parties.length} parties confirmed</div></div>
+        <div class="ringlbl"><b>Readiness ${infoTip('How many of the people involved have confirmed everything.')}</b>${e.parties.length - pr - wt} of ${e.parties.length} parties confirmed</div></div>
       <div class="ev-chips">
         ${pr ? `<span class="pill bad">${pr} problem${pr>1?'s':''}</span>` : ''}
         ${wt ? `<span class="pill wait">${wt} waiting</span>` : ''}
@@ -2598,41 +2664,50 @@ function promoterEvent(e){
           ${e.ticket ? `<span>🎟<span><b>${esc(e.ticket)}</b></span></span>` : ''}
         </div>
       </div>
-      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <div class="ev-ready">
         ${ring(r,true)}
-        <div class="counts">
-          <div class="count-box"><div class="v mono" style="color:var(--acid)">${ok}</div><div class="l">Confirmed</div></div>
-          <div class="count-box"><div class="v mono" style="color:var(--amber)">${wt}</div><div class="l">Waiting</div></div>
-          <div class="count-box"><div class="v mono" style="color:var(--red)">${pr}</div><div class="l">Problem</div></div>
+        <div class="ev-ready-tx">
+          <b>Readiness ${infoTip('Readiness = how many of the people involved have confirmed everything. 100% means everyone confirmed.')}</b>
+          <div class="ev-stat"><span><i class="dot ok"></i><b class="mono">${ok}</b> <span>Confirmed</span></span>
+            <span><i class="dot wait"></i><b class="mono">${wt}</b> <span>Waiting</span></span>
+            <span><i class="dot bad"></i><b class="mono">${pr}</b> <span>Problem</span></span></div>
         </div>
       </div>
     </section>
 
     ${(() => {
-      // one section at a time: pick it in the tab row
-      const t = S.evTab || 'parties', unreadAct = e.activity.filter(a => !a.read).length;
+      // 1) what needs attention (always on top)   2) three tabs: Parties · Updates · Documents
+      let t = S.evTab || 'parties';
+      if (t === 'post' || t === 'log' || t === 'activity') t = 'updates';
+      if (t === 'open') t = 'parties';
       const evDocs = docsFor('promoter').filter(d => d.eid === e.id);   // this event's contracts and files
       const tb = (id, label, n, cls) => `<button class="evt ${t === id ? 'on' : ''}" data-act="ev-tab" data-id="${id}">${label}${n ? `<span class="evt-n ${cls || ''}">${n}</span>` : ''}</button>`;
+      const todo = items.length ? `<details class="todo-box ev-todo" open>
+          <summary class="todo-hd"><b>To do</b><span class="todo-sum"><span>Who still needs to confirm, most urgent first</span> · <b class="mono">${items.length}</b></span><span class="doc-chev">▾</span></summary>
+          ${openList(items, false)}</details>`
+        : '<section class="todo-box done ev-todo"><div class="todo-hd"><b>To do</b></div><p class="todo-ok">✓ All done — everyone has confirmed.</p></section>';
       const tabsRow = `<div class="evtabs" role="tablist">
-        ${tb('parties', 'Parties', e.parties.length)}${tb('open', 'Open items', items.length, items.some(x => x.p.status === 'problem') ? 'bad' : '')}
-        ${tb('post', 'Post an update', 0)}${tb('docs', 'Documents', evDocs.length)}${tb('log', 'Change log', e.updates.length)}</div>`;
+        ${tb('parties', 'Parties', e.parties.length)}${tb('updates', 'Updates', e.updates.length)}${tb('docs', 'Documents', evDocs.length)}</div>`;
       let body = '';
       if (t === 'parties') body = `<p class="muted ev-tip">Tap someone to see what’s agreed with them.</p>
         <div class="plist">${e.parties.map(p => partyRow(e,p)).join('')}</div>`;
-      if (t === 'docs') body = evDocs.length ? `<div class="card doc-block"><div class="doc-list">${evDocs.map(d => docRow(d, 'promoter')).join('')}</div></div>` : '<div class="empty">No documents for this event yet.</div>';
-      if (t === 'open') body = `<div class="card">${openList(items, false)}</div>`;
-      if (t === 'post') body = `<div class="card post">
+      if (t === 'docs') {
+        const c = evDocs.filter(d => d.kind === 'contract'), fl = evDocs.filter(d => d.kind !== 'contract');
+        const lst = xs => `<div class="doc-list">${xs.map(d => docRow(d, 'promoter')).join('')}</div>`;
+        body = `<div class="doc-ev"><div class="doc-sub"><h4>Contracts</h4>${c.length ? lst(c) : `<div class="doc-empty"><span>No contracts yet.</span> <button class="linkbtn" data-act="new-contract" data-id="${e.id}">＋ Create contracts</button></div>`}</div>
+          <div class="doc-sub"><h4>Files</h4>${fl.length ? lst(fl) : '<div class="doc-empty"><span>No files yet.</span> <button class="linkbtn" data-act="doc-upload">⬆ Upload a file</button></div>'}</div></div>`;
+      }
+      if (t === 'updates') body = `<div class="card post">
           <h3>${I.send} Post an update</h3>
+          <p class="muted ev-tip">Something changed? Write it here and choose who it affects — only they get notified.</p>
           <textarea id="upd-text" placeholder="e.g. Doors move from 22:00 to 23:00"></textarea>
           <div class="tpls">${e.templates.map((tp,i) => `<button class="tpl" data-act="tpl" data-id="${i}">${esc(tp.t)}</button>`).join('')}</div>
           <div class="lblrow"><span>Who does this affect?</span><button class="linkbtn" data-act="selall">Select all</button></div>
           <div class="checks">${e.parties.map(p => `<label class="chk"><input type="checkbox" name="aff" value="${p.id}"><span>${esc(p.name)}<small>${TYPE_LABEL[p.type]}</small></span></label>`).join('')}</div>
           <button class="btn solid full" data-act="post" data-id="${e.id}">${I.send} Send update to selected parties</button>
-        </div>`;
-      if (t === 'activity') body = `<div class="card">
-          ${e.activity.length ? e.activity.map(a => activityRow(e,a,false)).join('') : '<div class="empty">No confirmations or problems reported yet.</div>'}
-        </div>`;
-      if (t === 'log') body = `<div class="card">
+        </div>
+        <h4 class="sub-h">Sent updates ${infoTip('Every update you sent, and who has already read it (✓) or not yet (○).')}</h4>
+        <div class="card">
           ${e.updates.length ? e.updates.map(u => {
             const n = u.affects.filter(id => u.seenBy[id]).length;
             return `<div class="log">
@@ -2642,9 +2717,10 @@ function promoterEvent(e){
                 ? `<span class="y" title="Seen ${esc(u.seenBy[id])}">✓ ${esc(partyName(e,id))} · ${esc(u.seenBy[id].split('· ')[1]||'')}</span>`
                 : `<span title="Not seen yet">○ ${esc(partyName(e,id))}</span>`).join('')}</div>
             </div>`;
-          }).join('') : '<div class="empty">No updates posted yet.</div>'}
+          }).join('') : '<div class="empty">No updates sent yet. Write your first one above.</div>'}
         </div>`;
-      return tabsRow + `<div class="dash-section">${body}</div>`;
+      const tabsAll = todo + tabsRow;
+      return tabsAll + `<div class="dash-section">${body}</div>`;
     })()}
     <div class="spacer"></div>
   </main>`;
@@ -2894,6 +2970,14 @@ function contractHtml(d){
     <div class="c-sign">${sig('Organiser', 'Jonas Verbeke', d.status !== 'draft' ? d.date : null)}${sig(who, signer, d.status === 'signed' ? d.signed : null)}</div>
   </article>`;
 }
+// readable file name: "NORA_technical_rider_2026.pdf" -> "NORA technical rider 2026"
+function docLabel(d){ return d.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+// does this document need something from this person?
+function docNeedsMe(d, role){
+  if (d.kind !== 'contract') return false;
+  return role === 'promoter' ? d.status !== 'signed' : d.status === 'sent';
+}
+// one row = icon · name · who/when · status · ONE main button (other actions are quiet text links)
 function docRow(d, role){
   const p = docParty(d), isC = d.kind === 'contract';
   const ext = isC ? 'PDF' : (d.name.split('.').pop() || 'FILE').slice(0, 4).toUpperCase();
@@ -2902,46 +2986,82 @@ function docRow(d, role){
     : d.status === 'draft' ? '<span class="pill off">Draft</span>'
     : role === 'promoter' ? '<span class="pill wait">Awaiting signature</span>' : '<span class="pill wait">Please sign</span>';
   const who = d.private ? 'Only you' : isC ? 'Contract' : d.by === role ? 'Uploaded by you' : 'Shared with you';
-  const btns = !isC ? `<button class="btn sm ghost" data-act="doc-file" data-id="${d.id}">Open</button>`
-    : `<button class="btn sm ghost" data-act="doc-open" data-id="${d.id}">View</button>`
-      + (d.status === 'sent' && role !== 'promoter' ? `<button class="btn sm solid" data-act="doc-open" data-id="${d.id}">✍ Sign</button>` : '')
-      + (d.status === 'draft' ? `<button class="btn sm solid" data-act="doc-send" data-id="${d.id}">Send for signature</button>` : '')
-      + (d.status === 'sent' && role === 'promoter' ? `<button class="btn sm" data-act="doc-remind" data-id="${d.id}">Send reminder</button>` : '');
-  return `<div class="doc-row">
+  const id = `data-id="${d.id}"`;
+  let main, extra = '';
+  if (!isC) main = `<button class="btn sm ghost" data-act="doc-file" ${id}>Open</button>`;
+  else if (d.status === 'draft') { main = `<button class="btn sm solid" data-act="doc-send" ${id}>Send for signature</button>`; extra = `<button class="linkbtn" data-act="doc-open" ${id}>View</button>`; }
+  else if (d.status === 'sent' && role !== 'promoter') main = `<button class="btn sm solid" data-act="doc-open" ${id}>✍ Sign</button>`;
+  else if (d.status === 'sent') { main = `<button class="btn sm ghost" data-act="doc-open" ${id}>View</button>`; extra = `<button class="linkbtn" data-act="doc-remind" ${id}>Send reminder</button>`; }
+  else main = `<button class="btn sm ghost" data-act="doc-open" ${id}>View</button>`;
+  return `<div class="doc-row ${docNeedsMe(d, role) ? 'todo' : ''}">
     <span class="doc-ic" data-notr>${esc(ext)}</span>
-    <div class="doc-tx">${isC ? `<b>${contractTitle(p)}</b>` : `<b data-notr>${esc(d.name)}</b>`}
+    <div class="doc-tx">${isC ? `<b>${contractTitle(p)}</b>` : `<b data-notr>${esc(docLabel(d))}</b>`}
       <small>${role === 'promoter' && p ? `<span data-notr>${esc(p.name)}</span> · ` : ''}<span>${who}</span> · <span data-notr>${fmtShort(d.date)}${d.size ? ' · ' + esc(d.size) : ''}</span></small></div>
-    <div class="doc-r">${isNewDoc(d, role) ? '<span class="newtag">NEW</span>' : ''}${pill}${btns}</div>
+    <div class="doc-st">${isNewDoc(d, role) ? '<span class="newtag">NEW</span>' : ''}${pill}</div>
+    <div class="doc-act">${extra}${main}</div>
   </div>`;
 }
 function docsView(){
-  const role = S.role, f = S.docF || 'all', all = docsFor(role);
-  const isOpen = d => d.kind === 'contract' && d.status !== 'signed';
-  const match = d => f === 'all' || (f === 'contracts' && d.kind === 'contract') || (f === 'open' && isOpen(d))
+  const role = S.role, f = S.docF || 'all', all = docsFor(role), isP = role === 'promoter';
+  const match = d => f === 'all' || (f === 'todo' && docNeedsMe(d, role)) || (f === 'contracts' && d.kind === 'contract')
     || (f === 'files' && d.kind === 'file' && !d.private) || (f === 'private' && d.private);
-  const nOpen = all.filter(isOpen).length;
-  const chip = (id, label, n) => `<button class="fchip ${f===id?'on':''}" data-act="doc-filter" data-id="${id}">${label}${n ? `<span class="mono"> ${n}</span>` : ''}</button>`;
-  const order = (a, b) => a.kind === b.kind ? b.date.localeCompare(a.date) : a.kind === 'contract' ? -1 : 1;
-  const list = (items) => `<div class="doc-list">${items.sort(order).map(d => docRow(d, role)).join('')}</div>`;
-  // one block per event, side by side; private files that aren't linked to an event get their own block
-  const block = (title, items) => `<div class="card doc-block">
-      <div class="doc-block-hd"><b>${title}</b><span class="evt-n">${items.length}</span></div>${list(items)}</div>`;
-  const groups = EVENTS.slice().sort((a, b) => a.date.localeCompare(b.date)).map(e => {
-    const items = all.filter(d => match(d) && d.eid === e.id);
-    return items.length ? block(`<span data-notr>${esc(e.name)}</span><small data-notr>${fmtWhen(e)}</small>`, items) : '';
+  const order = (a, b) => b.date.localeCompare(a.date);
+  const list = items => `<div class="doc-list">${items.sort(order).map(d => docRow(d, role)).join('')}</div>`;
+
+  // 1) To do: what needs you right now
+  const drafts = all.filter(d => d.kind === 'contract' && d.status === 'draft').length;
+  const waiting = all.filter(d => d.kind === 'contract' && d.status === 'sent').length;
+  const fresh = all.filter(d => isNewDoc(d, role) && d.kind === 'file').length;
+  const line = (cls, n, label, hint) => n ? `<div class="todo-line"><span class="dot ${cls}"></span><b class="mono">${n}</b><span class="todo-l"><span>${label}</span><small>${hint}</small></span>
+      <button class="linkbtn" data-act="doc-filter" data-id="todo">Show</button></div>` : '';
+  const todoLines = isP
+    ? line('wait', drafts, 'Contract drafts ready to send', 'Check them and send them for signature.')
+      + line('off', waiting, 'Waiting for the other side to sign', 'Send a reminder if it takes too long.')
+    : line('wait', waiting, 'Contracts to sign', 'Read them and sign with one click.');
+  const todo = `<section class="todo-box ${todoLines ? '' : 'done'}">
+      <div class="todo-hd"><b>To do</b>${fresh ? `<span class="todo-new"><span class="newtag">NEW</span> <span>New files shared with you</span>: <b class="mono">${fresh}</b></span>` : ''}</div>
+      ${todoLines || '<p class="todo-ok">✓ All done — nothing needs your attention right now.</p>'}
+    </section>`;
+
+  // 2) one section per event, split into Contracts and Files
+  const evs = (isP ? EVENTS.slice() : myParties(role).map(x => x.e).filter((e, i, a) => a.indexOf(e) === i))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const sub = (title, items, empty) => `<div class="doc-sub"><h4>${title}</h4>${items.length ? list(items) : f === 'all' ? empty : ''}</div>`;
+  const sections = evs.map(e => {
+    const mine = all.filter(d => d.eid === e.id), items = mine.filter(match);
+    if (f !== 'all' && !items.length) return '';
+    const c = items.filter(d => d.kind === 'contract'), fl = items.filter(d => d.kind !== 'contract');
+    const nTodo = mine.filter(d => docNeedsMe(d, role)).length, dp = dparts(e.date);
+    const emptyC = isP ? `<div class="doc-empty"><span>No contracts yet.</span> <button class="linkbtn" data-act="new-contract" data-id="${e.id}">＋ Create contracts</button></div>`
+      : '<div class="doc-empty"><span>No contract yet — Jonas will send it here.</span></div>';
+    const emptyF = `<div class="doc-empty"><span>No files yet.</span> <button class="linkbtn" data-act="doc-upload">⬆ Upload a file</button></div>`;
+    return `<details class="doc-ev" open>
+      <summary class="doc-ev-hd">
+        <div class="dateblock"><div class="m">${dp.dow}</div><div class="d">${dp.day}</div><div class="m">${dp.mon}</div></div>
+        <div class="doc-ev-tx"><b data-notr>${esc(e.name)}</b><small data-notr>${esc(e.venue)} · ${esc(e.city)}</small></div>
+        <div class="doc-ev-sum">${nTodo ? `<span class="pill wait"><span>To do</span>: ${nTodo}</span>` : '<span class="pill ok">Up to date</span>'}<span class="doc-ev-n mono">${mine.length}</span><span class="doc-chev">▾</span></div>
+      </summary>
+      ${(f === 'all' || f === 'todo' || f === 'contracts' || c.length) && f !== 'files' && f !== 'private' ? sub('Contracts', c, emptyC) : ''}
+      ${f !== 'contracts' && f !== 'todo' ? sub('Files', fl, emptyF) : ''}
+    </details>`;
   }).join('');
   const loose = all.filter(d => match(d) && !d.eid);
-  const general = loose.length ? block('<span>🔒 Private files — not linked to an event</span>', loose) : '';
-  return `<main class="wrap">
-    <section class="hello"><h1>Documents</h1><p>${role === 'promoter'
+  const general = loose.length ? `<details class="doc-ev" open><summary class="doc-ev-hd"><div class="doc-ev-tx"><b>🔒 Private files</b><small>Not linked to an event · only you can see them</small></div>
+      <div class="doc-ev-sum"><span class="doc-ev-n mono">${loose.length}</span><span class="doc-chev">▾</span></div></summary>
+      <div class="doc-sub">${list(loose)}</div></details>` : '';
+  const chip = (id, label, n) => `<button class="fchip ${f===id?'on':''}" data-act="doc-filter" data-id="${id}">${label}${n ? `<span class="mono"> ${n}</span>` : ''}</button>`;
+  const nTodoAll = all.filter(d => docNeedsMe(d, role)).length;
+  return `<main class="wrap docs-page">
+    <section class="hello"><h1>Documents</h1><p>${isP
       ? 'Contracts and files for all your events. Artists and suppliers only see what’s shared with them — private files only you.'
       : 'Your contracts and files. Shared files are visible to you and Jonas, private ones only to you.'}</p></section>
+    ${todo}
     <div class="doc-tools">
-      <div class="fchips">${chip('all', 'All')}${chip('contracts', 'Contracts')}${chip('open', role === 'promoter' ? 'Not signed yet' : 'To sign', nOpen)}${chip('files', 'Other files')}${chip('private', '🔒 Private')}</div>
-      <div class="doc-r">${role === 'promoter' ? '<button class="btn" data-act="new-contract">＋ New contracts</button>' : ''}
+      <div class="fchips">${chip('all', 'All')}${chip('todo', 'To do', nTodoAll)}${chip('contracts', 'Contracts')}${chip('files', 'Other files')}${chip('private', '🔒 Private')}</div>
+      <div class="doc-tools-r">${isP ? '<button class="btn" data-act="new-contract">＋ New contracts</button>' : ''}
         <button class="btn solid" data-act="doc-upload">⬆ Upload document</button></div>
     </div>
-    ${groups + general ? `<div class="doc-blocks">${groups + general}</div>` : '<div class="empty">No documents here yet.</div>'}
+    ${sections + general || '<div class="empty">No documents here yet.</div>'}
     <p class="muted" style="font-size:13px;margin-top:22px">Prototype — uploaded files stay in your browser and are gone after a reload.</p>
     <div class="spacer"></div>
   </main>`;
@@ -3654,7 +3774,7 @@ const ACTIONS = {
       render(); toast('✓ Shared with Jonas — he gets a notification.', 'ok');
     }
   },
-  'new-contract'(){ openNewContract(); },
+  'new-contract'(id){ openNewContract(id); },
   'nc-create'(mode){
     const e = findEvent($('#nc-event').value);
     const ids = [...document.querySelectorAll('input[name=nc]:checked')].map(c => c.value);

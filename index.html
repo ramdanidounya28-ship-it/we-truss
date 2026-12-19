@@ -1080,6 +1080,7 @@ select.field{appearance:auto}
 .net-dl dd{margin:0;font-size:14px}
 .net-detail-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .net-detail-act .linkbtn{color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.net-note{font-size:12.5px;margin:-4px 0 12px}
 .net-invite{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 16px;border:1px dashed var(--line2);border-radius:14px;color:var(--muted);font-size:14px}
 @media (max-width:760px){
   .net-row-main{grid-template-columns:auto minmax(0,1fr) 14px}
@@ -1502,6 +1503,9 @@ const DIRECTORY = [
   { id:'nightguard', kind:'supplier', name:'NightGuard BV',      sub:'Door & floor security',               city:'Antwerpen', price:'€ 38 / guard / hour', tags:['Security'],          inNetwork:true,  onPlatform:true },
   { id:'kapitaal',   kind:'supplier', name:'Kapitaal Audio',     sub:'Sound rental · festivals & open air', city:'Gent',      price:'From € 2.000 / day', tags:['Sound','Festival'],   inNetwork:false, onPlatform:true },
   { id:'stagecraft', kind:'supplier', name:'StageCraft Rigging', sub:'Truss, stages & roofs',               city:'Mechelen',  price:'On quote',        tags:['Stage','Truss'],        inNetwork:false, onPlatform:true },
+  { id:'zuid',       kind:'promoter', name:'Kollektief Zuid',    sub:'Techno & house nights',                city:'Gent',      perYear:'~10 events / year', venues:'Kompass, Charlatan', tags:['Techno','House','Club'],    inNetwork:true,  onPlatform:true },
+  { id:'nachten',    kind:'promoter', name:'Brusselse Nachten',  sub:'Warehouse parties & open air',         city:'Brussel',   perYear:'~6 events / year',  venues:'Fuse, Tour & Taxis',  tags:['Techno','Open air'],        inNetwork:false, onPlatform:true },
+  { id:'havenlicht', kind:'promoter', name:'Havenlicht',         sub:'Live concerts & small festivals',      city:'Antwerpen', perYear:'~15 events / year', venues:'Trix, Het Bos',       tags:['Live','Festival','Indie'],  inNetwork:false, onPlatform:true },
   { id:'foodtruck',  kind:'supplier', name:'Gentse Foodtruck Kollectief', sub:'Food trucks & bars',        city:'Gent',      price:'€ 250 pitch + 15%', tags:['Food','Bar'],         inNetwork:true,  onPlatform:true },
   { id:'beamteam',   kind:'supplier', name:'BeamTeam Lighting',  sub:'Lighting design & operators',         city:'Kortrijk',  price:'On quote',        tags:['Light'],                inNetwork:false, onPlatform:false }
 ];
@@ -1878,6 +1882,8 @@ const TR_ROWS = [
 ['today','vandaag','aujourd’hui','heute'],['tomorrow','morgen','demain','morgen'],
 ['Booked for','Geboekt voor','Réservé pour','Gebucht für'],
 ['People','Mensen','Personnes','Personen'],['Readiness: % of people confirmed','Gereedheid: % bevestigde mensen','Préparation : % de personnes confirmées','Bereitschaft: % bestätigte Personen'],['Send update to the selected people','Stuur update naar de geselecteerde mensen','Envoyer aux personnes sélectionnées','Update an die ausgewählten Personen senden'],['☐ Select at least one person this affects.','☐ Selecteer minstens één betrokken persoon.','☐ Sélectionnez au moins une personne concernée.','☐ Wähle mindestens eine betroffene Person.'],
+['Promoters','Promotors','Organisateurs','Veranstalter'],['Usual venues','Vaste locaties','Lieux habituels','Übliche Locations'],['Other promoters only see your public profile — never your events, fees or contracts.','Andere promotors zien alleen je publieke profiel — nooit je evenementen, gages of contracten.','Les autres organisateurs ne voient que votre profil public — jamais vos événements, cachets ou contrats.','Andere Veranstalter sehen nur dein öffentliches Profil — nie deine Events, Gagen oder Verträge.'],['Techno & house nights','Techno- & housenachten','Soirées techno & house','Techno- & House-Nächte'],['Warehouse parties & open air','Warehousefeesten & open air','Soirées warehouse & plein air','Warehouse-Partys & Open Air'],['Live concerts & small festivals','Liveconcerten & kleine festivals','Concerts live & petits festivals','Live-Konzerte & kleine Festivals'],['~10 events / year','~10 evenementen / jaar','~10 événements / an','~10 Events / Jahr'],['~6 events / year','~6 evenementen / jaar','~6 événements / an','~6 Events / Jahr'],['~15 events / year','~15 evenementen / jaar','~15 événements / an','~15 Events / Jahr'],['Do you know a good sound supplier?','Ken jij een goede geluidsleverancier?','Tu connais un bon prestataire son ?','Kennst du einen guten Sound-Verleih?'],['Thanks for the tip!','Bedankt voor de tip!','Merci pour le tuyau !','Danke für den Tipp!'],
+['The people you work with. Tap someone to see more or book them for an event.','De mensen met wie je samenwerkt. Tik op iemand voor meer info of om hen te boeken voor een evenement.','Les personnes avec qui vous travaillez. Touchez une personne pour en savoir plus ou la réserver pour un événement.','Die Leute, mit denen du arbeitest. Tippe auf jemanden, um mehr zu sehen oder sie für ein Event zu buchen.'],['Artists, suppliers and other promoters on we.TRUSS you don’t know yet. Add them to your network or send them a message.','Artiesten, leveranciers en andere promotors op we.TRUSS die je nog niet kent. Voeg ze toe aan je netwerk of stuur ze een bericht.','Artistes, prestataires et autres organisateurs sur we.TRUSS que vous ne connaissez pas encore. Ajoutez-les à votre réseau ou envoyez-leur un message.','Künstler, Dienstleister und andere Veranstalter auf we.TRUSS, die du noch nicht kennst. Füge sie deinem Netzwerk hinzu oder schreib ihnen.'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2201,6 +2207,7 @@ function availPill(pid, date, end){
 }
 
 /* messages helpers */
+function kindLabel(d){ return d.kind === 'artist' ? 'Artist' : d.kind === 'promoter' ? 'Promoter' : 'Supplier'; }
 function profile(id){ return DIRECTORY.find(d => d.id === id); }
 function profileByName(name){ return DIRECTORY.find(d => d.name === name); }
 function myProfileId(role){ const d = DIRECTORY.find(x => x.user === role); return d ? d.id : null; }
@@ -2845,7 +2852,7 @@ const EVENT_KINDS = ['Club night','Concert','Festival','Open-air event','Theatre
 // line-up list for the New event form: only the network contacts who are free on ALL chosen days
 function nePool(start, end){
   if (!start) return `<div class="empty">Pick the dates first — you’ll then see who’s available.</div>`;
-  const people = DIRECTORY.filter(d => d.inNetwork && d.onPlatform);
+  const people = DIRECTORY.filter(d => d.inNetwork && d.onPlatform && d.kind !== 'promoter');
   const free = people.filter(d => isAvailable(availRange(d.id, start, end)))
     .sort((a,b) => (availRange(b.id, start, end) === 'last') - (availRange(a.id, start, end) === 'last') || artistScore(b.name).avg - artistScore(a.name).avg);
   const hidden = people.length - free.length;
@@ -2931,6 +2938,7 @@ function netMatches(d){
   const f = S.netF || 'all', q = (S.netQ || '').toLowerCase().trim();
   if (f === 'artist' && d.kind !== 'artist') return false;
   if (f === 'supplier' && d.kind !== 'supplier') return false;
+  if (f === 'promoter' && d.kind !== 'promoter') return false;
   if (!d.onPlatform) return false;   // the network only lists people who are on we.TRUSS
   if (f === 'mine' && !d.inNetwork) return false;
   const tab = S.netTab || 'mine';
@@ -2949,22 +2957,25 @@ function netCard(d){
     <div class="net-row">
       <button class="net-row-main" data-act="net-open" data-id="${d.id}" aria-expanded="${open}">
         <span class="av">${esc(initials(d.name))}</span>
-        <span class="net-row-id"><b>${esc(d.name)}</b><small><span>${d.kind === 'artist' ? 'Artist' : 'Supplier'}</span> · ${esc(d.sub)}</small></span>
+        <span class="net-row-id"><b>${esc(d.name)}</b><small><span>${kindLabel(d)}</span> · ${esc(d.sub)}</small></span>
         <span class="net-row-city">${I.pin} ${esc(d.city)}</span>
-        <span class="net-row-score">${sc.count ? `★ <b class="mono">${sc.avg.toFixed(1)}</b>` : '<small>New</small>'}</span>
+        <span class="net-row-score">${d.kind === 'promoter' ? '' : sc.count ? `★ <b class="mono">${sc.avg.toFixed(1)}</b>` : '<small>New</small>'}</span>
         <span class="prow-chev">${open ? '▴' : '▾'}</span>
       </button>
       <div class="net-row-act">${main}</div>
     </div>
     ${open ? `<div class="net-detail">
-      <dl class="net-dl">
+      <dl class="net-dl">${d.kind === 'promoter' ? `
+        <div><dt>Events</dt><dd>${esc(d.perYear)}</dd></div>
+        <div><dt>Usual venues</dt><dd data-notr>${esc(d.venues)}</dd></div>` : `
         <div><dt>Fee</dt><dd class="mono">${esc(d.price)}</dd></div>
-        <div><dt>Rating</dt><dd>${scoreChip(d.name)}</dd></div>
+        <div><dt>Rating</dt><dd>${scoreChip(d.name)}</dd></div>`}
         <div><dt>Style</dt><dd><span class="net-tags">${d.tags.map(t => `<span>${esc(t)}</span>`).join('')}</span></dd></div>
       </dl>
+      ${d.kind === 'promoter' ? '<p class="muted net-note">Other promoters only see your public profile — never your events, fees or contracts.</p>' : ''}
       <div class="net-detail-act">
-        <button class="btn sm solid" data-act="event-invite" data-id="${d.id}">Book for an event</button>
-        <button class="btn sm ghost" data-act="message" data-id="${d.id}">Message</button>
+        ${d.kind === 'promoter' ? `<button class="btn sm solid" data-act="message" data-id="${d.id}">Message</button>` : `<button class="btn sm solid" data-act="event-invite" data-id="${d.id}">Book for an event</button>
+        <button class="btn sm ghost" data-act="message" data-id="${d.id}">Message</button>`}
         ${d.inNetwork ? '' : `<button class="linkbtn" data-act="net-add" data-id="${d.id}">+ Add to my network</button>`}
       </div>
     </div>` : ''}
@@ -2980,12 +2991,12 @@ function networkView(){
   const list = people.filter(d => tab === 'mine' ? d.inNetwork : !d.inNetwork);
   return `<main class="wrap">
     <section class="hello"><h1>Your network</h1>
-      <p>${tab === 'mine' ? 'The artists and suppliers you work with. Tap someone to see their fee or book them for an event.'
-        : 'Artists and suppliers on we.TRUSS you don’t work with yet. Add them to your network or send them a message.'}</p></section>
+      <p>${tab === 'mine' ? 'The people you work with. Tap someone to see more or book them for an event.'
+        : 'Artists, suppliers and other promoters on we.TRUSS you don’t know yet. Add them to your network or send them a message.'}</p></section>
     <div class="evtabs net-tabs" role="tablist">${tb('mine', 'My network', nMine)}${tb('find', 'Find new people', nNew)}</div>
     <div class="net-tools">
       <input id="net-q" type="search" placeholder="Search by name, genre, service or city…" value="${esc(S.netQ||'')}" autocomplete="off">
-      <div class="fchips">${chip('all','All')}${chip('artist','Artists')}${chip('supplier','Suppliers')}</div>
+      <div class="fchips">${chip('all','All')}${chip('artist','Artists')}${chip('supplier','Suppliers')}${chip('promoter','Promoters')}</div>
     </div>
     <div class="net-list">${list.map(netCard).join('')}</div>
     <div class="empty net-empty ${list.some(netMatches)?'hide':''}">${tab === 'mine' ? 'No one in your network matches.' : 'No one new matches your search.'}</div>
@@ -2997,7 +3008,7 @@ function networkView(){
 
 /* ---------------- views: messages (all roles) ---------------- */
 function convoName(c, role){ return role === 'promoter' ? profile(c.with).name : 'Jonas Verbeke'; }
-function convoSub(c, role){ const d = profile(c.with); return role === 'promoter' ? (d.kind === 'artist' ? 'Artist' : 'Supplier') + ' · ' + d.sub : 'Promoter · Nachtwerk Collective'; }
+function convoSub(c, role){ const d = profile(c.with); return role === 'promoter' ? kindLabel(d) + ' · ' + d.sub : 'Promoter · Nachtwerk Collective'; }
 // which conversation is open: the one asked for, else (on a wide screen) the newest / unread one so the page is never half empty
 function activeConvo(role){
   const list = convosFor(role).slice().sort((a,b) => convoUnread(role,b) - convoUnread(role,a));
@@ -3008,7 +3019,9 @@ function activeConvo(role){
 function convoEvents(c){ const n = profile(c.with).name; return EVENTS.filter(e => e.parties.some(p => p.name === n)); }
 function messagesView(){
   const role = S.role, { list, active } = activeConvo(role);
-  const replies = role === 'promoter'
+  const replies = role === 'promoter' && active && profile(active.with).kind === 'promoter'
+    ? ['Want to do a night together?', 'Do you know a good sound supplier?', 'Thanks for the tip!']
+    : role === 'promoter'
     ? ['Are you available on that date?', 'Can you send me your rider?', 'Great, it’s confirmed!', 'What’s your fee for a 90-minute set?']
     : role === 'artist' ? ['Yes, I’m available!', 'I’ll send my rider today.', 'Thanks, see you there!'] : ['Yes, we can do that.', 'I’ll send a quote today.', 'All equipment is confirmed.'];
   const listHtml = list.length ? list.map(c => {
@@ -3025,7 +3038,7 @@ function messagesView(){
         <span class="av">${esc(initials(convoName(active,role)))}</span>
         <div><b>${esc(convoName(active,role))}</b><small>${esc(convoSub(active,role))}</small>
           ${convoEvents(active).length ? `<span class="thread-ev"><span>Booked for</span> ${convoEvents(active).map(e => `<button class="linkbtn" data-notr data-act="${role === 'promoter' ? 'open-event' : 'open-mine'}" data-id="${role === 'promoter' ? e.id : e.parties.find(p => p.name === profile(active.with).name).id}">${esc(e.name)}</button>`).join(', ')}</span>` : ''}</div>
-        ${role === 'promoter' ? scoreChip(profile(active.with).name) : ''}
+        ${role === 'promoter' && profile(active.with).kind !== 'promoter' ? scoreChip(profile(active.with).name) : ''}
       </div>
       <div class="bubbles" id="bubbles">${active.msgs.map(m => `<div class="bubble ${isMine(role,m)?'me':'them'}">
           <p>${esc(m.text)}</p><small>${esc(m.time)}${isMine(role,m) ? (m.read ? ' · Seen' : ' · Sent') : ''}</small></div>`).join('')}
@@ -3589,7 +3602,8 @@ function sendMessage(pid, text){
   setTimeout(() => {
     c.typing = false;
     c.msgs.forEach(m => { if (m.from === 'me') m.read = true; });
-    const reply = /book you|available/i.test(text)
+    const reply = d.kind === 'promoter' ? 'Hi Jonas! Nice to connect — always happy to swap crew tips or do a night together.'
+      : /book you|available/i.test(text)
       ? (d.kind === 'artist' ? `Thanks Jonas! Yes, I’m available on that date. Fee as on my profile (${d.price}). I’ll send my rider.` : `Hi Jonas, thanks! We’re free on that date. I’ll send you a quote today.`)
       : (d.kind === 'artist' ? 'Hi Jonas, thanks for your message! Happy to talk, what do you have in mind?' : 'Hi Jonas, thanks for reaching out. Send me the date and venue and I’ll make you a quote.');
     c.msgs.push({ from:'them', text:reply, time:nowStr(), read:false });

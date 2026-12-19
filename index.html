@@ -1131,6 +1131,10 @@ select.field{appearance:auto}
   .msg-page .thread-hd small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .msg-page .msg-layout{grid-template-columns:minmax(0,1fr)}
 }
+.msg-page .empty-thread{background:var(--inset);gap:6px}
+.empty-thread h2{margin:6px 0 0;font-size:20px;color:var(--text)}
+.empty-thread p{margin:0 0 12px}
+.empty-ic{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--panel2);color:var(--accent)}
 /* network: tabs + calm list */
 .net-tabs{margin:18px 0 0;display:inline-flex}
 .net-tools{margin:14px 0 14px}
@@ -1961,6 +1965,7 @@ const TR_ROWS = [
 ['Promoters','Promotors','Organisateurs','Veranstalter'],['Usual venues','Vaste locaties','Lieux habituels','Übliche Locations'],['Other promoters only see your public profile — never your events, fees or contracts.','Andere promotors zien alleen je publieke profiel — nooit je evenementen, gages of contracten.','Les autres organisateurs ne voient que votre profil public — jamais vos événements, cachets ou contrats.','Andere Veranstalter sehen nur dein öffentliches Profil — nie deine Events, Gagen oder Verträge.'],['Techno & house nights','Techno- & housenachten','Soirées techno & house','Techno- & House-Nächte'],['Warehouse parties & open air','Warehousefeesten & open air','Soirées warehouse & plein air','Warehouse-Partys & Open Air'],['Live concerts & small festivals','Liveconcerten & kleine festivals','Concerts live & petits festivals','Live-Konzerte & kleine Festivals'],['~10 events / year','~10 evenementen / jaar','~10 événements / an','~10 Events / Jahr'],['~6 events / year','~6 evenementen / jaar','~6 événements / an','~6 Events / Jahr'],['~15 events / year','~15 evenementen / jaar','~15 événements / an','~15 Events / Jahr'],['Do you know a good sound supplier?','Ken jij een goede geluidsleverancier?','Tu connais un bon prestataire son ?','Kennst du einen guten Sound-Verleih?'],['Thanks for the tip!','Bedankt voor de tip!','Merci pour le tuyau !','Danke für den Tipp!'],
 ['The people you work with. Tap someone to see more or book them for an event.','De mensen met wie je samenwerkt. Tik op iemand voor meer info of om hen te boeken voor een evenement.','Les personnes avec qui vous travaillez. Touchez une personne pour en savoir plus ou la réserver pour un événement.','Die Leute, mit denen du arbeitest. Tippe auf jemanden, um mehr zu sehen oder sie für ein Event zu buchen.'],['Artists, suppliers and other promoters on we.TRUSS you don’t know yet. Add them to your network or send them a message.','Artiesten, leveranciers en andere promotors op we.TRUSS die je nog niet kent. Voeg ze toe aan je netwerk of stuur ze een bericht.','Artistes, prestataires et autres organisateurs sur we.TRUSS que vous ne connaissez pas encore. Ajoutez-les à votre réseau ou envoyez-leur un message.','Künstler, Dienstleister und andere Veranstalter auf we.TRUSS, die du noch nicht kennst. Füge sie deinem Netzwerk hinzu oder schreib ihnen.'],
 ['Call','Bellen','Appeler','Anrufen'],['Call again','Opnieuw bellen','Rappeler','Erneut anrufen'],['Voice call','Spraakoproep','Appel vocal','Sprachanruf'],['Missed voice call','Gemiste spraakoproep','Appel vocal manqué','Verpasster Sprachanruf'],['No answer','Geen antwoord','Sans réponse','Keine Antwort'],['Ringing…','Gaat over…','Ça sonne…','Klingelt…'],['Mute','Dempen','Muet','Stumm'],['Speaker','Luidspreker','Haut-parleur','Lautsprecher'],['End call','Ophangen','Raccrocher','Auflegen'],['we.TRUSS voice call','we.TRUSS-spraakoproep','Appel vocal we.TRUSS','we.TRUSS-Sprachanruf'],['Demo call — nobody is really being called.','Demo-oproep — er wordt niemand echt gebeld.','Appel de démo — personne n’est réellement appelé.','Demo-Anruf — es wird niemand wirklich angerufen.'],['Search chats','Chats zoeken','Rechercher une discussion','Chats durchsuchen'],['No chats found.','Geen chats gevonden.','Aucune discussion trouvée.','Keine Chats gefunden.'],['Attach a photo or file','Foto of bestand toevoegen','Joindre une photo ou un fichier','Foto oder Datei anhängen'],['No messages yet. Say hello or give them a call.','Nog geen berichten. Zeg hallo of bel even.','Pas encore de messages. Dites bonjour ou appelez.','Noch keine Nachrichten. Schreib Hallo oder ruf an.'],['Chat with or call your artists, suppliers and other promoters.','Chat of bel met je artiesten, leveranciers en andere organisatoren.','Écrivez à vos artistes, prestataires et autres organisateurs, ou appelez-les.','Schreib deinen Künstlern, Dienstleistern und anderen Veranstaltern oder ruf sie an.'],['Sent','Verzonden','Envoyé','Gesendet'],['Seen','Gelezen','Vu','Gelesen'],
+['Your chats','Je chats','Vos discussions','Deine Chats'],['Pick a chat on the left to read it, reply or call.','Kies links een chat om te lezen, te antwoorden of te bellen.','Choisissez une discussion à gauche pour lire, répondre ou appeler.','Wähle links einen Chat, um zu lesen, zu antworten oder anzurufen.'],['Start a new chat','Nieuwe chat starten','Démarrer une discussion','Neuen Chat starten'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2332,6 +2337,7 @@ function toRate(){ return PAST_EVENTS.reduce((n,pe) => n + pe.artists.filter(a =
 
 /* ---------------- icons ---------------- */
 const I = {
+  chat:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>',
   clip:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.1a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>',
   mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/><path class="slash" d="M3 3l18 18"/></svg>',
   speaker:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
@@ -3094,11 +3100,10 @@ function pushMsg(c, m){
   c.msgs.push(Object.assign({ time:nowStr(), read:false }, m));
   const i = CONVOS.indexOf(c); if (i > 0){ CONVOS.splice(i, 1); CONVOS.unshift(c); }
 }
-// which conversation is open: the one asked for, else (on a wide screen) the first unread / newest one so the page is never half empty
+// the Messages tab always starts on the chat list; a chat only opens (and counts as read) when someone taps it
 function activeConvo(role){
   const list = convosFor(role);
-  const wide = role !== 'promoter' || window.matchMedia('(min-width:761px)').matches;
-  return { list, active: list.find(c => c.id === S.id) || (wide && !S.msgList ? list.find(c => convoUnread(role, c)) || list[0] : null) || null };
+  return { list, active: list.find(c => c.id === S.id) || null };
 }
 // the events this conversation is about (the person is booked for them)
 function convoEvents(c){ const n = profile(c.with).name; return EVENTS.filter(e => e.parties.some(p => p.name === n)); }
@@ -3127,7 +3132,7 @@ function messagesView(){
   const evs = active ? convoEvents(active) : [];
   const thread = active ? `<div class="thread">
       <div class="thread-hd">
-        ${role === 'promoter' ? `<button class="icon-btn mobile-only" data-act="msg-list" aria-label="All chats" title="All chats">${I.back}</button>` : ''}
+        <button class="icon-btn mobile-only" data-act="msg-list" aria-label="All chats" title="All chats">${I.back}</button>
         <span class="av">${esc(initials(convoName(active,role)))}</span>
         <div><b data-notr>${esc(convoName(active,role))}</b><small>${active.typing ? 'typing…' : esc(convoSub(active,role))}</small>
           ${evs.length ? `<span class="thread-ev"><span>Booked for</span> ${evs.map(e => `<button class="linkbtn" data-notr data-act="${role === 'promoter' ? 'open-event' : 'open-mine'}" data-id="${role === 'promoter' ? e.id : e.parties.find(p => p.name === profile(active.with).name).id}">${esc(e.name)}</button>`).join(', ')}</span>` : ''}</div>
@@ -3141,12 +3146,14 @@ function messagesView(){
         <textarea id="msg-text" rows="1" placeholder="Write a message…"></textarea>
         <button class="icon-btn send" data-act="send-msg" data-id="${active.id}" aria-label="Send" title="Send">${I.send}</button>
       </div>
-    </div>` : `<div class="thread empty-thread"><p>Select a conversation, or find someone in your <button class="linkbtn" data-act="network">network</button> to message.</p></div>`;
+    </div>` : `<div class="thread empty-thread"><span class="empty-ic">${I.chat}</span><h2>Your chats</h2>
+      <p>${list.length ? 'Pick a chat on the left to read it, reply or call.' : 'No conversations yet.'}</p>
+      ${role === 'promoter' ? '<button class="btn sm ghost" data-act="network">Start a new chat</button>' : ''}</div>`;
   return `<main class="wrap msg-page ${active?'has-thread':''}">
     <section class="hello"><h1>Messages</h1><p>${role === 'promoter' ? 'Chat with or call your artists, suppliers and other promoters.' : 'Your conversations with promoters.'}</p></section>
-    <div class="msg-layout ${active?'has-thread':''} ${role!=='promoter'?'single':''}">
-      ${role === 'promoter' ? `<div class="conv-side"><input id="chat-q" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off">
-        <div class="conv-list">${listHtml}<div class="empty chat-none hide">No chats found.</div></div></div>` : ''}
+    <div class="msg-layout ${active?'has-thread':''}">
+      <div class="conv-side"><input id="chat-q" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off">
+        <div class="conv-list">${listHtml}<div class="empty chat-none hide">No chats found.</div></div></div>
       ${thread}
     </div>
   </main>`;
@@ -3532,7 +3539,7 @@ function myTodayBox(role){
   if (unread) lines.push([3, line('msg',
     `<b class="mono">${unread}</b> <span>${unread > 1 ? 'Unread messages' : 'Unread message'}</span>`,
     `<span data-notr>Jonas Verbeke</span>`,
-    `<button class="btn sm ghost" data-act="messages">Open</button>`)]);
+    `<button class="btn sm ghost" data-act="open-convo" data-id="${convosFor(role).find(c => convoUnread(role, c)).id}">Open</button>`)]);
   lines.sort((x, y) => x[0] - y[0]);
   if (!lines.length) return `<section class="todo-box done today"><div class="todo-hd"><b>Today</b></div>
       <p class="todo-ok">✓ All done for today — enjoy your day.</p></section>`;
@@ -3698,7 +3705,7 @@ function render(){
     const role = S.role, list = convosFor(role);
     const { active } = activeConvo(role);
     // opening a conversation = its incoming messages are now read
-    if (active){ S.id = active.id; after.push(() => active.msgs.forEach(m => { if (!isMine(role, m)) m.read = true; })); }
+    if (active) after.push(() => active.msgs.forEach(m => { if (!isMine(role, m)) m.read = true; }));
   } else if (S.role === 'promoter'){
     if (S.screen === 'event'){
       const e = findEvent(S.id);
@@ -4151,15 +4158,15 @@ const ACTIONS = {
     toast('📄 Contracts sent — they get a notification and find them under Documents.', 'ok');
     if (offline.length) toast(`✉ ${esc(offline.join(', '))} ${offline.length > 1 ? 'aren’t' : 'isn’t'} on we.TRUSS yet — it goes out by email.`);
   },
-  messages(){ S.msgList = false; go('messages'); },
+  messages(){ go('messages'); },
   message(pid){
     let c = CONVOS.find(x => x.with === pid);
     if (!c){ c = { id:'c-' + pid, with:pid, msgs:[] }; CONVOS.unshift(c); }
     go('messages', c.id);
     setTimeout(() => $('#msg-text') && $('#msg-text').focus(), 50);
   },
-  'open-convo'(id){ S.msgList = false; go('messages', id); },
-  'msg-list'(){ S.msgList = true; go('messages'); },
+  'open-convo'(id){ go('messages', id); },
+  'msg-list'(){ go('messages'); },
   'today-all'(){ S.todayAll = !S.todayAll; render(); },
   'today-docs'(){ S.docF = 'todo'; go('docs'); },
   'quick-msg'(text){ const t = $('#msg-text'); t.value = tr(text); growMsg(t); t.focus(); },

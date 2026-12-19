@@ -1055,6 +1055,82 @@ select.field{appearance:auto}
 .conv-ev{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:1px 0}
 .thread-ev{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
 .thread-ev .linkbtn{color:var(--accent);font-weight:700;cursor:pointer;padding:0}
+/* messages: one chat window — list left, conversation right */
+.msg-page .msg-layout{gap:0;margin:16px 0 24px;height:clamp(460px,calc(100vh - 235px),780px);min-height:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.msg-page .conv-side{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--line)}
+#chat-q{margin:12px;padding:10px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--inset);color:var(--text);font:14px var(--sans);outline:none}
+#chat-q:focus{border-color:var(--accent)}
+.msg-page .conv-list{flex:1;min-height:0;max-height:none;border:0;border-radius:0;background:none;padding:0 8px 8px}
+.msg-page .thread{border:0;border-radius:0;min-height:0;min-width:0}
+.conv .conv-tx small{display:flex;align-items:center;gap:5px}
+.conv-tx small > span:last-child{overflow:hidden;text-overflow:ellipsis}
+.conv-tx small svg{width:13px;height:13px;flex:none}
+.conv.unread .conv-tx small{color:var(--text);font-weight:600}
+.msg-page .thread-hd{flex-wrap:nowrap;padding:12px 16px}
+.thread-hd .av{flex:none}
+.call-start{flex:none;display:inline-flex;align-items:center;gap:7px}
+.icon-btn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--muted);align-items:center;justify-content:center;cursor:pointer;padding:0}
+.icon-btn:not(.mobile-only){display:inline-flex}
+.icon-btn:hover,.icon-btn:focus-within{color:var(--text);background:var(--panel2)}
+.icon-btn.send{background:var(--accent);color:var(--accent-ink)}
+.icon-btn input{position:absolute;width:1px;height:1px;opacity:0}
+.msg-page .bubbles{max-height:none;min-height:0;gap:6px;background:var(--inset)}
+.bubbles > :first-child{margin-top:auto}
+.day-sep{text-align:center;margin:8px 0}
+.day-sep span{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--panel2);color:var(--muted);font-size:12px}
+.chat-empty{color:var(--muted);text-align:center;margin-bottom:auto}
+.msg-page .bubble{padding:8px 12px;overflow-wrap:anywhere}
+.msg-page .bubble p{white-space:pre-wrap}
+.msg-page .bubble small{text-align:right;margin-top:2px}
+.ticks{letter-spacing:-.3em;margin-right:.3em;opacity:.65}
+.ticks.read{opacity:1;font-weight:700}
+.msg-page .bubble{flex:none}
+.msg-page .bubble:not(.call){display:block}
+.bubble > a{display:block}
+.bubble > a.msg-file{display:flex}
+.bubble img{display:block;max-width:100%;max-height:240px;border-radius:10px}
+.msg-file{display:flex;align-items:center;gap:8px;color:inherit;font-weight:600;font-size:14px}
+.msg-file svg{flex:none}
+.bubble.call{display:flex;align-items:center;gap:12px}
+.bubble.call b{font-size:14px;white-space:nowrap}
+.msg-page .bubble.call small{text-align:left}
+.call-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(127,127,127,.2)}
+.bubble.call.them.missed .call-ic{color:var(--red)}
+.bubble.call .linkbtn{color:inherit;font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0 0}
+.msg-page .quick{flex-wrap:nowrap;overflow-x:auto;padding:10px 16px 0;scrollbar-width:none}
+.quick .tpl{flex:none}
+.msg-page .composer{align-items:flex-end;gap:6px;padding:10px 12px;border-top:0}
+.msg-page .composer textarea{min-height:44px;resize:none;border-radius:22px;padding:11px 16px}
+.call-screen{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(9vh,32px) 20px max(6vh,28px);background:var(--bg);color:var(--text)}
+.call-kind{display:block;color:var(--muted);font-size:13px;margin-bottom:28px}
+.call-av{display:grid;place-items:center;width:128px;height:128px;margin:0 auto 22px;border-radius:50%;background:var(--panel2);border:2px solid var(--accent);font:700 40px var(--sans);animation:ring-pulse 1.5s infinite}
+.call-screen.live .call-av{animation:none}
+@keyframes ring-pulse{0%{box-shadow:0 0 0 0 rgba(245,165,120,.45)}100%{box-shadow:0 0 0 26px rgba(245,165,120,0)}}
+.call-screen h2{margin:0 0 8px;font-size:28px}
+#call-state{margin:0;color:var(--muted);font-size:17px;font-variant-numeric:tabular-nums}
+.call-btns{display:flex;justify-content:center;gap:28px}
+.call-btns button{width:78px;background:none;border:0;color:var(--text);cursor:pointer;padding:0}
+.call-btns button > span{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2)}
+.call-btns button[aria-pressed=true] > span{background:var(--text);color:var(--bg)}
+.call-btns .slash{display:none}
+.call-btns [aria-pressed=true] .slash{display:inline}
+.call-btns .end > span{background:#d93a3a;border-color:#d93a3a;color:#fff}
+.call-btns .end svg{width:24px;height:24px;transform:rotate(135deg)}
+.call-btns small{font-size:13px;color:var(--muted)}
+.call-note{margin:22px 0 0;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.call-av{animation:none}}
+@media (max-width:760px){
+  .msg-page .conv-side{border-right:0}
+  .msg-page .msg-layout.has-thread .conv-side{display:none}
+  .msg-page.has-thread .hello{display:none}
+  .msg-page .msg-layout{height:calc(100dvh - 235px)}
+  .msg-page.has-thread .msg-layout{height:calc(100dvh - 140px);margin:10px 0}
+  .msg-page .thread-hd{padding:10px;gap:8px}
+  .call-start{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}
+  .call-start span{display:none}
+  .msg-page .thread-hd small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .msg-page .msg-layout{grid-template-columns:minmax(0,1fr)}
+}
 /* network: tabs + calm list */
 .net-tabs{margin:18px 0 0;display:inline-flex}
 .net-tools{margin:14px 0 14px}
@@ -1530,15 +1606,15 @@ const AVAIL = {
 };
 
 // messages: from 'me' = the promoter (Jonas), from 'them' = the contact. read = seen by the person it was sent to.
-const CONVOS = [
+const CONVOS = [   // newest first — pushMsg() keeps it that way
+  { id:'c-nora', with:'nora', msgs:[
+    { from:'them', text:'Hi Jonas! Is a hotel night included for PULSE//NACHT 07?', time:'Tue 24 Nov · 19:02', read:true },
+    { from:'me',   text:'Hi Noor! Still checking with Hotel Scheldezicht, I’ll confirm by Friday.', time:'Tue 24 Nov · 19:40', read:false } ] },
   { id:'c-brikke', with:'brikke', msgs:[
     { from:'them', text:'Hi Jonas, my flight lands at 01:40 on the 12th. Could you arrange a taxi from Zaventem?', time:'Mon 23 Nov · 21:20', read:false } ] },
   { id:'c-lumen', with:'lumen', msgs:[
     { from:'me',   text:'Hi Pieter, can you double-check the 4 CDJ-3000s for 12 December?', time:'Mon 23 Nov · 11:15', read:true },
-    { from:'them', text:'Checking our stock tomorrow morning, I’ll come back to you.',       time:'Mon 23 Nov · 16:48', read:false } ] },
-  { id:'c-nora', with:'nora', msgs:[
-    { from:'them', text:'Hi Jonas! Is a hotel night included for PULSE//NACHT 07?', time:'Tue 24 Nov · 19:02', read:true },
-    { from:'me',   text:'Hi Noor! Still checking with Hotel Scheldezicht, I’ll confirm by Friday.', time:'Tue 24 Nov · 19:40', read:false } ] }
+    { from:'them', text:'Checking our stock tomorrow morning, I’ll come back to you.',       time:'Mon 23 Nov · 16:48', read:false } ] }
 ];
 
 /* ---------- documents & contracts ----------
@@ -1884,6 +1960,7 @@ const TR_ROWS = [
 ['People','Mensen','Personnes','Personen'],['Readiness: % of people confirmed','Gereedheid: % bevestigde mensen','Préparation : % de personnes confirmées','Bereitschaft: % bestätigte Personen'],['Send update to the selected people','Stuur update naar de geselecteerde mensen','Envoyer aux personnes sélectionnées','Update an die ausgewählten Personen senden'],['☐ Select at least one person this affects.','☐ Selecteer minstens één betrokken persoon.','☐ Sélectionnez au moins une personne concernée.','☐ Wähle mindestens eine betroffene Person.'],
 ['Promoters','Promotors','Organisateurs','Veranstalter'],['Usual venues','Vaste locaties','Lieux habituels','Übliche Locations'],['Other promoters only see your public profile — never your events, fees or contracts.','Andere promotors zien alleen je publieke profiel — nooit je evenementen, gages of contracten.','Les autres organisateurs ne voient que votre profil public — jamais vos événements, cachets ou contrats.','Andere Veranstalter sehen nur dein öffentliches Profil — nie deine Events, Gagen oder Verträge.'],['Techno & house nights','Techno- & housenachten','Soirées techno & house','Techno- & House-Nächte'],['Warehouse parties & open air','Warehousefeesten & open air','Soirées warehouse & plein air','Warehouse-Partys & Open Air'],['Live concerts & small festivals','Liveconcerten & kleine festivals','Concerts live & petits festivals','Live-Konzerte & kleine Festivals'],['~10 events / year','~10 evenementen / jaar','~10 événements / an','~10 Events / Jahr'],['~6 events / year','~6 evenementen / jaar','~6 événements / an','~6 Events / Jahr'],['~15 events / year','~15 evenementen / jaar','~15 événements / an','~15 Events / Jahr'],['Do you know a good sound supplier?','Ken jij een goede geluidsleverancier?','Tu connais un bon prestataire son ?','Kennst du einen guten Sound-Verleih?'],['Thanks for the tip!','Bedankt voor de tip!','Merci pour le tuyau !','Danke für den Tipp!'],
 ['The people you work with. Tap someone to see more or book them for an event.','De mensen met wie je samenwerkt. Tik op iemand voor meer info of om hen te boeken voor een evenement.','Les personnes avec qui vous travaillez. Touchez une personne pour en savoir plus ou la réserver pour un événement.','Die Leute, mit denen du arbeitest. Tippe auf jemanden, um mehr zu sehen oder sie für ein Event zu buchen.'],['Artists, suppliers and other promoters on we.TRUSS you don’t know yet. Add them to your network or send them a message.','Artiesten, leveranciers en andere promotors op we.TRUSS die je nog niet kent. Voeg ze toe aan je netwerk of stuur ze een bericht.','Artistes, prestataires et autres organisateurs sur we.TRUSS que vous ne connaissez pas encore. Ajoutez-les à votre réseau ou envoyez-leur un message.','Künstler, Dienstleister und andere Veranstalter auf we.TRUSS, die du noch nicht kennst. Füge sie deinem Netzwerk hinzu oder schreib ihnen.'],
+['Call','Bellen','Appeler','Anrufen'],['Call again','Opnieuw bellen','Rappeler','Erneut anrufen'],['Voice call','Spraakoproep','Appel vocal','Sprachanruf'],['Missed voice call','Gemiste spraakoproep','Appel vocal manqué','Verpasster Sprachanruf'],['No answer','Geen antwoord','Sans réponse','Keine Antwort'],['Ringing…','Gaat over…','Ça sonne…','Klingelt…'],['Mute','Dempen','Muet','Stumm'],['Speaker','Luidspreker','Haut-parleur','Lautsprecher'],['End call','Ophangen','Raccrocher','Auflegen'],['we.TRUSS voice call','we.TRUSS-spraakoproep','Appel vocal we.TRUSS','we.TRUSS-Sprachanruf'],['Demo call — nobody is really being called.','Demo-oproep — er wordt niemand echt gebeld.','Appel de démo — personne n’est réellement appelé.','Demo-Anruf — es wird niemand wirklich angerufen.'],['Search chats','Chats zoeken','Rechercher une discussion','Chats durchsuchen'],['No chats found.','Geen chats gevonden.','Aucune discussion trouvée.','Keine Chats gefunden.'],['Attach a photo or file','Foto of bestand toevoegen','Joindre une photo ou un fichier','Foto oder Datei anhängen'],['No messages yet. Say hello or give them a call.','Nog geen berichten. Zeg hallo of bel even.','Pas encore de messages. Dites bonjour ou appelez.','Noch keine Nachrichten. Schreib Hallo oder ruf an.'],['Chat with or call your artists, suppliers and other promoters.','Chat of bel met je artiesten, leveranciers en andere organisatoren.','Écrivez à vos artistes, prestataires et autres organisateurs, ou appelez-les.','Schreib deinen Künstlern, Dienstleistern und anderen Veranstaltern oder ruf sie an.'],['Sent','Verzonden','Envoyé','Gesendet'],['Seen','Gelezen','Vu','Gelesen'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2255,6 +2332,9 @@ function toRate(){ return PAST_EVENTS.reduce((n,pe) => n + pe.artists.filter(a =
 
 /* ---------------- icons ---------------- */
 const I = {
+  clip:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.1a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>',
+  mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/><path class="slash" d="M3 3l18 18"/></svg>',
+  speaker:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
   truss:'<svg class="truss-ic" width="30" height="18" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M1 3h30M1 17h30M1 3v14M31 3v14M1 3l6 14 6-14 6 14 6-14 6 14"/></svg>',
   bell:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
   swap:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>',
@@ -3009,11 +3089,16 @@ function networkView(){
 /* ---------------- views: messages (all roles) ---------------- */
 function convoName(c, role){ return role === 'promoter' ? profile(c.with).name : 'Jonas Verbeke'; }
 function convoSub(c, role){ const d = profile(c.with); return role === 'promoter' ? kindLabel(d) + ' · ' + d.sub : 'Promoter · Nachtwerk Collective'; }
-// which conversation is open: the one asked for, else (on a wide screen) the newest / unread one so the page is never half empty
+// add a message / file / call to a chat and move that chat to the top of the list
+function pushMsg(c, m){
+  c.msgs.push(Object.assign({ time:nowStr(), read:false }, m));
+  const i = CONVOS.indexOf(c); if (i > 0){ CONVOS.splice(i, 1); CONVOS.unshift(c); }
+}
+// which conversation is open: the one asked for, else (on a wide screen) the first unread / newest one so the page is never half empty
 function activeConvo(role){
-  const list = convosFor(role).slice().sort((a,b) => convoUnread(role,b) - convoUnread(role,a));
+  const list = convosFor(role);
   const wide = role !== 'promoter' || window.matchMedia('(min-width:761px)').matches;
-  return { list, active: list.find(c => c.id === S.id) || (wide && !S.msgList ? list[0] : null) || null };
+  return { list, active: list.find(c => c.id === S.id) || (wide && !S.msgList ? list.find(c => convoUnread(role, c)) || list[0] : null) || null };
 }
 // the events this conversation is about (the person is booked for them)
 function convoEvents(c){ const n = profile(c.with).name; return EVENTS.filter(e => e.parties.some(p => p.name === n)); }
@@ -3026,37 +3111,114 @@ function messagesView(){
     : role === 'artist' ? ['Yes, I’m available!', 'I’ll send my rider today.', 'Thanks, see you there!'] : ['Yes, we can do that.', 'I’ll send a quote today.', 'All equipment is confirmed.'];
   const listHtml = list.length ? list.map(c => {
     const n = active && active.id === c.id ? 0 : convoUnread(role, c), m = lastMsg(c);   // the open chat counts as read
-    return `<button class="conv ${active && active.id===c.id?'on':''}" data-act="open-convo" data-id="${c.id}">
+    const [day, hour] = m ? m.time.split(' · ') : ['', ''], evs = convoEvents(c);
+    return `<button class="conv ${active && active.id===c.id?'on':''} ${n?'unread':''}" data-act="open-convo" data-id="${c.id}" data-find="${esc([convoName(c,role), ...evs.map(e => e.name), ...c.msgs.map(x => x.text)].join(' ').toLowerCase())}">
       <span class="av">${esc(initials(convoName(c,role)))}</span>
-      <span class="conv-tx"><b>${esc(convoName(c,role))}</b>${convoEvents(c).length ? `<span class="conv-ev" data-notr>${convoEvents(c).map(e => esc(e.name)).join(' · ')}</span>` : ''}<small>${m ? (isMine(role,m)?'You: ':'') + esc(m.text) : 'New conversation'}</small></span>
-      <span class="conv-r"><small class="mono">${m ? esc(m.time.replace(/^.*· /,'')) : ''}</small>${n?`<span class="badge">${n}</span>`:''}</span>
+      <span class="conv-tx"><b data-notr>${esc(convoName(c,role))}</b>${evs.length ? `<span class="conv-ev" data-notr>${evs.map(e => esc(e.name)).join(' · ')}</span>` : ''}<small>${m ? msgPreview(role, m) : 'New conversation'}</small></span>
+      <span class="conv-r"><small>${day === 'Today' ? esc(hour) : esc(day)}</small>${n?`<span class="badge">${n}</span>`:''}</span>
     </button>`;
   }).join('') : '<div class="empty">No conversations yet.</div>';
+  let lastDay = null;
+  const bubbles = active ? active.msgs.map(m => {
+    const [day, hour] = m.time.split(' · '), sep = day !== lastDay ? `<div class="day-sep"><span>${esc(day)}</span></div>` : '';
+    lastDay = day;
+    return sep + bubbleHtml(role, active, m, hour);
+  }).join('') : '';
+  const evs = active ? convoEvents(active) : [];
   const thread = active ? `<div class="thread">
       <div class="thread-hd">
-        ${role === 'promoter' ? `<button class="back mobile-only" data-act="msg-list">${I.back} All chats</button>` : ''}
+        ${role === 'promoter' ? `<button class="icon-btn mobile-only" data-act="msg-list" aria-label="All chats" title="All chats">${I.back}</button>` : ''}
         <span class="av">${esc(initials(convoName(active,role)))}</span>
-        <div><b>${esc(convoName(active,role))}</b><small>${esc(convoSub(active,role))}</small>
-          ${convoEvents(active).length ? `<span class="thread-ev"><span>Booked for</span> ${convoEvents(active).map(e => `<button class="linkbtn" data-notr data-act="${role === 'promoter' ? 'open-event' : 'open-mine'}" data-id="${role === 'promoter' ? e.id : e.parties.find(p => p.name === profile(active.with).name).id}">${esc(e.name)}</button>`).join(', ')}</span>` : ''}</div>
-        ${role === 'promoter' && profile(active.with).kind !== 'promoter' ? scoreChip(profile(active.with).name) : ''}
+        <div><b data-notr>${esc(convoName(active,role))}</b><small>${active.typing ? 'typing…' : esc(convoSub(active,role))}</small>
+          ${evs.length ? `<span class="thread-ev"><span>Booked for</span> ${evs.map(e => `<button class="linkbtn" data-notr data-act="${role === 'promoter' ? 'open-event' : 'open-mine'}" data-id="${role === 'promoter' ? e.id : e.parties.find(p => p.name === profile(active.with).name).id}">${esc(e.name)}</button>`).join(', ')}</span>` : ''}</div>
+        <button class="btn sm ghost call-start" data-act="call" data-id="${active.id}" aria-label="Call">${I.phone}<span>Call</span></button>
       </div>
-      <div class="bubbles" id="bubbles">${active.msgs.map(m => `<div class="bubble ${isMine(role,m)?'me':'them'}">
-          <p>${esc(m.text)}</p><small>${esc(m.time)}${isMine(role,m) ? (m.read ? ' · Seen' : ' · Sent') : ''}</small></div>`).join('')}
+      <div class="bubbles" id="bubbles">${bubbles || '<p class="chat-empty">No messages yet. Say hello or give them a call.</p>'}
         ${active.typing ? '<div class="bubble them typing"><p>typing…</p></div>' : ''}</div>
       <div class="quick">${replies.map(r => `<button class="tpl" data-act="quick-msg" data-id="${esc(r)}">${esc(r)}</button>`).join('')}</div>
       <div class="composer">
-        <textarea id="msg-text" rows="2" placeholder="Write a message…"></textarea>
-        <button class="btn solid" data-act="send-msg" data-id="${active.id}">${I.send} Send</button>
+        <label class="icon-btn" title="Attach a photo or file">${I.clip}<input type="file" id="msg-file" data-id="${active.id}" aria-label="Attach a photo or file"></label>
+        <textarea id="msg-text" rows="1" placeholder="Write a message…"></textarea>
+        <button class="icon-btn send" data-act="send-msg" data-id="${active.id}" aria-label="Send" title="Send">${I.send}</button>
       </div>
     </div>` : `<div class="thread empty-thread"><p>Select a conversation, or find someone in your <button class="linkbtn" data-act="network">network</button> to message.</p></div>`;
-  return `<main class="wrap">
-    <section class="hello"><h1>Messages</h1><p>${role === 'promoter' ? 'Talk one-to-one with your artists and suppliers.' : 'Your conversations with promoters.'}</p></section>
+  return `<main class="wrap msg-page ${active?'has-thread':''}">
+    <section class="hello"><h1>Messages</h1><p>${role === 'promoter' ? 'Chat with or call your artists, suppliers and other promoters.' : 'Your conversations with promoters.'}</p></section>
     <div class="msg-layout ${active?'has-thread':''} ${role!=='promoter'?'single':''}">
-      ${role === 'promoter' ? `<div class="conv-list">${listHtml}</div>` : ''}
+      ${role === 'promoter' ? `<div class="conv-side"><input id="chat-q" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off">
+        <div class="conv-list">${listHtml}<div class="empty chat-none hide">No chats found.</div></div></div>` : ''}
       ${thread}
     </div>
-    <div class="spacer"></div>
   </main>`;
+}
+// ✓ = sent, ✓✓ = read by the other person
+function ticks(m){ return `<span class="ticks ${m.read ? 'read' : ''}" role="img" aria-label="${m.read ? 'Seen' : 'Sent'}" title="${m.read ? 'Seen' : 'Sent'}">${m.read ? '✓✓' : '✓'}</span>`; }
+function fmtSecs(n){ return Math.floor(n / 60) + ':' + String(n % 60).padStart(2,'0'); }
+function callLabel(role, m){ return m.secs != null ? 'Voice call' : isMine(role, m) ? 'No answer' : 'Missed voice call'; }
+function msgPreview(role, m){
+  if (m.kind === 'call') return `${I.phone} <span>${callLabel(role, m)}</span>`;
+  const t = isMine(role, m) ? ticks(m) + ' ' : '';
+  return m.kind === 'file' ? `${t}${I.clip} <span data-notr>${esc(m.text)}</span>` : `${t}<span>${esc(m.text)}</span>`;
+}
+function bubbleHtml(role, c, m, hour){
+  const mine = isMine(role, m), cls = mine ? 'me' : 'them';
+  if (m.kind === 'call') return `<div class="bubble ${cls} call ${m.secs == null ? 'missed' : ''}"><span class="call-ic">${I.phone}</span>
+      <div><b>${callLabel(role, m)}</b><small>${esc(hour)}${m.secs != null ? ` · ${fmtSecs(m.secs)}` : ''}</small>
+      <button class="linkbtn" data-act="call" data-id="${c.id}">Call again</button></div></div>`;
+  const body = m.kind !== 'file' ? `<p>${esc(m.text)}</p>`
+    : m.img ? `<a href="${m.url}" download="${esc(m.text)}"><img src="${m.url}" alt="${esc(m.text)}"></a>`
+    : `<a class="msg-file" data-notr href="${m.url}" download="${esc(m.text)}">${I.clip}<span>${esc(m.text)}</span></a>`;
+  return `<div class="bubble ${cls}">${body}<small>${esc(hour)}${mine ? ' ' + ticks(m) : ''}</small></div>`;
+}
+// re-render the chat without losing what is being typed
+function renderChat(){
+  const t = $('#msg-text'), v = t ? t.value : '', q = $('#chat-q') ? $('#chat-q').value : '', had = document.activeElement && document.activeElement.id;
+  render();
+  const n = $('#msg-text'); if (n && v){ n.value = v; growMsg(n); }
+  const cq = $('#chat-q'); if (cq && q){ cq.value = q; filterChats(); }
+  const f = (had === 'msg-text' || had === 'chat-q') && document.getElementById(had); if (f){ f.focus(); }
+}
+function growMsg(t){ t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 130) + 'px'; }
+function filterChats(){
+  const q = $('#chat-q').value.toLowerCase().trim(), all = [...document.querySelectorAll('.conv')];
+  all.forEach(el => el.classList.toggle('hide', !!q && !el.dataset.find.includes(q)));
+  $('.chat-none').classList.toggle('hide', !q || all.some(el => !el.classList.contains('hide')));
+}
+
+/* ---------------- voice call (demo: nothing is dialled, no microphone) ---------------- */
+let CALL = null;
+function startCall(cid){
+  if (CALL) return;
+  const c = CONVOS.find(x => x.id === cid); if (!c) return;
+  CALL = { c, role:S.role, secs:null, mute:false, speaker:false, back:document.activeElement };
+  const el = document.createElement('div');
+  el.id = 'call'; el.className = 'call-screen';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Voice call');
+  el.innerHTML = `<div class="call-top"><span class="call-kind">we.TRUSS voice call</span>
+      <span class="call-av">${esc(initials(convoName(c, S.role)))}</span>
+      <h2 data-notr>${esc(convoName(c, S.role))}</h2><p id="call-state" aria-live="polite">Ringing…</p></div>
+    <div><div class="call-btns">
+      <button data-act="call-mute" aria-pressed="false"><span>${I.mic}</span><small>Mute</small></button>
+      <button data-act="call-end" class="end"><span>${I.phone}</span><small>End call</small></button>
+      <button data-act="call-speaker" aria-pressed="false"><span>${I.speaker}</span><small>Speaker</small></button></div>
+      <p class="call-note">Demo call — nobody is really being called.</p></div>`;
+  document.body.appendChild(el);
+  $('#app').inert = true;
+  el.querySelector('.end').focus();
+  CALL.wait = setTimeout(() => {          // the demo contact picks up
+    CALL.secs = 0; el.classList.add('live');
+    const st = $('#call-state'); st.removeAttribute('aria-live'); st.textContent = '0:00';
+    CALL.tick = setInterval(() => { CALL.secs++; st.textContent = fmtSecs(CALL.secs); }, 1000);
+  }, 2600);
+}
+function endCall(){
+  if (!CALL) return;
+  const { c, role, secs, wait, tick } = CALL;
+  clearTimeout(wait); clearInterval(tick); CALL = null;
+  $('#call').remove(); $('#app').inert = false;
+  pushMsg(c, { from: role === 'promoter' ? 'me' : 'them', kind:'call', text:'Voice call', secs, read: secs != null });
+  if (S.screen === 'messages'){ S.id = c.id; renderChat(); }
+  const b = $('.call-start'); if (b) b.focus();
 }
 
 /* ---------------- views: documents & contracts (all roles) ---------------- */
@@ -3536,7 +3698,7 @@ function render(){
     const role = S.role, list = convosFor(role);
     const { active } = activeConvo(role);
     // opening a conversation = its incoming messages are now read
-    if (active) after.push(() => active.msgs.forEach(m => { if (!isMine(role, m)) m.read = true; }));
+    if (active){ S.id = active.id; after.push(() => active.msgs.forEach(m => { if (!isMine(role, m)) m.read = true; })); }
   } else if (S.role === 'promoter'){
     if (S.screen === 'event'){
       const e = findEvent(S.id);
@@ -3553,7 +3715,11 @@ function render(){
   }
   after.forEach(f => f());          // mark as seen/read AFTER building the body (so NEW tags still show once)…
   app.innerHTML = header() + body;  // …but BEFORE the header, so its badge counts are already up to date
-  const b = document.getElementById('bubbles'); if (b) b.scrollTop = b.scrollHeight;
+  const b = document.getElementById('bubbles');
+  if (b){
+    const end = () => { b.scrollTop = b.scrollHeight; };
+    end(); b.querySelectorAll('img').forEach(i => i.addEventListener('load', end));   // photos get their height a moment later
+  }
 }
 
 function go(screen, id){ S.screen = screen; S.id = id || null; render(); window.scrollTo({ top:0 }); }
@@ -3592,21 +3758,22 @@ function closeModal(){ $('#modal').innerHTML = ''; }
 
 // promoter -> contact. Demo contacts without a login answer automatically after a moment;
 // NØRA and LumenSound have their own demo login, so you reply by switching role.
-function sendMessage(pid, text){
+function sendMessage(pid, text, file){
   let c = CONVOS.find(x => x.with === pid);
   if (!c){ c = { id:'c-' + pid, with:pid, msgs:[] }; CONVOS.unshift(c); }
-  c.msgs.push({ from:'me', text, time:nowStr(), read:false });
+  pushMsg(c, Object.assign({ from:'me', text }, file));
+  if (file) text = '';   // a file name never counts as a booking request
   const d = profile(pid);
   if (d.user) return;
   c.typing = true;
   setTimeout(() => {
     c.typing = false;
     c.msgs.forEach(m => { if (m.from === 'me') m.read = true; });
-    const reply = d.kind === 'promoter' ? 'Hi Jonas! Nice to connect — always happy to swap crew tips or do a night together.'
+    const reply = file ? 'Got it, thank you!' : d.kind === 'promoter' ? 'Hi Jonas! Nice to connect — always happy to swap crew tips or do a night together.'
       : /book you|available/i.test(text)
       ? (d.kind === 'artist' ? `Thanks Jonas! Yes, I’m available on that date. Fee as on my profile (${d.price}). I’ll send my rider.` : `Hi Jonas, thanks! We’re free on that date. I’ll send you a quote today.`)
       : (d.kind === 'artist' ? 'Hi Jonas, thanks for your message! Happy to talk, what do you have in mind?' : 'Hi Jonas, thanks for reaching out. Send me the date and venue and I’ll make you a quote.');
-    c.msgs.push({ from:'them', text:reply, time:nowStr(), read:false });
+    pushMsg(c, { from:'them', text:reply });
     // demo: saying yes to a booking or last-minute request confirms them in the event
     let confirmedIn = null;
     if (/book you|available/i.test(text)) EVENTS.forEach(e => e.parties.forEach(p => {
@@ -3616,10 +3783,8 @@ function sendMessage(pid, text){
       }
     }));
     if (S.role === 'promoter' && (S.screen === 'messages' || (confirmedIn && S.screen === 'event' && S.id === confirmedIn.id))){
-      const t = $('#msg-text'), u = $('#upd-text');           // keep anything being typed
-      const draft = t ? t.value : '', upd = u ? u.value : '';
-      render();
-      if ($('#msg-text')) $('#msg-text').value = draft;
+      const u = $('#upd-text'), upd = u ? u.value : '';       // keep anything being typed
+      renderChat();
       if ($('#upd-text')) $('#upd-text').value = upd;
       if (S.screen !== 'messages' || S.id !== c.id) toast(confirmedIn ? `✓ ${esc(d.name)} confirmed for ${esc(confirmedIn.name)}.` : `💬 New message from ${esc(d.name)}.`, confirmedIn ? 'ok' : '');
     } else if (confirmedIn && S.role === 'promoter'){
@@ -3997,14 +4162,18 @@ const ACTIONS = {
   'msg-list'(){ S.msgList = true; go('messages'); },
   'today-all'(){ S.todayAll = !S.todayAll; render(); },
   'today-docs'(){ S.docF = 'todo'; go('docs'); },
-  'quick-msg'(text){ const t = $('#msg-text'); t.value = tr(text); t.focus(); },
+  'quick-msg'(text){ const t = $('#msg-text'); t.value = tr(text); growMsg(t); t.focus(); },
+  call(cid){ startCall(cid); },
+  'call-end'(){ endCall(); },
+  'call-mute'(id, t){ CALL.mute = !CALL.mute; t.setAttribute('aria-pressed', CALL.mute); },
+  'call-speaker'(id, t){ CALL.speaker = !CALL.speaker; t.setAttribute('aria-pressed', CALL.speaker); },
   'send-msg'(cid){
     const text = $('#msg-text').value.trim();
     if (!text){ toast('✎ Write a message first.', 'bad'); $('#msg-text').focus(); return; }
     const c = CONVOS.find(x => x.id === cid);
     if (S.role === 'promoter') sendMessage(c.with, text);
-    else { c.msgs.push({ from:'them', text, time:nowStr(), read:false }); }
-    S.id = c.id; render();
+    else pushMsg(c, { from:'them', text });
+    S.id = c.id; render(); $('#msg-text').focus();
   },
   'rate-star'(n){
     S.rateStars = +n;
@@ -4051,6 +4220,13 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.dataset.change === 'lang'){ setLang(t.value); return; }
+  if (t.id === 'msg-file' && t.files[0]){      // photo / file in a chat: stays in this browser, nothing is uploaded
+    const f = t.files[0], c = CONVOS.find(x => x.id === t.dataset.id);
+    const file = { kind:'file', url:URL.createObjectURL(f), img:/^image\//.test(f.type) };
+    if (S.role === 'promoter') sendMessage(c.with, f.name, file);
+    else pushMsg(c, Object.assign({ from:'them', text:f.name }, file));
+    S.id = c.id; renderChat(); return;
+  }
   if (t.dataset.change === 'nc-event'){ openNewContract(t.value); return; }
   if (t.dataset.change === 'status' && t.value){
     const { p } = findParty(t.dataset.id);
@@ -4064,13 +4240,15 @@ document.addEventListener('change', ev => {
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape') closeModal();
   // Enter sends a chat message (Shift+Enter = new line)
-  if (ev.key === 'Enter' && !ev.shiftKey && ev.target.id === 'msg-text'){
+  if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && ev.target.id === 'msg-text'){
     ev.preventDefault();
     const b = document.querySelector('[data-act=send-msg]'); if (b) b.click();
   }
 });
 // live search on the Network page (filters the cards without re-rendering, so typing isn't interrupted)
 document.addEventListener('input', ev => {
+  if (ev.target.id === 'msg-text'){ growMsg(ev.target); return; }
+  if (ev.target.id === 'chat-q'){ filterChats(); return; }
   // New event form: show who is free on the chosen date
   // New event form: dates changed -> show only who's free, keep what was already ticked/typed
   if (ev.target.id === 'ne-date' || ev.target.id === 'ne-date-end'){

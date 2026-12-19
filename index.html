@@ -87,16 +87,16 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 }
 .badge.cyan{background:var(--cyan);box-shadow:0 0 10px var(--cyan),0 0 22px rgba(167,139,250,.5)}
 @keyframes pulse{50%{box-shadow:0 0 4px var(--mag),0 0 10px rgba(255,122,107,.35)}}
-.newtag{font:700 10px/1 var(--sans);letter-spacing:.12em;color:#000;background:var(--mag);padding:4px 6px;border-radius:5px;box-shadow:0 0 12px var(--mag)}
+.newtag{font:700 10px/1 var(--sans);letter-spacing:.08em;color:#000;background:var(--mag);padding:4px 6px;border-radius:5px}
 .pill{
   display:inline-flex;align-items:center;gap:7px;
   padding:4px 10px;border-radius:999px;border:1px solid;
-  font:700 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  font:600 12px/1.4 var(--sans);letter-spacing:0;white-space:nowrap;
 }
-.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .pill.ok{color:var(--acid);border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.07)}
 .pill.wait{color:var(--amber);border-color:rgba(255,200,87,.45);background:rgba(255,200,87,.07)}
-.pill.bad{color:var(--red);border-color:rgba(255,77,109,.55);background:rgba(255,77,109,.09);box-shadow:0 0 12px rgba(255,77,109,.25)}
+.pill.bad{color:var(--red);border-color:rgba(255,77,109,.55);background:rgba(255,77,109,.09)}
 .tag{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);padding:5px 8px;border:1px solid rgba(167,139,250,.35);border-radius:6px}
 .tag.mag{color:var(--mag);border-color:rgba(255,122,107,.4)}
 .tag.acid{color:var(--acid);border-color:rgba(94,234,212,.4)}
@@ -1019,6 +1019,73 @@ select.field{appearance:auto}
 .c-sign > div{border-top:1px solid #bfae98;padding-top:8px;font-size:13px}
 .c-sign .sig{font:italic 24px Georgia,'Times New Roman',serif;color:#2a3d8f;min-height:34px}
 .c-sign small{display:block;color:#7a6a58}
+/* promoter start page: Today box */
+.today{margin:22px 0 8px}
+.today-line{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.today-line .dot{flex:none}
+.dot.msg{background:var(--accent)}
+.today-tx{flex:1;min-width:0}
+.today-t{font-size:14.5px;line-height:1.35}
+.today-t b{font-weight:700}
+.today-sep{color:var(--dim)}
+.today-tx small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.today-line .btn{flex:none;min-width:70px}
+.today-more{margin-top:10px;color:var(--accent);cursor:pointer}
+.rate-past{margin-top:22px;max-width:560px}
+.rate-past > summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer}
+.rate-past > summary::-webkit-details-marker{display:none}
+.rate-past > summary b{flex:1}
+.rate-past[open] > summary{margin-bottom:10px}
+.rate-past:not([open]) .doc-chev{transform:rotate(-90deg)}
+/* artist / supplier start page */
+.next-gig{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.02)}
+.next-gig .next-facts{margin:2px 4px}
+.next-gig > .btn{align-self:flex-start}
+.my-more{margin-top:14px}
+.my-more > summary{display:flex;align-items:baseline;gap:10px;list-style:none;cursor:pointer;flex-wrap:wrap}
+.my-more > summary::-webkit-details-marker{display:none}
+.my-more > summary b{font-size:15px}
+.my-more > summary small{flex:1;color:var(--muted);font-size:13px}
+.my-more:not([open]) .doc-chev{transform:rotate(-90deg)}
+.my-more h2.sec{display:none}
+.my-more[open] > summary{margin-bottom:12px}
+.my-more .card{box-shadow:none;border:0;padding:0;background:none}
+@media (max-width:760px){.next-gig .next-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* messages: which event a chat is about */
+.conv-ev{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:1px 0}
+.thread-ev{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.thread-ev .linkbtn{color:var(--accent);font-weight:700;cursor:pointer;padding:0}
+/* network: tabs + calm list */
+.net-tabs{margin:18px 0 0;display:inline-flex}
+.net-tools{margin:14px 0 14px}
+.net-tools #net-q{flex:1;min-width:220px}
+.net-list{display:flex;flex-direction:column;gap:8px}
+.net-row-wrap{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.net-row-wrap.open{border-color:var(--accent)}
+.net-row{display:flex;align-items:center;gap:10px;padding-right:12px}
+.net-row-main{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) 150px 64px 14px;align-items:center;gap:14px;background:none;border:0;color:var(--text);text-align:left;padding:12px 6px 12px 14px;cursor:pointer}
+.net-row-main:hover{background:var(--panel2)}
+.net-row-id{display:flex;flex-direction:column;min-width:0}
+.net-row-id b{font-size:15px}
+.net-row-id small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.net-row-city{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.net-row-city svg{width:14px;height:14px;flex:none}
+.net-row-score{font-size:13px;color:var(--amber)}
+.net-row-score b{color:var(--text)}
+.net-row-score small{color:var(--dim)}
+.net-row-act{flex:none;min-width:84px;display:flex;justify-content:flex-end}
+.net-detail{padding:4px 16px 16px;border-top:1px solid var(--line)}
+.net-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 14px}
+.net-dl dt{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.net-dl dd{margin:0;font-size:14px}
+.net-detail-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.net-detail-act .linkbtn{color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.net-invite{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 16px;border:1px dashed var(--line2);border-radius:14px;color:var(--muted);font-size:14px}
+@media (max-width:760px){
+  .net-row-main{grid-template-columns:auto minmax(0,1fr) 14px}
+  .net-row-city,.net-row-score{display:none}
+  .net-dl{grid-template-columns:1fr}
+}
 /* event page: readiness + To do + 3 tabs */
 .ev-ready{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .ev-ready-tx > b{display:flex;align-items:center;gap:6px;font-size:15px;margin-bottom:8px}
@@ -1805,6 +1872,12 @@ const TR_ROWS = [
 ['Available now','Nu beschikbaar','Disponible','Jetzt verfügbar'],['Coming soon','Binnenkort','Bientôt','Demnächst'],['forever','voor altijd','pour toujours','für immer'],
 ['Our Shop','Onze shop','Notre boutique','Unser Shop'],['Categories','Categorieën','Catégories','Kategorien'],['Clothing','Kleding','Vêtements','Kleidung'],['Headwear','Hoofddeksels','Couvre-chefs','Kopfbedeckungen'],['Drinkware','Drinkflessen','Gourdes & tasses','Trinkflaschen'],['Bags','Tassen','Sacs','Taschen'],['Stickers','Stickers','Autocollants','Sticker'],['Crew gear','Crew gear','Équipement crew','Crew-Ausrüstung'],['we.TRUSS shop','we.TRUSS shop','Boutique we.TRUSS','we.TRUSS Shop'],['Clothing, bottles, stickers and bags for the people who make events happen.','Kleding, drinkflessen, stickers en tassen voor de mensen die events mogelijk maken.','Vêtements, gourdes, autocollants et sacs pour celles et ceux qui font vivre les événements.','Kleidung, Flaschen, Sticker und Taschen für die Menschen, die Events möglich machen.'],
 ['To do','Te doen','À faire','Zu erledigen'],['Show','Tonen','Afficher','Anzeigen'],['Files','Bestanden','Fichiers','Dateien'],['Updates','Updates','Mises à jour','Updates'],['Sent updates','Verstuurde updates','Mises à jour envoyées','Gesendete Updates'],['Contract drafts ready to send','Contractontwerpen klaar om te versturen','Projets de contrat prêts à envoyer','Vertragsentwürfe bereit zum Versenden'],['Check them and send them for signature.','Controleer ze en verstuur ze ter ondertekening.','Vérifiez-les et envoyez-les pour signature.','Prüfe sie und schicke sie zur Unterschrift.'],['Waiting for the other side to sign','Wacht op ondertekening door de andere partij','En attente de signature de l’autre partie','Wartet auf Unterschrift der anderen Seite'],['Send a reminder if it takes too long.','Stuur een herinnering als het te lang duurt.','Envoyez un rappel si cela prend trop de temps.','Schick eine Erinnerung, wenn es zu lange dauert.'],['Contracts to sign','Te ondertekenen contracten','Contrats à signer','Zu unterschreibende Verträge'],['Read them and sign with one click.','Lees ze en onderteken met één klik.','Lisez-les et signez en un clic.','Lies sie und unterschreibe mit einem Klick.'],['New files shared with you','Nieuwe bestanden gedeeld met jou','Nouveaux fichiers partagés avec vous','Neue Dateien, die mit dir geteilt wurden'],['✓ All done — nothing needs your attention right now.','✓ Alles in orde — er is nu niets te doen.','✓ Tout est fait — rien ne demande votre attention pour l’instant.','✓ Alles erledigt — gerade ist nichts zu tun.'],['✓ All done — everyone has confirmed.','✓ Alles in orde — iedereen heeft bevestigd.','✓ Tout est fait — tout le monde a confirmé.','✓ Alles erledigt — alle haben bestätigt.'],['No contracts yet.','Nog geen contracten.','Pas encore de contrats.','Noch keine Verträge.'],['＋ Create contracts','＋ Contracten opstellen','＋ Créer des contrats','＋ Verträge erstellen'],['No contract yet — Jonas will send it here.','Nog geen contract — Jonas stuurt het hierheen.','Pas encore de contrat — Jonas l’enverra ici.','Noch kein Vertrag — Jonas schickt ihn hierher.'],['No files yet.','Nog geen bestanden.','Pas encore de fichiers.','Noch keine Dateien.'],['⬆ Upload a file','⬆ Bestand uploaden','⬆ Téléverser un fichier','⬆ Datei hochladen'],['🔒 Private files','🔒 Privébestanden','🔒 Fichiers privés','🔒 Private Dateien'],['Not linked to an event · only you can see them','Niet gekoppeld aan een evenement · alleen jij ziet ze','Non liés à un événement · vous seul les voyez','Keinem Event zugeordnet · nur du siehst sie'],['Who still needs to confirm, most urgent first','Wie nog moet bevestigen, dringendste eerst','Qui doit encore confirmer, le plus urgent d’abord','Wer noch bestätigen muss, Dringendstes zuerst'],['Something changed? Write it here and choose who it affects — only they get notified.','Is er iets veranderd? Schrijf het hier en kies wie het aangaat — alleen zij krijgen een melding.','Quelque chose a changé ? Écrivez-le ici et choisissez qui est concerné — eux seuls sont prévenus.','Hat sich etwas geändert? Schreib es hier und wähle, wen es betrifft — nur diese Personen werden benachrichtigt.'],['No updates sent yet. Write your first one above.','Nog geen updates verstuurd. Schrijf je eerste hierboven.','Aucune mise à jour envoyée. Écrivez la première ci-dessus.','Noch keine Updates gesendet. Schreib dein erstes oben.'],['Readiness = how many of the people involved have confirmed everything. 100% means everyone confirmed.','Gereedheid = hoeveel betrokkenen alles hebben bevestigd. 100% betekent dat iedereen heeft bevestigd.','Préparation = combien de personnes impliquées ont tout confirmé. 100 % signifie que tout le monde a confirmé.','Bereitschaft = wie viele Beteiligte alles bestätigt haben. 100 % heißt: alle haben bestätigt.'],['How many of the people involved have confirmed everything.','Hoeveel betrokkenen alles hebben bevestigd.','Combien de personnes impliquées ont tout confirmé.','Wie viele Beteiligte alles bestätigt haben.'],['Every update you sent, and who has already read it (✓) or not yet (○).','Elke update die je verstuurde, en wie hem al gelezen heeft (✓) of nog niet (○).','Chaque mise à jour envoyée, et qui l’a déjà lue (✓) ou pas encore (○).','Jedes Update, das du gesendet hast, und wer es schon gelesen hat (✓) oder noch nicht (○).'],
+['My network','Mijn netwerk','Mon réseau','Mein Netzwerk'],['Find new people','Nieuwe mensen vinden','Trouver de nouvelles personnes','Neue Leute finden'],['+ Add','+ Toevoegen','+ Ajouter','+ Hinzufügen'],['Rating','Beoordeling','Note','Bewertung'],['Style','Stijl','Style','Stil'],['Book for an event','Boeken voor een evenement','Réserver pour un événement','Für ein Event buchen'],['+ Add to my network','+ Toevoegen aan mijn netwerk','+ Ajouter à mon réseau','+ Zu meinem Netzwerk hinzufügen'],['The artists and suppliers you work with. Tap someone to see their fee or book them for an event.','De artiesten en leveranciers met wie je samenwerkt. Tik op iemand om de prijs te zien of hen te boeken voor een evenement.','Les artistes et prestataires avec qui vous travaillez. Touchez une personne pour voir son tarif ou la réserver pour un événement.','Die Künstler und Dienstleister, mit denen du arbeitest. Tippe auf jemanden, um die Gage zu sehen oder sie für ein Event zu buchen.'],['Artists and suppliers on we.TRUSS you don’t work with yet. Add them to your network or send them a message.','Artiesten en leveranciers op we.TRUSS met wie je nog niet samenwerkt. Voeg ze toe aan je netwerk of stuur ze een bericht.','Artistes et prestataires sur we.TRUSS avec qui vous ne travaillez pas encore. Ajoutez-les à votre réseau ou envoyez-leur un message.','Künstler und Dienstleister auf we.TRUSS, mit denen du noch nicht arbeitest. Füge sie deinem Netzwerk hinzu oder schreib ihnen.'],['No one in your network matches.','Niemand in je netwerk komt overeen.','Personne dans votre réseau ne correspond.','Niemand in deinem Netzwerk passt.'],['No one new matches your search.','Niemand nieuw komt overeen met je zoekopdracht.','Personne de nouveau ne correspond à votre recherche.','Niemand Neues passt zu deiner Suche.'],['Can’t find someone? Invite them to we.TRUSS — it’s free for artists and suppliers.','Vind je iemand niet? Nodig hen uit op we.TRUSS — gratis voor artiesten en leveranciers.','Vous ne trouvez pas quelqu’un ? Invitez-le sur we.TRUSS — c’est gratuit pour les artistes et prestataires.','Jemand fehlt? Lade sie zu we.TRUSS ein — für Künstler und Dienstleister kostenlos.'],
+['Today','Vandaag','Aujourd’hui','Heute'],['Show all','Alles tonen','Tout afficher','Alle anzeigen'],['Show less','Minder tonen','Afficher moins','Weniger anzeigen'],['Unread messages','Ongelezen berichten','Messages non lus','Ungelesene Nachrichten'],['Past events & ratings','Afgelopen evenementen & beoordelingen','Événements passés & notes','Vergangene Events & Bewertungen'],['Things that need you, most urgent first','Wat jouw aandacht nodig heeft, dringendste eerst','Ce qui vous attend, le plus urgent d’abord','Was du erledigen musst, Dringendstes zuerst'],['Artists & suppliers to rate','Te beoordelen artiesten & leveranciers','Artistes & prestataires à noter','Zu bewertende Künstler & Dienstleister'],['✓ All done for today — enjoy your day.','✓ Alles gedaan voor vandaag — geniet van je dag.','✓ Tout est fait pour aujourd’hui — bonne journée.','✓ Für heute alles erledigt — genieß deinen Tag.'],
+['Hey Noor — here’s what’s coming up','Hey Noor — dit komt eraan','Salut Noor — voici ce qui arrive','Hey Noor — das steht an'],['Hey Pieter — here’s what’s coming up','Hey Pieter — dit komt eraan','Salut Pieter — voici ce qui arrive','Hey Pieter — das steht an'],['Your next gig','Je volgende optreden','Ta prochaine date','Dein nächster Gig'],['Your next job','Je volgende opdracht','Ta prochaine mission','Dein nächster Auftrag'],['Later gigs','Latere optredens','Dates suivantes','Spätere Gigs'],['Later jobs','Latere opdrachten','Missions suivantes','Spätere Aufträge'],['All details of this gig →','Alle details van dit optreden →','Tous les détails de cette date →','Alle Details zu diesem Gig →'],['All details of this job →','Alle details van deze opdracht →','Tous les détails de cette mission →','Alle Details zu diesem Auftrag →'],['Confirm you’ll be there','Bevestig dat je er bent','Confirme ta présence','Bestätige, dass du dabei bist'],['Confirm this job','Bevestig deze opdracht','Confirme cette mission','Bestätige diesen Auftrag'],['✓ Confirm','✓ Bevestigen','✓ Confirmer','✓ Bestätigen'],['You reported a problem','Je hebt een probleem gemeld','Tu as signalé un problème','Du hast ein Problem gemeldet'],['new update from the promoter','nieuwe update van de promotor','nouvelle mise à jour de l’organisateur','neues Update vom Veranstalter'],['new updates from the promoter','nieuwe updates van de promotor','nouvelles mises à jour de l’organisateur','neue Updates vom Veranstalter'],['Read','Lezen','Lire','Lesen'],['Contract to sign','Contract te ondertekenen','Contrat à signer','Vertrag zu unterschreiben'],['Unread message','Ongelezen bericht','Message non lu','Ungelesene Nachricht'],['Show promoters which days you’re free','Laat promotors zien wanneer je vrij bent','Montre aux organisateurs tes jours libres','Zeig Veranstaltern, wann du frei bist'],['No gigs yet. When a promoter books you, it shows up here.','Nog geen optredens. Als een promotor je boekt, zie je het hier.','Pas encore de dates. Quand un organisateur te réserve, ça apparaît ici.','Noch keine Gigs. Wenn ein Veranstalter dich bucht, erscheint es hier.'],['No jobs yet. When a promoter books you, it shows up here.','Nog geen opdrachten. Als een promotor je boekt, zie je het hier.','Pas encore de missions. Quand un organisateur te réserve, ça apparaît ici.','Noch keine Aufträge. Wenn ein Veranstalter dich bucht, erscheint es hier.'],
+['today','vandaag','aujourd’hui','heute'],['tomorrow','morgen','demain','morgen'],
+['Booked for','Geboekt voor','Réservé pour','Gebucht für'],
+['People','Mensen','Personnes','Personen'],['Readiness: % of people confirmed','Gereedheid: % bevestigde mensen','Préparation : % de personnes confirmées','Bereitschaft: % bestätigte Personen'],['Send update to the selected people','Stuur update naar de geselecteerde mensen','Envoyer aux personnes sélectionnées','Update an die ausgewählten Personen senden'],['☐ Select at least one person this affects.','☐ Selecteer minstens één betrokken persoon.','☐ Sélectionnez au moins une personne concernée.','☐ Wähle mindestens eine betroffene Person.'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -1926,12 +1999,16 @@ const PATTERNS = [
   [/^Reminder sent to (.+)\.$/, m => L(`Herinnering verstuurd naar ${m[1]}.`, `Rappel envoyé à ${m[1]}.`, `Erinnerung an ${m[1]} gesendet.`)],
   [/^✓ (.+) uploaded\.$/, m => L(`✓ ${m[1]} geüpload.`, `✓ ${m[1]} importé.`, `✓ ${m[1]} hochgeladen.`)],
   [/^Nachtwerk Collective · (\d+) upcoming events?$/, m => `Nachtwerk Collective · ${m[1]} ` + L(pl(m[1],'komend evenement','komende evenementen'), pl(m[1],'événement à venir','événements à venir'), pl(m[1],'anstehende Veranstaltung','anstehende Veranstaltungen'))],
+  [/^(\d+) of (\d+) people confirmed$/, m => L(`${m[1]} van ${m[2]} mensen bevestigd`,`${m[1]} personnes sur ${m[2]} confirmées`,`${m[1]} von ${m[2]} Personen bestätigt`)],
   [/^(\d+) of (\d+) parties confirmed$/, m => L(`${m[1]} van ${m[2]} partijen bevestigd`,`${m[1]} parties sur ${m[2]} confirmées`,`${m[1]} von ${m[2]} Parteien bestätigt`)],
   [/^(\d+) problems?$/, m => `${m[1]} ` + L(pl(m[1],'probleem','problemen'), pl(m[1],'problème','problèmes'), pl(m[1],'Problem','Probleme'))],
   [/^(\d+) waiting$/, m => `${m[1]} ` + L('wachtend','en attente','ausstehend')],
   [/^(\d+) open$/, m => `${m[1]} ` + L('open', pl(m[1],'ouvert','ouverts'), 'offen')],
   [/^(PROBLEM|WAITING) · (.+)$/, m => (m[1] === 'PROBLEM' ? L('PROBLEEM','PROBLÈME','PROBLEM') : L('WACHTEND','EN ATTENTE','AUSSTEHEND')) + ' · ' + DUE(m[2])],
+  [/^(Problem|Waiting) · ((?:Due|Overdue) .+)$/, m => (m[1] === 'Problem' ? L('Probleem','Problème','Problem') : L('Wachtend','En attente','Ausstehend')) + ' · ' + DUE(m[2])],
+  [/^((?:Due|Overdue) .+)$/, m => DUE(m[1])],
   [/^(.*)· in (\d+) days$/, m => m[1] + '· ' + L(`over ${m[2]} dagen`,`dans ${m[2]} jours`,`in ${m[2]} Tagen`)],
+  [/^in (\d+) days$/, m => L(`over ${m[1]} dagen`,`dans ${m[1]} jours`,`in ${m[1]} Tagen`)],
   [/^(.*)· (today|tomorrow)$/, m => m[1] + '· ' + (m[2] === 'today' ? L('vandaag','aujourd’hui','heute') : L('morgen','demain','morgen'))],
   [/^Everyone involved · (\d+) parties$/, m => L(`Alle betrokkenen · ${m[1]} partijen`,`Tous les intervenants · ${m[1]} parties`,`Alle Beteiligten · ${m[1]} Parteien`)],
   [/^updates seen (\d+)\/(\d+)$/, m => L('updates gezien ','mises à jour vues ','Updates gesehen ') + `${m[1]}/${m[2]}`],
@@ -1984,6 +2061,7 @@ const PATTERNS = [
   [/^📣 Update sent to (\d+) part(?:y|ies) — they get a notification in their own view\.$/, m => L(`📣 Update verstuurd naar ${m[1]} partij(en) — ze krijgen een melding in hun eigen weergave.`,`📣 Mise à jour envoyée à ${m[1]} partie(s) — notifiées dans leur propre vue.`,`📣 Update an ${m[1]} Partei(en) gesendet — sie werden in ihrer Ansicht benachrichtigt.`)],
   [/^★ Rating saved\. (.+) now has ★ ([\d.]+) from (\d+) reviews?\.$/, m => L(`★ Beoordeling opgeslagen. ${m[1]} heeft nu ★ ${m[2]} uit ${m[3]} beoordeling(en).`,`★ Évaluation enregistrée. ${m[1]} a maintenant ★ ${m[2]} sur ${m[3]} avis.`,`★ Bewertung gespeichert. ${m[1]} hat jetzt ★ ${m[2]} aus ${m[3]} Bewertung(en).`)],
   [/^✓ (.+) added to your network\.$/, m => L(`✓ ${m[1]} toegevoegd aan je netwerk.`,`✓ ${m[1]} ajouté à votre réseau.`,`✓ ${m[1]} zu deinem Netzwerk hinzugefügt.`)],
+  [/^✓ (.+) added to your network\. You’ll find them under “My network”\.$/, m => L(`✓ ${m[1]} toegevoegd aan je netwerk. Je vindt ze onder „Mijn netwerk”.`,`✓ ${m[1]} ajouté à votre réseau. Retrouvez-le sous « Mon réseau ».`,`✓ ${m[1]} zu deinem Netzwerk hinzugefügt. Du findest sie unter „Mein Netzwerk“.`)],
   [/^📩 Booking request sent to (.+)\. They’re now in (.+) as “Waiting”\.$/, m => L(`📩 Boekingsaanvraag verstuurd naar ${m[1]}. Nu in ${m[2]} als „Wachtend”.`,`📩 Demande envoyée à ${m[1]}. Désormais dans ${m[2]} comme « En attente ».`,`📩 Buchungsanfrage an ${m[1]} gesendet. Jetzt in ${m[2]} als „Ausstehend“.`)],
   [/^✉ Invite sent to (.+)\.$/, m => L(`✉ Uitnodiging verstuurd naar ${m[1]}.`,`✉ Invitation envoyée à ${m[1]}.`,`✉ Einladung an ${m[1]} gesendet.`)],
   [/^🎉 (.+) joined we\.TRUSS and is now in your network\. You can message them\.$/, m => L(`🎉 ${m[1]} is lid van we.TRUSS en zit nu in je netwerk. Je kunt een bericht sturen.`,`🎉 ${m[1]} a rejoint we.TRUSS et fait partie de votre réseau. Vous pouvez lui écrire.`,`🎉 ${m[1]} ist jetzt auf we.TRUSS und in deinem Netzwerk. Du kannst schreiben.`)],
@@ -2082,7 +2160,7 @@ function countStatus(e,s){ return e.parties.filter(p => p.status === s).length; 
 function ringColor(r){ return r >= 80 ? 'var(--acid)' : r >= 50 ? 'var(--cyan)' : 'var(--mag)'; }
 // small ⓘ that explains a term on hover / tap
 function infoTip(text){ return `<span class="info-tip" tabindex="0" role="note"><span aria-hidden="true">i</span><span class="info-bubble">${text}</span></span>`; }
-function ring(r, big){ return `<div class="ring ${big?'big':''}" style="--p:${r};--c:${ringColor(r)}" title="Readiness: % of parties confirmed"><span>${r}%</span></div>`; }
+function ring(r, big){ return `<div class="ring ${big?'big':''}" style="--p:${r};--c:${ringColor(r)}" title="Readiness: % of people confirmed"><span>${r}%</span></div>`; }
 function pill(status){ const s = STATUS[status]; return `<span class="pill ${s.cls}">${s.label}</span>`; }
 function unreadUpdates(e,p){ return e.updates.filter(u => u.affects.includes(p.id) && !u.seenBy[p.id]); }
 function myParties(role){ const out = []; EVENTS.forEach(e => e.parties.forEach(p => { if (p.user === role) out.push({ e, p }); })); return out.sort((a,b) => a.e.date.localeCompare(b.e.date)); }
@@ -2528,7 +2606,7 @@ function promoterHome(){
           <div class="vn">${esc(e.venue)} · ${esc(e.city)}</div></div>
       </div>
       <div class="ev-mid">${ring(r)}
-        <div class="ringlbl"><b>Readiness ${infoTip('How many of the people involved have confirmed everything.')}</b>${e.parties.length - pr - wt} of ${e.parties.length} parties confirmed</div></div>
+        <div class="ringlbl"><b>Readiness ${infoTip('How many of the people involved have confirmed everything.')}</b>${e.parties.length - pr - wt} of ${e.parties.length} people confirmed</div></div>
       <div class="ev-chips">
         ${pr ? `<span class="pill bad">${pr} problem${pr>1?'s':''}</span>` : ''}
         ${wt ? `<span class="pill wait">${wt} waiting</span>` : ''}
@@ -2544,23 +2622,59 @@ function promoterHome(){
       ${a.rating ? `<div class="done">${starsHtml(a.rating.stars)}</div>` : `<button class="btn solid sm" data-act="rate" data-id="${pe.id}:${i}">★ Rate</button>`}
     </div>`).join('')}`).join('');
 
-  const SHOW = 4;
   return `<main class="wrap">
     <section class="hello"><h1>Hi ${USERS.promoter.first}, here’s your season.</h1>
       <p>Nachtwerk Collective · ${EVENTS.length} upcoming event${EVENTS.length === 1 ? '' : 's'}</p>
       <button class="btn solid add-event-btn" data-act="new-event">Add event</button></section>
 
+    ${todayBox()}
+
     <h2 class="sec">Upcoming events</h2>
     <div class="ev-row">${evCards}</div>
 
-    <div class="dash-blocks one">
-      <div class="card">
-        <h3>Rate artists & suppliers ${toRateN ? `<span class="count pill wait">${toRateN} to rate</span>` : ''}</h3>
-        ${rateRows}
-      </div>
-    </div>
+    <details class="card rate-past">
+      <summary><b>Past events &amp; ratings</b>${toRateN ? `<span class="count pill wait">${toRateN} to rate</span>` : '<span class="count pill ok">All rated</span>'}<span class="doc-chev">▾</span></summary>
+      ${rateRows}
+    </details>
     <div class="spacer"></div>
   </main>`;
+}
+// "Today": everything that needs the promoter, from all tabs, most urgent first — each line has one direct button
+function todayBox(){
+  const lines = [];   // [rank, html]
+  const line = (cls, title, sub, btn) => `<div class="today-line"><span class="dot ${cls}"></span>
+      <div class="today-tx"><div class="today-t">${title}</div><small>${sub}</small></div>${btn}</div>`;
+  openItems(EVENTS).forEach(({ e, p }) => {
+    const due = dueLabel(p, e), bad = p.status === 'problem';
+    lines.push([bad ? 0 : due.urgent ? 1 : 4, line(bad ? 'bad' : 'wait',
+      `<b data-notr>${esc(p.name)}</b> <span class="today-sep">—</span> <span>${esc(p.issue || 'Waiting for confirmation.')}</span>`,
+      `<span data-notr>${esc(e.name)}</span> · <span>${due.txt}</span>`,
+      `<button class="btn sm ${bad ? 'solid' : 'ghost'}" data-act="jump" data-id="${p.id}">View</button>`)]);
+  });
+  const drafts = DOCS.filter(d => d.kind === 'contract' && d.status === 'draft');
+  if (drafts.length) lines.push([2, line('wait',
+    `<b class="mono">${drafts.length}</b> <span>Contract drafts ready to send</span>`,
+    `<span data-notr>${[...new Set(drafts.map(d => findEvent(d.eid).name))].map(esc).join(', ')}</span>`,
+    `<button class="btn sm ghost" data-act="today-docs">Send</button>`)]);
+  const unread = convosFor('promoter').filter(c => convoUnread('promoter', c));
+  if (unread.length) lines.push([3, line('msg',
+    `<b class="mono">${msgUnread('promoter')}</b> <span>Unread messages</span>`,
+    `<span data-notr>${unread.map(c => esc(profile(c.with).name)).join(', ')}</span>`,
+    `<button class="btn sm ghost" data-act="open-convo" data-id="${unread[0].id}">Open</button>`)]);
+  const toR = []; PAST_EVENTS.forEach(pe => pe.artists.forEach((a, i) => { if (!a.rating) toR.push({ pe, i }); }));
+  if (toR.length) lines.push([5, line('off',
+    `<b class="mono">${toR.length}</b> <span>Artists &amp; suppliers to rate</span>`,
+    `<span data-notr>${[...new Set(toR.map(x => x.pe.name))].map(esc).join(', ')}</span>`,
+    `<button class="btn sm ghost" data-act="rate" data-id="${toR[0].pe.id}:${toR[0].i}">Rate</button>`)]);
+  lines.sort((a, b) => a[0] - b[0]);
+  const SHOW = 5, all = S.todayAll, shown = all ? lines : lines.slice(0, SHOW);
+  if (!lines.length) return `<section class="todo-box done today"><div class="todo-hd"><b>Today</b></div>
+      <p class="todo-ok">✓ All done for today — enjoy your day.</p></section>`;
+  return `<section class="todo-box today">
+    <div class="todo-hd"><b>Today</b><span class="todo-sum"><span>Things that need you, most urgent first</span> · <b class="mono">${lines.length}</b></span></div>
+    ${shown.map(x => x[1]).join('')}
+    ${lines.length > SHOW ? `<button class="linkbtn today-more" data-act="today-all">${all ? 'Show less' : `<span>Show all</span> (${lines.length})`}</button>` : ''}
+  </section>`;
 }
 function dashHint(){ return `<p class="dash-hint">Tap a tile to see the details.</p>`; }
 
@@ -2584,7 +2698,7 @@ function openList(items, showEvent){
       <div class="body">
         <div class="t">${esc(p.name)}<small>${TYPE_LABEL[p.type]}${showEvent?' · '+esc(e.name):''}</small></div>
         <p>${esc(p.issue || 'Waiting for confirmation.')}</p>
-        <div class="due ${due.urgent?'urgent':''}">${s.label.toUpperCase()} · ${due.txt}</div>
+        <div class="due ${due.urgent?'urgent':''}">${s.label} · ${due.txt}</div>
       </div>
       <button class="btn sm ghost" data-act="jump" data-id="${p.id}">View</button>
     </li>`;
@@ -2687,7 +2801,7 @@ function promoterEvent(e){
           ${openList(items, false)}</details>`
         : '<section class="todo-box done ev-todo"><div class="todo-hd"><b>To do</b></div><p class="todo-ok">✓ All done — everyone has confirmed.</p></section>';
       const tabsRow = `<div class="evtabs" role="tablist">
-        ${tb('parties', 'Parties', e.parties.length)}${tb('updates', 'Updates', e.updates.length)}${tb('docs', 'Documents', evDocs.length)}</div>`;
+        ${tb('parties', 'People', e.parties.length)}${tb('updates', 'Updates', e.updates.length)}${tb('docs', 'Documents', evDocs.length)}</div>`;
       let body = '';
       if (t === 'parties') body = `<p class="muted ev-tip">Tap someone to see what’s agreed with them.</p>
         <div class="plist">${e.parties.map(p => partyRow(e,p)).join('')}</div>`;
@@ -2704,7 +2818,7 @@ function promoterEvent(e){
           <div class="tpls">${e.templates.map((tp,i) => `<button class="tpl" data-act="tpl" data-id="${i}">${esc(tp.t)}</button>`).join('')}</div>
           <div class="lblrow"><span>Who does this affect?</span><button class="linkbtn" data-act="selall">Select all</button></div>
           <div class="checks">${e.parties.map(p => `<label class="chk"><input type="checkbox" name="aff" value="${p.id}"><span>${esc(p.name)}<small>${TYPE_LABEL[p.type]}</small></span></label>`).join('')}</div>
-          <button class="btn solid full" data-act="post" data-id="${e.id}">${I.send} Send update to selected parties</button>
+          <button class="btn solid full" data-act="post" data-id="${e.id}">${I.send} Send update to the selected people</button>
         </div>
         <h4 class="sub-h">Sent updates ${infoTip('Every update you sent, and who has already read it (✓) or not yet (○).')}</h4>
         <div class="card">
@@ -2819,43 +2933,64 @@ function netMatches(d){
   if (f === 'supplier' && d.kind !== 'supplier') return false;
   if (!d.onPlatform) return false;   // the network only lists people who are on we.TRUSS
   if (f === 'mine' && !d.inNetwork) return false;
+  const tab = S.netTab || 'mine';
+  if (tab === 'mine' && !d.inNetwork) return false;
+  if (tab === 'find' && d.inNetwork) return false;
   if (f === 'avail' && !(S.netDate && isAvailable(availOn(d.id, S.netDate)))) return false;
   return !q || [d.name, d.sub, d.city, ...d.tags].join(' ').toLowerCase().includes(q);
 }
+// one calm row per person; tap the row to see fee, tags and the booking button
 function netCard(d){
-  const convo = CONVOS.find(c => c.with === d.id);
-  const status = !d.onPlatform
-    ? (d.invited ? '<span class="pill wait">Invite sent</span>' : '<span class="pill off">Not on we.TRUSS yet</span>')
-    : d.inNetwork ? '<span class="pill ok">In your network</span>' : '';
-  const actions = !d.onPlatform
-    ? `<button class="btn sm solid full" data-act="platform-invite" data-id="${d.id}" ${d.invited?'disabled':''}>${d.invited?'✓ Invite sent':'✉ Invite to we.TRUSS'}</button>`
-    : `${d.inNetwork ? '' : `<button class="btn sm" data-act="net-add" data-id="${d.id}">+ Add to network</button>`}
-       <button class="btn sm solid" data-act="message" data-id="${d.id}">${convo ? 'Open chat' : 'Message'}</button>
-       <button class="btn sm ghost" data-act="event-invite" data-id="${d.id}">Book for event</button>`;
-  return `<div class="net-card ${netMatches(d)?'':'hide'}" data-id="${d.id}" data-search="${esc([d.name,d.sub,d.city,...d.tags].join(' ').toLowerCase())}">
-    <div class="net-top"><span class="av big">${esc(initials(d.name))}</span>
-      <div class="net-id"><div class="ptype">${d.kind === 'artist' ? 'Artist' : 'Supplier'}</div><b>${esc(d.name)}</b><small>${esc(d.sub)}</small></div></div>
-    <div class="net-meta"><span>${I.pin} ${esc(d.city)}</span><span class="mono">${esc(d.price)}</span></div>
-    ${scoreChip(d.name)}
-    <div class="net-tags">${d.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-    <div class="net-status">${status}</div>
-    <div class="net-actions">${actions}</div>
+  const convo = CONVOS.find(c => c.with === d.id), open = S.netOpen === d.id, sc = artistScore(d.name);
+  const main = d.inNetwork
+    ? `<button class="btn sm ghost" data-act="message" data-id="${d.id}">Message</button>`
+    : `<button class="btn sm solid" data-act="net-add" data-id="${d.id}">+ Add</button>`;
+  return `<div class="net-card net-row-wrap ${open ? 'open' : ''} ${netMatches(d) ? '' : 'hide'}" data-id="${d.id}">
+    <div class="net-row">
+      <button class="net-row-main" data-act="net-open" data-id="${d.id}" aria-expanded="${open}">
+        <span class="av">${esc(initials(d.name))}</span>
+        <span class="net-row-id"><b>${esc(d.name)}</b><small><span>${d.kind === 'artist' ? 'Artist' : 'Supplier'}</span> · ${esc(d.sub)}</small></span>
+        <span class="net-row-city">${I.pin} ${esc(d.city)}</span>
+        <span class="net-row-score">${sc.count ? `★ <b class="mono">${sc.avg.toFixed(1)}</b>` : '<small>New</small>'}</span>
+        <span class="prow-chev">${open ? '▴' : '▾'}</span>
+      </button>
+      <div class="net-row-act">${main}</div>
+    </div>
+    ${open ? `<div class="net-detail">
+      <dl class="net-dl">
+        <div><dt>Fee</dt><dd class="mono">${esc(d.price)}</dd></div>
+        <div><dt>Rating</dt><dd>${scoreChip(d.name)}</dd></div>
+        <div><dt>Style</dt><dd><span class="net-tags">${d.tags.map(t => `<span>${esc(t)}</span>`).join('')}</span></dd></div>
+      </dl>
+      <div class="net-detail-act">
+        <button class="btn sm solid" data-act="event-invite" data-id="${d.id}">Book for an event</button>
+        <button class="btn sm ghost" data-act="message" data-id="${d.id}">Message</button>
+        ${d.inNetwork ? '' : `<button class="linkbtn" data-act="net-add" data-id="${d.id}">+ Add to my network</button>`}
+      </div>
+    </div>` : ''}
   </div>`;
 }
+
 function networkView(){
-  const f = S.netF || 'all';
-  const count = DIRECTORY.filter(d => d.inNetwork).length;
+  const f = S.netF || 'all', tab = S.netTab || 'mine';
+  const people = DIRECTORY.filter(d => d.onPlatform);
+  const nMine = people.filter(d => d.inNetwork).length, nNew = people.length - nMine;
   const chip = (id, label) => `<button class="fchip ${f===id?'on':''}" data-act="net-filter" data-id="${id}">${label}</button>`;
+  const tb = (id, label, n) => `<button class="evt ${tab === id ? 'on' : ''}" data-act="net-tab" data-id="${id}">${label}<span class="evt-n">${n}</span></button>`;
+  const list = people.filter(d => tab === 'mine' ? d.inNetwork : !d.inNetwork);
   return `<main class="wrap">
     <section class="hello"><h1>Your network</h1>
-      <p>Find artists and suppliers, add them to your network, message them or book them for an event. ${count} contacts in your network.</p></section>
+      <p>${tab === 'mine' ? 'The artists and suppliers you work with. Tap someone to see their fee or book them for an event.'
+        : 'Artists and suppliers on we.TRUSS you don’t work with yet. Add them to your network or send them a message.'}</p></section>
+    <div class="evtabs net-tabs" role="tablist">${tb('mine', 'My network', nMine)}${tb('find', 'Find new people', nNew)}</div>
     <div class="net-tools">
       <input id="net-q" type="search" placeholder="Search by name, genre, service or city…" value="${esc(S.netQ||'')}" autocomplete="off">
-      <div class="fchips">${chip('all','All')}${chip('artist','Artists')}${chip('supplier','Suppliers')}${chip('mine','In my network')}</div>
-      <button class="btn solid" data-act="new-invite">✉ Invite someone new</button>
+      <div class="fchips">${chip('all','All')}${chip('artist','Artists')}${chip('supplier','Suppliers')}</div>
     </div>
-    <div class="net-grid">${DIRECTORY.filter(d => d.onPlatform).map(netCard).join('')}</div>
-    <div class="empty net-empty ${DIRECTORY.some(netMatches)?'hide':''}">No one matches your search. Invite them to we.TRUSS with the button above.</div>
+    <div class="net-list">${list.map(netCard).join('')}</div>
+    <div class="empty net-empty ${list.some(netMatches)?'hide':''}">${tab === 'mine' ? 'No one in your network matches.' : 'No one new matches your search.'}</div>
+    <div class="net-invite"><span>Can’t find someone? Invite them to we.TRUSS — it’s free for artists and suppliers.</span>
+      <button class="btn sm" data-act="new-invite">✉ Invite someone new</button></div>
     <div class="spacer"></div>
   </main>`;
 }
@@ -2863,9 +2998,16 @@ function networkView(){
 /* ---------------- views: messages (all roles) ---------------- */
 function convoName(c, role){ return role === 'promoter' ? profile(c.with).name : 'Jonas Verbeke'; }
 function convoSub(c, role){ const d = profile(c.with); return role === 'promoter' ? (d.kind === 'artist' ? 'Artist' : 'Supplier') + ' · ' + d.sub : 'Promoter · Nachtwerk Collective'; }
+// which conversation is open: the one asked for, else (on a wide screen) the newest / unread one so the page is never half empty
+function activeConvo(role){
+  const list = convosFor(role).slice().sort((a,b) => convoUnread(role,b) - convoUnread(role,a));
+  const wide = role !== 'promoter' || window.matchMedia('(min-width:761px)').matches;
+  return { list, active: list.find(c => c.id === S.id) || (wide && !S.msgList ? list[0] : null) || null };
+}
+// the events this conversation is about (the person is booked for them)
+function convoEvents(c){ const n = profile(c.with).name; return EVENTS.filter(e => e.parties.some(p => p.name === n)); }
 function messagesView(){
-  const role = S.role, list = convosFor(role).slice().sort((a,b) => convoUnread(role,b) - convoUnread(role,a));
-  const active = list.find(c => c.id === S.id) || (role !== 'promoter' ? list[0] : null);
+  const role = S.role, { list, active } = activeConvo(role);
   const replies = role === 'promoter'
     ? ['Are you available on that date?', 'Can you send me your rider?', 'Great, it’s confirmed!', 'What’s your fee for a 90-minute set?']
     : role === 'artist' ? ['Yes, I’m available!', 'I’ll send my rider today.', 'Thanks, see you there!'] : ['Yes, we can do that.', 'I’ll send a quote today.', 'All equipment is confirmed.'];
@@ -2873,15 +3015,16 @@ function messagesView(){
     const n = active && active.id === c.id ? 0 : convoUnread(role, c), m = lastMsg(c);   // the open chat counts as read
     return `<button class="conv ${active && active.id===c.id?'on':''}" data-act="open-convo" data-id="${c.id}">
       <span class="av">${esc(initials(convoName(c,role)))}</span>
-      <span class="conv-tx"><b>${esc(convoName(c,role))}</b><small>${m ? (isMine(role,m)?'You: ':'') + esc(m.text) : 'New conversation'}</small></span>
+      <span class="conv-tx"><b>${esc(convoName(c,role))}</b>${convoEvents(c).length ? `<span class="conv-ev" data-notr>${convoEvents(c).map(e => esc(e.name)).join(' · ')}</span>` : ''}<small>${m ? (isMine(role,m)?'You: ':'') + esc(m.text) : 'New conversation'}</small></span>
       <span class="conv-r"><small class="mono">${m ? esc(m.time.replace(/^.*· /,'')) : ''}</small>${n?`<span class="badge">${n}</span>`:''}</span>
     </button>`;
   }).join('') : '<div class="empty">No conversations yet.</div>';
   const thread = active ? `<div class="thread">
       <div class="thread-hd">
-        ${role === 'promoter' ? `<button class="back mobile-only" data-act="messages">${I.back} All chats</button>` : ''}
+        ${role === 'promoter' ? `<button class="back mobile-only" data-act="msg-list">${I.back} All chats</button>` : ''}
         <span class="av">${esc(initials(convoName(active,role)))}</span>
-        <div><b>${esc(convoName(active,role))}</b><small>${esc(convoSub(active,role))}</small></div>
+        <div><b>${esc(convoName(active,role))}</b><small>${esc(convoSub(active,role))}</small>
+          ${convoEvents(active).length ? `<span class="thread-ev"><span>Booked for</span> ${convoEvents(active).map(e => `<button class="linkbtn" data-notr data-act="${role === 'promoter' ? 'open-event' : 'open-mine'}" data-id="${role === 'promoter' ? e.id : e.parties.find(p => p.name === profile(active.with).name).id}">${esc(e.name)}</button>`).join(', ')}</span>` : ''}</div>
         ${role === 'promoter' ? scoreChip(profile(active.with).name) : ''}
       </div>
       <div class="bubbles" id="bubbles">${active.msgs.map(m => `<div class="bubble ${isMine(role,m)?'me':'them'}">
@@ -3039,7 +3182,7 @@ function docsView(){
       <summary class="doc-ev-hd">
         <div class="dateblock"><div class="m">${dp.dow}</div><div class="d">${dp.day}</div><div class="m">${dp.mon}</div></div>
         <div class="doc-ev-tx"><b data-notr>${esc(e.name)}</b><small data-notr>${esc(e.venue)} · ${esc(e.city)}</small></div>
-        <div class="doc-ev-sum">${nTodo ? `<span class="pill wait"><span>To do</span>: ${nTodo}</span>` : '<span class="pill ok">Up to date</span>'}<span class="doc-ev-n mono">${mine.length}</span><span class="doc-chev">▾</span></div>
+        <div class="doc-ev-sum">${nTodo ? `<span class="pill wait"><span>To do</span>&nbsp;<b class="mono">${nTodo}</b></span>` : '<span class="pill ok">Up to date</span>'}<span class="doc-ev-n mono">${mine.length}</span><span class="doc-chev">▾</span></div>
       </summary>
       ${(f === 'all' || f === 'todo' || f === 'contracts' || c.length) && f !== 'files' && f !== 'private' ? sub('Contracts', c, emptyC) : ''}
       ${f !== 'contracts' && f !== 'todo' ? sub('Files', fl, emptyF) : ''}
@@ -3170,54 +3313,91 @@ function myRating(name){
     </div>`).join('')}</div>
   </div>`;
 }
+// artist / supplier start page: "Today" on top, then the next gig/job in full, then the rest — no tiles to click first
+function myGigCard(role, e, p){
+  const isA = role === 'artist', c = isA ? 'var(--mag)' : 'var(--acid)';
+  const d = dparts(e.date), n = unreadUpdates(e,p).length;
+  const myStatus = p.status === 'confirmed' ? `<span class="pill ok">Confirmed</span>`
+    : p.status === 'problem' ? `<span class="pill bad">Problem reported</span>` : `<span class="pill wait">Please confirm</span>`;
+  return `<button class="gig-card" style="--c:${c}" data-act="open-mine" data-id="${p.id}">
+    ${n?`<span class="badge" style="position:absolute;top:-9px;right:-9px;height:24px;min-width:24px;font-size:12px">${n}</span>`:''}
+    <div class="dateblock"><div class="m">${d.dow}</div><div class="d" style="${isA?'':'color:var(--acid);text-shadow:0 0 12px rgba(94,234,212,.5)'}">${d.day}</div><div class="m">${d.mon}</div></div>
+    <div class="mid">
+      <div class="nm">${esc(e.name)}</div>
+      <div class="vn">${esc(e.venue)} · ${esc(e.city)}</div>
+      <div class="tm">${isA ? 'Set '+esc(p.setTime) : 'Load-in '+esc(p.loadIn)}</div>
+    </div>
+    <div class="right">${myStatus}${n?`<span class="newline">● ${n} new update${n>1?'s':''}</span>`:'<span class="muted" style="font-size:12px">Up to date</span>'}</div>
+  </button>`;
+}
+function myTodayBox(role){
+  const lines = [], isA = role === 'artist';
+  const line = (cls, title, sub, btn) => `<div class="today-line"><span class="dot ${cls}"></span>
+      <div class="today-tx"><div class="today-t">${title}</div><small>${sub}</small></div>${btn}</div>`;
+  myParties(role).forEach(({ e, p }) => {
+    if (p.status === 'waiting') lines.push([1, line('wait',
+      `<span>${isA ? 'Confirm you’ll be there' : 'Confirm this job'}</span>`,
+      `<span data-notr>${esc(e.name)}</span> · <span>${dueLabel(p, e).txt}</span>`,
+      `<button class="btn sm solid" data-act="confirm" data-id="${p.id}">✓ Confirm</button>`)]);
+    if (p.status === 'problem') lines.push([0, line('bad',
+      `<span>You reported a problem</span>`, `<span data-notr>${esc(e.name)}</span>`,
+      `<button class="btn sm ghost" data-act="open-mine" data-id="${p.id}">View</button>`)]);
+    const n = unreadUpdates(e, p).length;
+    if (n) lines.push([2, line('msg',
+      `<b class="mono">${n}</b> <span>${n > 1 ? 'new updates from the promoter' : 'new update from the promoter'}</span>`,
+      `<span data-notr>${esc(e.name)}</span>`,
+      `<button class="btn sm ghost" data-act="open-mine" data-id="${p.id}">Read</button>`)]);
+  });
+  const sign = docsFor(role).filter(d => docNeedsMe(d, role));
+  if (sign.length) lines.push([1, line('wait',
+    `<b class="mono">${sign.length}</b> <span>${sign.length > 1 ? 'Contracts to sign' : 'Contract to sign'}</span>`,
+    `<span data-notr>${[...new Set(sign.map(d => findEvent(d.eid).name))].map(esc).join(', ')}</span>`,
+    `<button class="btn sm solid" data-act="today-docs">✍ Sign</button>`)]);
+  const unread = msgUnread(role);
+  if (unread) lines.push([3, line('msg',
+    `<b class="mono">${unread}</b> <span>${unread > 1 ? 'Unread messages' : 'Unread message'}</span>`,
+    `<span data-notr>Jonas Verbeke</span>`,
+    `<button class="btn sm ghost" data-act="messages">Open</button>`)]);
+  lines.sort((x, y) => x[0] - y[0]);
+  if (!lines.length) return `<section class="todo-box done today"><div class="todo-hd"><b>Today</b></div>
+      <p class="todo-ok">✓ All done for today — enjoy your day.</p></section>`;
+  return `<section class="todo-box today">
+    <div class="todo-hd"><b>Today</b><span class="todo-sum"><span>Things that need you, most urgent first</span> · <b class="mono">${lines.length}</b></span></div>
+    ${lines.map(x => x[1]).join('')}
+  </section>`;
+}
 function myHome(role){
   const list = myParties(role), isA = role === 'artist';
-  const c = isA ? 'var(--mag)' : 'var(--acid)';
   const myName = isA ? USERS.artist.name : 'LumenSound BV', sc = artistScore(myName);
-  const toConfirm = list.filter(x => x.p.status === 'waiting').length;
-  const newUpd = list.reduce((n,x) => n + unreadUpdates(x.e, x.p).length, 0);
-  const pid = myProfileId(role), cal = AVAIL[pid] || {};
-  const lastN = Object.values(cal).filter(v => v === 'last').length;
-  const tab = dashTab(role, 'gigs');
-  const tiles = dashTiles(role, tab, [
-    ['gigs',   isA ? '🎤' : '🔧', isA ? 'My upcoming gigs' : 'My upcoming jobs', toConfirm ? `${toConfirm} to confirm` : (newUpd ? `${newUpd} new update${newUpd>1?'s':''}` : 'All up to date'), list.length, toConfirm || newUpd ? 'new' : 'ok'],
-    ['avail',  '📅', 'My availability', lastN ? `${lastN} last-minute day${lastN>1?'s':''}` : 'Set your free days', null, ''],
-    ['rating', '★',  'My rating', sc.count ? `${sc.count} review${sc.count>1?'s':''}` : 'No ratings yet', sc.count ? sc.avg.toFixed(1) : '', 'ok']
-  ]);
-  if (tab === 'rating') return `<main class="wrap" style="max-width:760px">
-    <section class="hello"><h1>Hey ${USERS[role].first} — your upcoming ${isA?'gigs':'jobs'}</h1><p>${esc(USERS[role].org)}</p></section>
-    ${tiles}<div class="dash-section">${myRating(myName) || '<div class="empty">No ratings yet.</div>'}</div><div class="spacer"></div></main>`;
-  if (tab === 'avail') return `<main class="wrap" style="max-width:760px">
-    <section class="hello"><h1>Hey ${USERS[role].first} — your upcoming ${isA?'gigs':'jobs'}</h1><p>${esc(USERS[role].org)}</p></section>
-    ${tiles}<div class="dash-section">${availabilitySection(pid)}</div><div class="spacer"></div></main>`;
-  if (!tab) return `<main class="wrap" style="max-width:760px">
-    <section class="hello"><h1>Hey ${USERS[role].first} — your upcoming ${isA?'gigs':'jobs'}</h1><p>${esc(USERS[role].org)}</p></section>
-    ${tiles}${dashHint()}<div class="spacer"></div></main>`;
+  const pid = myProfileId(role);
+  const next = list[0], later = list.slice(1);
+  const facts = next ? (isA
+    ? [['Set time', next.p.setTime], ['Stage', next.p.stage], ['Arrival', next.p.arrival]]
+    : [['Load-in', next.p.loadIn], ['Soundcheck', next.p.soundcheck], ['Load-out', next.p.loadOut]]) : [];
   return `<main class="wrap" style="max-width:760px">
-    <section class="hello"><h1>Hey ${USERS[role].first} — your upcoming ${isA?'gigs':'jobs'}</h1>
-      <p>${esc(USERS[role].org)}</p></section>
-    ${tiles}
-    <div class="dash-section">
-    <h2 class="sec">My upcoming ${isA?'gigs':'jobs'} · ${list.length}</h2>
-    <div class="mine">
-      ${list.map(({e,p}) => {
-        const d = dparts(e.date), n = unreadUpdates(e,p).length;
-        const myStatus = p.status === 'confirmed' ? `<span class="pill ok">Confirmed</span>`
-          : p.status === 'problem' ? `<span class="pill bad">Problem reported</span>` : `<span class="pill wait">Please confirm</span>`;
-        return `<button class="gig-card" style="--c:${c}" data-act="open-mine" data-id="${p.id}">
-          ${n?`<span class="badge" style="position:absolute;top:-9px;right:-9px;height:24px;min-width:24px;font-size:12px">${n}</span>`:''}
-          <div class="dateblock"><div class="m">${d.dow}</div><div class="d" style="${isA?'':'color:var(--acid);text-shadow:0 0 12px rgba(94,234,212,.5)'}">${d.day}</div><div class="m">${d.mon}</div></div>
-          <div class="mid">
-            <div class="nm">${esc(e.name)}</div>
-            <div class="vn">${esc(e.venue)} · ${esc(e.city)}</div>
-            <div class="tm">${isA ? 'Set '+esc(p.setTime) : 'Load-in '+esc(p.loadIn)}</div>
-          </div>
-          <div class="right">${myStatus}${n?`<span class="newline">● ${n} new update${n>1?'s':''}</span>`:'<span class="muted" style="font-size:12px">Up to date</span>'}</div>
-        </button>`;
-      }).join('')}
-    </div>
+    <section class="hello"><h1>Hey ${USERS[role].first} — here’s what’s coming up</h1><p>${esc(USERS[role].org)}</p></section>
+
+    ${myTodayBox(role)}
+
+    ${next ? `<h2 class="sec"><span>${isA ? 'Your next gig' : 'Your next job'}</span> · <span>${daysToGo(next.e)}</span></h2>
+    <div class="next-gig">
+      ${myGigCard(role, next.e, next.p)}
+      <dl class="net-dl next-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd class="mono">${esc(v || '—')}</dd></div>`).join('')}</dl>
+      <button class="btn sm ghost" data-act="open-mine" data-id="${next.p.id}">${isA ? 'All details of this gig →' : 'All details of this job →'}</button>
+    </div>` : `<div class="empty">${isA ? 'No gigs yet. When a promoter books you, it shows up here.' : 'No jobs yet. When a promoter books you, it shows up here.'}</div>`}
+
+    ${later.length ? `<h2 class="sec"><span>${isA ? 'Later gigs' : 'Later jobs'}</span> · <span data-notr>${later.length}</span></h2>
+    <div class="mine">${later.map(({e,p}) => myGigCard(role, e, p)).join('')}</div>` : ''}
+
+    <details class="card my-more">
+      <summary><b>My availability</b><small>Show promoters which days you’re free</small><span class="doc-chev">▾</span></summary>
+      ${availabilitySection(pid)}
+    </details>
+    <details class="card my-more">
+      <summary><b>My rating</b><small>${sc.count ? `★ ${sc.avg.toFixed(1)} · ${sc.count} review${sc.count>1?'s':''}` : 'No ratings yet'}</small><span class="doc-chev">▾</span></summary>
+      ${myRating(myName) || '<div class="empty">No ratings yet.</div>'}
+    </details>
     <p class="muted" style="font-size:13px;margin-top:22px">You only see the events you’re booked for — and only the information that concerns you.</p>
-    </div>
     <div class="spacer"></div>
   </main>`;
 }
@@ -3341,7 +3521,7 @@ function render(){
   } else if (S.screen === 'messages'){
     body = messagesView();
     const role = S.role, list = convosFor(role);
-    const active = list.find(c => c.id === S.id) || (role !== 'promoter' ? list[0] : null);
+    const { active } = activeConvo(role);
     // opening a conversation = its incoming messages are now read
     if (active) after.push(() => active.msgs.forEach(m => { if (!isMine(role, m)) m.read = true; }));
   } else if (S.role === 'promoter'){
@@ -3593,7 +3773,7 @@ const ACTIONS = {
     const text = $('#upd-text').value.trim();
     const affects = [...document.querySelectorAll('input[name=aff]:checked')].map(c => c.value);
     if (!text){ toast('✎ Write the change first (or tap a suggestion).', 'bad'); $('#upd-text').focus(); return; }
-    if (!affects.length){ toast('☐ Select at least one party this affects.', 'bad'); return; }
+    if (!affects.length){ toast('☐ Select at least one person this affects.', 'bad'); return; }
     e.updates.unshift({ id:'u'+Date.now(), text, time:nowStr(), affects, seenBy:{} });
     render();
     toast(`📣 Update sent to ${affects.length} part${affects.length>1?'ies':'y'} — they get a notification in their own view.`, 'ok');
@@ -3689,10 +3869,12 @@ const ACTIONS = {
   /* ---- network ---- */
   network(){ S.id = null; go('network'); },
   'net-filter'(f){ S.netF = f; render(); },
+  'net-tab'(t){ S.netTab = t; S.netOpen = null; render(); },
+  'net-open'(id){ S.netOpen = S.netOpen === id ? null : id; render(); },
   'net-date-clear'(){ S.netDate = null; if (S.netF === 'avail') S.netF = 'all'; render(); },
   'net-add'(pid){
-    const d = profile(pid); d.inNetwork = true; render();
-    toast(`✓ ${esc(d.name)} added to your network.`, 'ok');
+    const d = profile(pid); d.inNetwork = true; S.netOpen = null; render();
+    toast(`✓ ${esc(d.name)} added to your network. You’ll find them under “My network”.`, 'ok');
   },
   'event-invite'(pid){ openEventInvite(pid); },
   'send-event-invite'(pid){
@@ -3790,14 +3972,17 @@ const ACTIONS = {
     toast('📄 Contracts sent — they get a notification and find them under Documents.', 'ok');
     if (offline.length) toast(`✉ ${esc(offline.join(', '))} ${offline.length > 1 ? 'aren’t' : 'isn’t'} on we.TRUSS yet — it goes out by email.`);
   },
-  messages(){ go('messages'); },
+  messages(){ S.msgList = false; go('messages'); },
   message(pid){
     let c = CONVOS.find(x => x.with === pid);
     if (!c){ c = { id:'c-' + pid, with:pid, msgs:[] }; CONVOS.unshift(c); }
     go('messages', c.id);
     setTimeout(() => $('#msg-text') && $('#msg-text').focus(), 50);
   },
-  'open-convo'(id){ go('messages', id); },
+  'open-convo'(id){ S.msgList = false; go('messages', id); },
+  'msg-list'(){ S.msgList = true; go('messages'); },
+  'today-all'(){ S.todayAll = !S.todayAll; render(); },
+  'today-docs'(){ S.docF = 'todo'; go('docs'); },
   'quick-msg'(text){ const t = $('#msg-text'); t.value = tr(text); t.focus(); },
   'send-msg'(cid){
     const text = $('#msg-text').value.trim();
@@ -3897,8 +4082,9 @@ document.addEventListener('input', ev => {
   }
   if (ev.target.id !== 'net-q') return;
   S.netQ = ev.target.value;
-  document.querySelectorAll('.net-card').forEach(el => el.classList.toggle('hide', !netMatches(profile(el.dataset.id))));
-  const empty = document.querySelector('.net-empty'); if (empty) empty.classList.toggle('hide', DIRECTORY.some(netMatches));
+  const cards = [...document.querySelectorAll('.net-card')];
+  cards.forEach(el => el.classList.toggle('hide', !netMatches(profile(el.dataset.id))));
+  const empty = document.querySelector('.net-empty'); if (empty) empty.classList.toggle('hide', cards.some(el => !el.classList.contains('hide')));
 });
 
 document.documentElement.lang = S.lang;

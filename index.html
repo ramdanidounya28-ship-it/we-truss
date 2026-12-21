@@ -1211,6 +1211,64 @@ button.me:hover{border-color:var(--accent)}
   .pp-acts{width:100%}
   .pf-two,.pf-links{grid-template-columns:1fr}
 }
+/* event tools, run sheet, event-day mode */
+.ev-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ev-topbar .back{margin-bottom:0}
+.ev-tools{display:flex;gap:8px;flex-wrap:wrap}
+.ev-hero{margin-top:14px}
+.rs{list-style:none;margin:0;padding:0}
+.rs-day{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:14px 0 6px}
+.rs-day:first-child{padding-top:0}
+.rs-item{display:grid;grid-template-columns:62px 14px minmax(0,1fr) auto;align-items:start;gap:10px;padding:9px 0;position:relative}
+.rs-item::before{content:"";position:absolute;left:78px;top:0;bottom:0;width:2px;background:var(--line2)}
+.rs-t{font-size:14px;font-weight:700;line-height:1.3;display:flex;flex-direction:column}
+.rs-t small{font-size:11.5px;color:var(--muted);font-weight:500}
+.rs-dot{width:10px;height:10px;border-radius:50%;background:var(--panel2);border:2px solid var(--line2);margin-top:4px;position:relative;z-index:1;justify-self:center}
+.rs-item.key .rs-dot{background:var(--accent);border-color:var(--accent)}
+.rs-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rs-tx b{font-size:14.5px;font-weight:600}
+.rs-tx small{color:var(--muted);font-size:12.5px}
+.rs-del{width:28px;height:28px;font-size:18px}
+.rs-add h3{margin:0 0 10px;font-size:15px}
+.rs-add-row{display:grid;grid-template-columns:120px minmax(0,1fr) 200px auto;gap:8px}
+.rs-add-row .field{margin:0}
+.ne-copy{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--accent);border-radius:14px;background:rgba(245,165,120,.08);margin:6px 0 14px;font-size:14px}
+.pp-av-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pp-av-row > div{display:flex;flex-direction:column;min-width:0}
+.live-page{max-width:760px}
+.live-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:10px}
+.live-hd h1{font-size:clamp(28px,6vw,40px);margin:6px 0 4px}
+.live-hd p{margin:0;color:var(--muted)}
+.live-count{display:flex;flex-direction:column;align-items:center;flex:none}
+.live-count b{font-size:46px;line-height:1}
+.live-count small{font-size:22px;color:var(--muted)}
+.live-count span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.live-bar{height:8px;border-radius:99px;background:var(--panel2);margin:16px 0 18px;overflow:hidden}
+.live-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.live-next{border:1px solid var(--line2);border-radius:16px;padding:14px 16px;margin-bottom:18px;background:var(--panel)}
+.live-next h2{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.live-next div{display:flex;gap:14px;padding:5px 0;font-size:16px}
+.live-next .mono{color:var(--accent);font-weight:700;min-width:50px}
+.live-h{display:flex;align-items:center;gap:10px;font-size:18px;margin:20px 0 10px}
+.live-h .mono{font-size:14px;color:var(--muted)}
+.live-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line2);border-radius:16px;background:var(--panel);margin-bottom:8px}
+.live-row .av{width:46px;height:46px;font-size:16px}
+.live-row.here{opacity:.65}
+.live-id{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.live-id b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-id small{color:var(--muted);font-size:13.5px}
+.live-row .btn{min-height:46px;padding:0 16px;font-size:15px}
+.live-here{min-width:100px}
+.live-call{display:inline-flex;align-items:center;gap:6px}
+.live-done{font-size:17px;padding:16px;border-radius:16px;border:1px solid var(--line2);text-align:center}
+@media (max-width:760px){
+  .rs-add-row{grid-template-columns:110px minmax(0,1fr)}
+  .rs-add-row select,.rs-add-row .btn{grid-column:1 / -1}
+  .live-row{flex-wrap:wrap}
+  .live-id{flex-basis:calc(100% - 60px)}
+  .live-row .btn{flex:1}
+  .live-call span{display:inline}
+}
 /* account menu */
 .me-wrap{position:relative}
 .me-chev{font-size:10px;color:var(--dim);margin-left:2px}
@@ -2285,6 +2343,55 @@ const TR_ROWS = [
   ['only accepts messages from people in their network.','aanvaardt alleen berichten van mensen uit het eigen netwerk.','n’accepte que les messages des personnes de son réseau.','nimmt nur Nachrichten von Leuten aus dem eigenen Netzwerk an.'],
   ['Call — not possible','Bellen — niet mogelijk','Appeler — impossible','Anrufen — nicht möglich'],
 ['Get a ping for what matters to you.','Krijg een seintje voor wat jij belangrijk vindt.','Reçois une alerte pour ce qui compte pour toi.','Bekomm eine Meldung für das, was dir wichtig ist.'],
+['Building opens','Gebouw open','Ouverture du bâtiment','Gebäude öffnet'],
+['Curfew — music stops','Sluitingstijd — muziek stopt','Couvre-feu — fin de la musique','Sperrstunde — Musik aus'],
+['Security briefing','Briefing security','Briefing sécurité','Security-Briefing'],
+['Security on duty','Security aanwezig','Sécurité en service','Security im Dienst'],
+['Arrives','Komt aan','Arrive','Ankunft'],
+['On stage','Op het podium','Sur scène','Auf der Bühne'],
+['Doors open','Deuren open','Ouverture des portes','Einlass'],
+['Schedule','Planning','Planning','Ablauf'],
+['The whole day at a glance, made from what you agreed with everyone. Each person sees only their own part.','De hele dag in één oogopslag, gemaakt uit wat je met iedereen afsprak. Iedereen ziet alleen zijn eigen deel.','Toute la journée d’un coup d’œil, à partir de ce que tu as convenu avec chacun. Chacun ne voit que sa partie.','Der ganze Tag auf einen Blick, aus dem, was du mit allen vereinbart hast. Jede Person sieht nur ihren Teil.'],
+['Add to the schedule','Toevoegen aan de planning','Ajouter au planning','Zum Ablauf hinzufügen'],
+['e.g. Team briefing at the bar','bv. Teambriefing aan de bar','ex. Briefing de l’équipe au bar','z. B. Team-Briefing an der Bar'],
+['What happens','Wat gebeurt er','Ce qui se passe','Was passiert'],
+['Who is it for?','Voor wie?','Pour qui ?','Für wen?'],
+['Time','Tijd','Heure','Uhrzeit'],
+['Remove','Verwijderen','Retirer','Entfernen'],
+['Add a time and what happens.','Vul een tijd in en wat er gebeurt.','Indique une heure et ce qui se passe.','Gib eine Uhrzeit ein und was passiert.'],
+['✓ Added to the schedule.','✓ Toegevoegd aan de planning.','✓ Ajouté au planning.','✓ Zum Ablauf hinzugefügt.'],
+['Your day','Jouw dag','Ta journée','Dein Tag'],
+['The promoter hasn’t planned the day yet.','De organisator heeft de dag nog niet gepland.','L’organisateur n’a pas encore planifié la journée.','Der Veranstalter hat den Tag noch nicht geplant.'],
+['Copy event','Event kopiëren','Copier l’événement','Event kopieren'],
+['Event-day mode','Eventdag-modus','Mode jour J','Event-Tag-Modus'],
+['Copied from','Gekopieerd van','Copié de','Kopiert von'],
+['Same venue and crew — just pick a new date.','Zelfde locatie en crew — kies gewoon een nieuwe datum.','Même lieu et même équipe — choisis juste une nouvelle date.','Gleiche Location und Crew — wähl einfach ein neues Datum.'],
+['Free for your events?','Vrij voor je events?','Libre pour tes événements ?','Frei für deine Events?'],
+['Booked with you','Geboekt bij jou','Réservé avec toi','Bei dir gebucht'],
+['Leave event-day mode','Eventdag-modus verlaten','Quitter le mode jour J','Event-Tag-Modus verlassen'],
+['Event day','Eventdag','Jour J','Event-Tag'],
+['here','aanwezig','présents','da'],
+['Here','Aanwezig','Présent','Da'],
+['Up next','Hierna','À suivre','Als Nächstes'],
+['Still missing','Nog niet aanwezig','Encore absents','Fehlen noch'],
+['✓ Everyone is here. Have a great night!','✓ Iedereen is er. Fijne avond!','✓ Tout le monde est là. Bonne soirée !','✓ Alle sind da. Einen tollen Abend!'],
+['arrived','aangekomen','arrivé·e','angekommen'],
+['expected','verwacht','attendu·e','erwartet'],
+['Undo','Ongedaan maken','Annuler','Rückgängig'],
+['Team','Team','Équipe','Team'],
+['Invite the people you organise with. Each person only sees what you allow.','Nodig de mensen uit met wie je organiseert. Iedereen ziet alleen wat jij toelaat.','Invite les personnes avec qui tu organises. Chacun ne voit que ce que tu autorises.','Lade die Leute ein, mit denen du organisierst. Jede Person sieht nur, was du erlaubst.'],
+['You','Jij','Toi','Du'],
+['Owner','Eigenaar','Propriétaire','Inhaber'],
+['Everything','Alles','Tout','Alles'],
+['Only artists','Alleen artiesten','Seulement les artistes','Nur Artists'],
+['Only suppliers, bar & security','Alleen leveranciers, bar & security','Seulement prestataires, bar & sécurité','Nur Dienstleister, Bar & Security'],
+['Can look, can’t change','Mag kijken, niet wijzigen','Peut voir, pas modifier','Darf ansehen, nicht ändern'],
+['Invite someone','Iemand uitnodigen','Inviter quelqu’un','Jemanden einladen'],
+['Name','Naam','Nom','Name'],
+['What can they do?','Wat mogen ze doen?','Que peuvent-ils faire ?','Was darf die Person?'],
+['Which events?','Welke events?','Quels événements ?','Welche Events?'],
+['Add a name first.','Vul eerst een naam in.','Ajoute d’abord un nom.','Gib zuerst einen Namen ein.'],
+['is invited (demo — no email is sent).','is uitgenodigd (demo — er wordt geen e-mail verstuurd).','est invité·e (démo — aucun e-mail n’est envoyé).','ist eingeladen (Demo — es wird keine E-Mail verschickt).'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2737,6 +2844,9 @@ function personView(id){
         <section class="card"><h2 class="pp-h">Details</h2>
           <dl class="pp-dl">${facts.filter(f => f[1]).map(([k, v]) => `<div><dt>${k}</dt><dd ${k === 'Fee' ? 'class="mono"' : 'data-notr'}>${esc(v)}</dd></div>`).join('')}</dl>
           ${links.length ? `<div class="pp-links">${links.map(([k, label]) => `<a href="${esc(d.links[k])}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')}</div>` : ''}</section>
+        ${canAct && !isP ? `<section class="card"><h2 class="pp-h">Free for your events?</h2>
+          ${EVENTS.map(e => { const inEv = e.parties.some(p => p.name === d.name);
+            return `<div class="pp-ev pp-av-row"><div><b data-notr>${esc(e.name)}</b><small>${fmtShort(e.date)}</small></div>${inEv ? '<span class="pill ok">Booked with you</span>' : availPill(d.id, e.date, e.endDate)}</div>`; }).join('')}</section>` : ''}
         ${canAct && withYou.length ? `<section class="card"><h2 class="pp-h">With you</h2>
           ${withYou.map(x => `<div class="pp-ev"><b data-notr>${esc(x.name)}</b><small>${fmtShort(x.date)} · <span>${x.past ? 'Past' : 'Upcoming'}</span></small></div>`).join('')}</section>` : ''}
         ${canAct ? `<button class="linkbtn pp-block" data-act="${settingsOf('promoter').blocked.includes(d.id) ? 'unblock' : 'block'}" data-id="${d.id}">${settingsOf('promoter').blocked.includes(d.id) ? 'Unblock' : 'Block this person'}</button>` : ''}
@@ -3363,7 +3473,9 @@ function promoterEvent(e){
   const ok = countStatus(e,'confirmed'), wt = countStatus(e,'waiting'), pr = countStatus(e,'problem');
   const items = openItems([e]);
   return `<main class="wrap">
-    <button class="back" data-act="home">${I.back} All events</button>
+    <div class="ev-topbar"><button class="back" data-act="home">${I.back} All events</button>
+      <div class="ev-tools"><button class="btn sm ghost" data-act="copy-event" data-id="${e.id}">⧉ <span>Copy event</span></button>
+        <button class="btn sm solid" data-act="live" data-id="${e.id}">🌙 <span>Event-day mode</span></button></div></div>
     <section class="ev-hero">
       <div class="info">
         <span class="tag">${esc(e.kind)}</span>
@@ -3400,10 +3512,21 @@ function promoterEvent(e){
           ${openList(items, false)}</details>`
         : '<section class="todo-box done ev-todo"><div class="todo-hd"><b>To do</b></div><p class="todo-ok">✓ All done — everyone has confirmed.</p></section>';
       const tabsRow = `<div class="evtabs" role="tablist">
-        ${tb('parties', 'People', e.parties.length)}${tb('updates', 'Updates', e.updates.length)}${tb('docs', 'Documents', evDocs.length)}</div>`;
+        ${tb('parties', 'People', e.parties.length)}${tb('schedule', 'Schedule', 0)}${tb('updates', 'Updates', e.updates.length)}${tb('docs', 'Documents', evDocs.length)}</div>`;
       let body = '';
       if (t === 'parties') body = `<p class="muted ev-tip">Tap someone to see what’s agreed with them.</p>
         <div class="plist">${e.parties.map(p => partyRow(e,p)).join('')}</div>`;
+      if (t === 'schedule') body = `<p class="muted ev-tip">The whole day at a glance, made from what you agreed with everyone. Each person sees only their own part.</p>
+        <div class="card">${runSheetHtml(e, runSheet(e), true)}</div>
+        <div class="card rs-add">
+          <h3>Add to the schedule</h3>
+          <div class="rs-add-row">
+            <input class="field" id="rs-time" type="time" aria-label="Time">
+            <input class="field" id="rs-what" placeholder="e.g. Team briefing at the bar" aria-label="What happens">
+            <select class="field" id="rs-who" aria-label="Who is it for?"><option value="all">Everyone</option>${e.parties.map(p => `<option value="${p.id}" data-notr>${esc(p.name)}</option>`).join('')}</select>
+            <button class="btn solid" data-act="rs-add" data-id="${e.id}">Add</button>
+          </div>
+        </div>`;
       if (t === 'docs') {
         const c = evDocs.filter(d => d.kind === 'contract'), fl = evDocs.filter(d => d.kind !== 'contract');
         const lst = xs => `<div class="doc-list">${xs.map(d => docRow(d, 'promoter')).join('')}</div>`;
@@ -3442,6 +3565,7 @@ function promoterEvent(e){
 /* ---------------- views: new event (promoter) ---------------- */
 const EVENT_KINDS = ['Club night','Concert','Festival','Open-air event','Theatre / comedy','Showcase','Private event','Other'];
 // line-up list for the New event form: only the network contacts who are free on ALL chosen days
+function copyParty(d){ const e = S.neCopy && findEvent(S.neCopy); return e ? e.parties.find(p => p.name === d.name) : null; }
 function nePool(start, end){
   if (!start) return `<div class="empty">Pick the dates first — you’ll then see who’s available.</div>`;
   const people = DIRECTORY.filter(d => d.inNetwork && d.onPlatform && d.kind !== 'promoter');
@@ -3449,12 +3573,12 @@ function nePool(start, end){
     .sort((a,b) => (availRange(b.id, start, end) === 'last') - (availRange(a.id, start, end) === 'last') || artistScore(b.name).avg - artistScore(a.name).avg);
   const hidden = people.length - free.length;
   const pick = d => `<div class="pick">
-      <label class="pick-hd"><input type="checkbox" name="ne-book" value="${d.id}">
+      <label class="pick-hd"><input type="checkbox" name="ne-book" value="${d.id}" ${copyParty(d) ? 'checked' : ''}>
         ${avatar(d.name)}
         <span class="pick-id"><b>${esc(d.name)}</b><small>${esc(d.sub)} · ${esc(d.price)}</small></span>${availRange(d.id, start, end) === 'last' ? availPill(d.id, start, end) : ''}${scoreChip(d.name)}</label>
       <div class="pick-fields">
-        <input class="field" data-ne-time="${d.id}" placeholder="${d.kind === 'artist' ? 'Set time — e.g. 22:00 – 23:30' : 'Load-in — e.g. 14:00 – 17:00'}">
-        <input class="field" data-ne-fee="${d.id}" placeholder="Agreed fee — e.g. € 900">
+        <input class="field" data-ne-time="${d.id}" value="${esc(copyParty(d) ? copyParty(d).setTime || copyParty(d).loadIn || '' : '')}" placeholder="${d.kind === 'artist' ? 'Set time — e.g. 22:00 – 23:30' : 'Load-in — e.g. 14:00 – 17:00'}">
+        <input class="field" data-ne-fee="${d.id}" value="${esc(copyParty(d) ? copyParty(d).fee || '' : '')}" placeholder="Agreed fee — e.g. € 900">
       </div>
     </div>`;
   const grp = (kind, label) => { const l = free.filter(d => d.kind === kind); return l.length ? `<div class="pick-grp"><div class="lblrow"><span>${label}</span></div>${l.map(pick).join('')}</div>` : ''; };
@@ -3466,6 +3590,7 @@ function newEventView(){
   const f = (id, label, input, hint) => `<div class="ne-f"><label for="${id}">${label}</label>${input}${hint ? `<small>${hint}</small>` : ''}</div>`;
   return `<main class="wrap ne">
     <button class="back" data-act="home">${I.back} All events</button>
+    ${S.neCopy && findEvent(S.neCopy) ? `<div class="ne-copy">⧉ <span><span>Copied from</span> <b data-notr>${esc(findEvent(S.neCopy).name)}</b>. <span>Same venue and crew — just pick a new date.</span></span></div>` : ''}
     <section class="hello"><h1>Create a new event</h1>
       <p>Fill in the details once. Everyone you book gets their own view with only what concerns them.</p></section>
 
@@ -3584,6 +3709,122 @@ function networkView(){
   </main>`;
 }
 
+/* ---------------- run sheet (the day of an event, built from what's agreed) ---------------- */
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function hhmm(str, second){
+  const all = [...String(str || '').matchAll(/(\d{1,2}):(\d{2})/g)];
+  const m = all[second ? 1 : 0]; return m ? m[1].padStart(2, '0') + ':' + m[2] : null;
+}
+function runSheet(e){
+  const items = [], info = (p, k) => { const r = (p.info || []).find(x => x[0] === k); return r ? r[1] : null; };
+  const add = (str, what, p, opts) => {
+    const t = hhmm(str); if (!t) return;
+    const pre = /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.exec(String(str));
+    items.push(Object.assign({ t, end: opts && opts.range ? hhmm(str, true) : null, what, name: p ? p.name : null, who: p ? [p.id] : 'all', dow: pre ? pre[1] : null }, opts || {}));
+  };
+  e.parties.forEach(p => {
+    if (p.type === 'venue'){ add(info(p, 'Building open'), 'Building opens', p); add(info(p, 'Curfew'), 'Curfew — music stops', null, { key:true }); }
+    if (p.type === 'supplier'){ add(p.loadIn, 'Load-in', p, { range:true }); add(p.soundcheck, 'Soundcheck', p); add(p.loadOut, 'Load-out', p, { range:true }); }
+    if (p.type === 'security'){ add(info(p, 'Briefing'), 'Security briefing', p); add(info(p, 'On duty'), 'Security on duty', p, { range:true }); }
+    if (p.type === 'bar'){ add(info(p, 'Bar open'), 'Bar open', p, { range:true }); }
+    if (p.type === 'artist'){ add(p.arrival, 'Arrives', p); add(p.setTime, 'On stage', p, { range:true, key:true }); }
+  });
+  add(e.doors || (e.hours || '').split('–')[0], 'Doors open', null, { key:true });
+  (e.schedule || []).forEach((x, i) => items.push({ t:x.t, what:x.what, name:null, who:x.who, own:i }));
+  const doors = hhmm(e.doors || e.hours) || '20:00', lateEvent = +doors.slice(0, 2) >= 12;
+  const wd = new Date(e.date + 'T12:00:00').getDay();
+  items.forEach(x => {
+    const min = +x.t.slice(0, 2) * 60 + +x.t.slice(3);
+    x.day = x.dow ? ((WD.indexOf(x.dow) - wd + 10) % 7) - 3 : 0;
+    x.ord = x.day * 1440 + min + (!x.dow && lateEvent && min < 10 * 60 ? 1440 : 0);
+  });
+  return items.sort((a, b) => a.ord - b.ord);
+}
+function runSheetHtml(e, items, edit){
+  const days = new Set(items.map(x => x.day));
+  let lastDay = null;
+  return `<ol class="rs">${items.map(x => {
+    const dayHd = days.size > 1 && x.day !== lastDay ? `<li class="rs-day">${fmtShort(addDays(e.date, x.day))}</li>` : '';
+    lastDay = x.day;
+    const whoTx = x.who === 'all' || !x.who.length ? '<span>Everyone</span>'
+      : x.name ? '' : `<span data-notr>${x.who.map(id => esc(partyName(e, id))).join(', ')}</span>`;
+    return `${dayHd}<li class="rs-item ${x.key ? 'key' : ''}">
+      <span class="rs-t mono">${x.t}${x.end ? `<small>– ${x.end}</small>` : ''}</span>
+      <span class="rs-dot" aria-hidden="true"></span>
+      <span class="rs-tx"><b>${x.own != null ? `<span data-notr>${esc(x.what)}</span>` : `<span>${x.what}</span>`}${x.name ? ` · <span data-notr>${esc(x.name)}</span>` : ''}</b>${whoTx ? `<small>${whoTx}</small>` : ''}</span>
+      ${edit && x.own != null ? `<button class="icon-btn rs-del" data-act="rs-del" data-id="${e.id}|${x.own}" aria-label="Remove" title="Remove">×</button>` : ''}
+    </li>`;
+  }).join('')}</ol>`;
+}
+function mySchedule(e, p){
+  const mine = runSheet(e).filter(x => x.who === 'all' || !x.who.length || x.who.includes(p.id));
+  return mine.length ? `<div class="card">${runSheetHtml(e, mine, false)}</div>` : '<div class="card empty">The promoter hasn’t planned the day yet.</div>';
+}
+
+/* ---------------- event-day mode ---------------- */
+function expectedAt(p){
+  const info = k => { const r = (p.info || []).find(x => x[0] === k); return r ? r[1] : null; };
+  return hhmm(p.arrival) || hhmm(p.loadIn) || hhmm(info('Building open')) || hhmm(info('Briefing')) || hhmm(info('On duty')) || hhmm(info('Bar open')) || null;
+}
+function liveView(e){
+  e.arrived = e.arrived || {};
+  const ps = e.parties.slice().sort((a, b) => (expectedAt(a) || '99').localeCompare(expectedAt(b) || '99'));
+  const here = ps.filter(p => e.arrived[p.id]), missing = ps.filter(p => !e.arrived[p.id]);
+  const now = new Date(), nowT = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  const sheet = runSheet(e).filter(x => x.day === 0), nowMin = +nowT.slice(0, 2) * 60 + +nowT.slice(3);
+  const next = sheet.filter(x => x.ord >= nowMin).slice(0, 3);
+  const row = (p, isHere) => {
+    const d = profileByName(p.name), exp = expectedAt(p);
+    return `<div class="live-row ${isHere ? 'here' : ''}">
+      ${avatar(p.name)}
+      <div class="live-id"><b data-notr>${esc(p.name)}</b><small><span>${TYPE_LABEL[p.type]}</span>${isHere ? ` · <span>arrived</span> <span class="mono" data-notr>${e.arrived[p.id]}</span>` : exp ? ` · <span>expected</span> <span class="mono" data-notr>${exp}</span>` : ''}</small></div>
+      ${d && !isHere ? `<button class="btn ghost live-call" data-act="call-person" data-id="${d.id}" aria-label="Call ${esc(p.name)}">${I.phone}<span>Call</span></button>` : ''}
+      ${isHere ? `<button class="btn ghost" data-act="live-undo" data-id="${e.id}|${p.id}">Undo</button>`
+               : `<button class="btn solid live-here" data-act="live-here" data-id="${e.id}|${p.id}">✓ <span>Here</span></button>`}
+    </div>`;
+  };
+  return `<main class="wrap live-page">
+    <button class="back" data-act="open-event" data-id="${e.id}">${I.back} <span>Leave event-day mode</span></button>
+    <section class="live-hd">
+      <div><span class="tag">Event day</span><h1 data-notr>${esc(e.name)}</h1><p><span data-notr>${esc(e.venue)}</span> · <span class="mono" data-notr>${esc(e.hours)}</span></p></div>
+      <div class="live-count"><b class="mono">${here.length}<small>/${ps.length}</small></b><span>here</span></div>
+    </section>
+    <div class="live-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${ps.length}" aria-valuenow="${here.length}"><i style="width:${ps.length ? here.length / ps.length * 100 : 0}%"></i></div>
+    ${next.length ? `<section class="live-next"><h2>Up next</h2>${next.map(x => `<div><span class="mono">${x.t}</span><b><span>${x.what}</span>${x.name ? ` · <span data-notr>${esc(x.name)}</span>` : ''}</b></div>`).join('')}</section>` : ''}
+    <h2 class="live-h">Still missing <span class="mono">${missing.length}</span></h2>
+    ${missing.length ? missing.map(p => row(p, false)).join('') : '<p class="live-done">✓ Everyone is here. Have a great night!</p>'}
+    ${here.length ? `<h2 class="live-h">Here <span class="mono">${here.length}</span></h2>${here.map(p => row(p, true)).join('')}` : ''}
+    <div class="spacer"></div>
+  </main>`;
+}
+
+/* ---------------- copy an event ---------------- */
+function nextName(name){
+  const m = /^(.*?)(\d+)(\D*)$/.exec(name);
+  return m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') + m[3] : name + ' (copy)';
+}
+
+/* ---------------- team (promoter) ---------------- */
+const TEAM_ACCESS = [['all','Everything'], ['artists','Only artists'], ['crew','Only suppliers, bar & security'], ['view','Can look, can’t change']];
+function teamOf(){ const st = settingsOf('promoter'); if (!st.team) st.team = [{ name:'Sanne Peeters', email:'sanne@example.com', access:'crew', events:'all', status:'active' }]; return st.team; }
+function teamSection(){
+  const team = teamOf();
+  const evName = id => id === 'all' ? 'All events' : (findEvent(id) || {}).name || '—';
+  return `<p class="muted set-note">Invite the people you organise with. Each person only sees what you allow.</p>
+    <div class="set-row">${avatar('Jonas Verbeke')}<div class="set-tx"><b data-notr>Jonas Verbeke</b><small><span>You</span> · <span>Owner</span></small></div></div>
+    ${team.map((m, i) => `<div class="set-row">${`<span class="av">${esc(initials(m.name))}</span>`}
+      <div class="set-tx"><b data-notr>${esc(m.name)}</b><small><span>${TEAM_ACCESS.find(a => a[0] === m.access)[1]}</span> · <span ${m.events === 'all' ? '' : 'data-notr'}>${esc(evName(m.events))}</span>${m.status === 'invited' ? ' · <span>Invite sent</span>' : ''}</small></div>
+      <button class="btn sm ghost" data-act="team-remove" data-id="${i}">Remove</button></div>`).join('')}
+    <div class="set-sub">Invite someone</div>
+    <div class="set-grid">
+      <div><label class="lbl" for="tm-name">Name</label><input class="field" id="tm-name" autocomplete="off" placeholder="e.g. Sam Janssens"></div>
+      <div><label class="lbl" for="tm-email">Email</label><input class="field" id="tm-email" type="email" autocomplete="off" placeholder="name@example.com"></div>
+      <div><label class="lbl" for="tm-access">What can they do?</label><select class="field" id="tm-access">${TEAM_ACCESS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>
+      <div><label class="lbl" for="tm-events">Which events?</label><select class="field" id="tm-events"><option value="all">All events</option>${EVENTS.map(e => `<option value="${e.id}" data-notr>${esc(e.name)}</option>`).join('')}</select></div>
+    </div>
+    <div class="set-actions"><button class="btn sm solid" data-act="team-invite">Send invite</button></div>`;
+}
+
 /* ---------------- settings (per login, kept in this browser) ---------------- */
 const SET_KEY = r => 'wetruss-settings-' + r;
 const NOTIF_TYPES = [['msg','New message'], ['call','Calls'], ['update','Event updates'], ['contract','Contracts to sign'], ['booking','Booking requests'], ['reminder','Reminders before an event']];
@@ -3631,7 +3872,7 @@ function settingsView(){
   const row = (title, hint, control) => `<div class="set-row"><div class="set-tx"><b>${title}</b>${hint ? `<small>${hint}</small>` : ''}</div><div class="set-ctl">${control}</div></div>`;
   const who = [['all','Everyone'], ['network','Only my network'], ['none','Nobody']];
   const sections = [
-    ['account','Account'], ['privacy','Privacy & contact'], ['notif','Notifications'],
+    ['account','Account'], ...(isP ? [['team','Team']] : []), ['privacy','Privacy & contact'], ['notif','Notifications'],
     isP ? ['billing','Subscription & payment'] : ['payout','Payouts & invoices'],
     ['region','Language & region'], ['data','Your data'], ['help','Help']
   ];
@@ -3639,6 +3880,7 @@ function settingsView(){
   const end = t.start ? addDays(t.start, 30) : null;
   const blocked = st.blocked.map(id => profile(id)).filter(Boolean);
   const body = {
+    team: isP ? teamSection() : '',
     account: `
       <div class="set-grid">
         <div><label class="lbl" for="set-email">Email</label><input class="field" id="set-email" type="email" value="${esc(st.account.email)}" autocomplete="off"></div>
@@ -4272,6 +4514,9 @@ function artistGig(e,p){
     <h2 class="sec">Latest updates for you</h2>
     ${updatesBlock(e,p)}
 
+    <h2 class="sec">Your day</h2>
+    ${mySchedule(e, p)}
+
     <h2 class="sec">Your gig details</h2>
     <div class="tiles">
       <div class="tile"><div class="l">Set time</div><div class="v mono">${esc(p.setTime)}</div></div>
@@ -4310,6 +4555,9 @@ function supplierJob(e,p){
 
     <h2 class="sec">Latest updates for you</h2>
     ${updatesBlock(e,p)}
+
+    <h2 class="sec">Your day</h2>
+    ${mySchedule(e, p)}
 
     <h2 class="sec">Agreed equipment list</h2>
     <div class="card">
@@ -4358,7 +4606,9 @@ function render(){
     // opening a conversation = its incoming messages are now read
     if (active) after.push(() => active.msgs.forEach(m => { if (!isMine(role, m)) m.read = true; }));
   } else if (S.role === 'promoter'){
-    if (S.screen === 'event'){
+    if (S.screen === 'live'){
+      body = liveView(findEvent(S.id));
+    } else if (S.screen === 'event'){
       const e = findEvent(S.id);
       body = promoterEvent(e);
       after.push(() => { e.activity.forEach(a => a.read = true); e.parties.forEach(p => p.flash = false); });
@@ -4659,7 +4909,34 @@ const ACTIONS = {
   },
 
   /* ---- new event ---- */
-  'new-event'(){ go('new-event'); },
+  'new-event'(){ S.neCopy = null; go('new-event'); },
+  'copy-event'(id){
+    const e = findEvent(id); S.neCopy = id; go('new-event');
+    const set = (k, v) => { const el = $('#' + k); if (el && v != null && v !== '') el.value = v; };
+    set('ne-name', nextName(e.name)); set('ne-cap', e.capacity); set('ne-desc', e.desc); set('ne-doors', hhmm(e.doors || e.hours));
+    set('ne-end', hhmm(e.hours, true)); set('ne-venue', e.venue); set('ne-city', e.city); set('ne-addr', e.address); set('ne-ticket', e.ticket);
+    if (EVENT_KINDS.includes(e.kind)) set('ne-kind', e.kind);
+    $('#ne-date').focus();
+  },
+  'rs-add'(id){
+    const e = findEvent(id), t = $('#rs-time').value, what = $('#rs-what').value.trim(), who = $('#rs-who').value;
+    if (!t || !what){ toast('Add a time and what happens.', 'bad'); (t ? $('#rs-what') : $('#rs-time')).focus(); return; }
+    (e.schedule = e.schedule || []).push({ t, what, who: who === 'all' ? 'all' : [who] });
+    render(); toast('✓ Added to the schedule.', 'ok');
+  },
+  'rs-del'(v){ const [id, i] = v.split('|'), e = findEvent(id); e.schedule.splice(+i, 1); render(); },
+  live(id){ go('live', id); },
+  'live-here'(v){ const [id, pid] = v.split('|'), e = findEvent(id), n = new Date(); (e.arrived = e.arrived || {})[pid] = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); render(); },
+  'live-undo'(v){ const [id, pid] = v.split('|'); delete findEvent(id).arrived[pid]; render(); },
+  'team-invite'(){
+    const name = $('#tm-name').value.trim(), email = $('#tm-email').value.trim();
+    if (!name){ toast('Add a name first.', 'bad'); $('#tm-name').focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast('That email address doesn’t look right.', 'bad'); $('#tm-email').focus(); return; }
+    const team = teamOf(); team.push({ name, email, access: $('#tm-access').value, events: $('#tm-events').value, status:'invited' });
+    setSetting('team', team); const y = scrollY; render(); scrollTo(0, y);
+    toast(`✓ ${esc(name)} ${tr('is invited (demo — no email is sent).')}`, 'ok');
+  },
+  'team-remove'(i){ const team = teamOf(); team.splice(+i, 1); setSetting('team', team); const y = scrollY; render(); scrollTo(0, y); },
   'create-event'(){
     const v = id => ($('#' + id).value || '').trim();
     const name = v('ne-name'), kind = v('ne-kind'), cap = v('ne-cap'), desc = v('ne-desc'), date = v('ne-date'),

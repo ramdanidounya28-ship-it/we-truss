@@ -1253,12 +1253,6 @@ button.me:hover{border-color:var(--accent)}
 .switch input:checked + span{background:var(--accent);border-color:var(--accent)}
 .switch input:checked + span::after{transform:translateX(20px);background:var(--accent-ink)}
 .switch input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
-.notif-table{display:flex;flex-direction:column;margin-top:6px}
-.nt-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,64px);align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.nt-row b{font-size:14px;font-weight:600}
-.nt-row span{text-align:center}
-.nt-row input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
-.nt-hd{border-top:0;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .set-plan{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--line2);border-radius:14px;margin-top:8px}
 .set-plan > div{display:flex;flex-direction:column;gap:2px}
 .set-plan b{font-size:17px}
@@ -1290,7 +1284,6 @@ button.me:hover{border-color:var(--accent)}
   .set-ctl{max-width:100%;width:100%}
   .set-ctl:has(> .switch){width:auto}
   .set-grid,.plan-pick-set{grid-template-columns:1fr}
-  .nt-row{grid-template-columns:minmax(0,1fr) repeat(3,48px)}
   .set-danger{flex-direction:column;align-items:flex-start}
   .set-card{scroll-margin-top:150px}
 }
@@ -2291,6 +2284,7 @@ const TR_ROWS = [
   ['Only accepts messages from their network','Aanvaardt alleen berichten van het eigen netwerk','N’accepte que les messages de son réseau','Nimmt nur Nachrichten aus dem eigenen Netzwerk an'],
   ['only accepts messages from people in their network.','aanvaardt alleen berichten van mensen uit het eigen netwerk.','n’accepte que les messages des personnes de son réseau.','nimmt nur Nachrichten von Leuten aus dem eigenen Netzwerk an.'],
   ['Call — not possible','Bellen — niet mogelijk','Appeler — impossible','Anrufen — nicht möglich'],
+['Get a ping for what matters to you.','Krijg een seintje voor wat jij belangrijk vindt.','Reçois une alerte pour ce qui compte pour toi.','Bekomm eine Meldung für das, was dir wichtig ist.'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -3595,9 +3589,9 @@ const SET_KEY = r => 'wetruss-settings-' + r;
 const NOTIF_TYPES = [['msg','New message'], ['call','Calls'], ['update','Event updates'], ['contract','Contracts to sign'], ['booking','Booking requests'], ['reminder','Reminders before an event']];
 const DEMO_EMAIL = { promoter:'jonas@example.com', artist:'noor@example.com', supplier:'pieter@example.com' };
 function defaultSettings(role){
-  const notif = {}; NOTIF_TYPES.forEach(([k]) => notif[k] = { push:true, email: k === 'contract' || k === 'booking', sms:false });
+  const notif = {}; NOTIF_TYPES.forEach(([k]) => notif[k] = { push:true });
   return { msgWho:'all', callWho:'all', profileWho:'all', showPhone:false, showEmail:false, showFee:true, readReceipts:true, lastSeen:true,
-    discoverable:true, blocked:[], notif, digest:false, twofa:false, tz:'Europe/Brussels', datefmt:'dmy', currency:'EUR',
+    discoverable:true, blocked:[], notif, twofa:false, tz:'Europe/Brussels', datefmt:'dmy', currency:'EUR',
     cookies:{ analytics:false, marketing:false }, account:{ email: DEMO_EMAIL[role], phone:'' } };
 }
 const SETTINGS_CACHE = {};
@@ -3669,11 +3663,8 @@ function settingsView(){
       ${blocked.length ? blocked.map(d => `<div class="set-row">${avatar(d.name)}<div class="set-tx"><b data-notr>${esc(d.name)}</b><small>${kindLabel(d)}</small></div><button class="btn sm ghost" data-act="unblock" data-id="${d.id}">Unblock</button></div>`).join('')
         : `<p class="muted set-empty">${isP ? 'You haven’t blocked anyone. You can block someone from their profile.' : 'You haven’t blocked anyone.'}</p>`}`,
     notif: `
-      <div class="notif-table" role="table">
-        <div class="nt-row nt-hd" role="row"><span role="columnheader"></span><span role="columnheader">Push</span><span role="columnheader">Email</span><span role="columnheader">SMS</span></div>
-        ${NOTIF_TYPES.map(([k, label]) => `<div class="nt-row" role="row"><b role="rowheader">${label}</b>${['push','email','sms'].map(ch => `<span role="cell"><input type="checkbox" data-change="set" data-key="notif.${k}.${ch}" ${st.notif[k][ch] ? 'checked' : ''} aria-label="${label} · ${ch === 'push' ? 'Push' : ch === 'email' ? 'Email' : 'SMS'}"></span>`).join('')}</div>`).join('')}
-      </div>
-      ${row('Daily summary by email', 'One email a day instead of one per notification.', sw('digest', st.digest, 'Daily summary by email'))}`,
+      <p class="muted set-note">Get a ping for what matters to you.</p>
+      ${NOTIF_TYPES.map(([k, label]) => row(label, '', sw(`notif.${k}.push`, st.notif[k].push, label))).join('')}`,
     billing: `
       <div class="set-plan"><div><span class="set-sub" style="margin:0">Current plan</span>
         <b>${pl.name}</b><small><span data-notr>${pl.price}</span> <span>${pl.per}</span></small></div>

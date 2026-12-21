@@ -1211,6 +1211,22 @@ button.me:hover{border-color:var(--accent)}
   .pp-acts{width:100%}
   .pf-two,.pf-links{grid-template-columns:1fr}
 }
+/* upcoming / past */
+.ev-when{margin:26px 0 14px;width:max-content;max-width:100%}
+.evt-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);margin-left:6px;display:inline-block}
+.ev-card.past{opacity:.82}
+.ev-card.past:hover{opacity:1}
+.ev-card.past .dateblock{filter:grayscale(.6)}
+.past-rate{color:var(--amber);font-weight:700;font-size:13px}
+.past-rated{color:var(--muted);font-size:13px}
+.past-modal .rate-row{display:flex;align-items:center;gap:12px}
+.past-modal .rate-who{flex:1;min-width:0}
+.past-note{font-size:13px;margin:12px 0 0}
+.my-past{display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+.my-past-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.my-past-tx small{color:var(--muted)}
+.my-past-rt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:4px}
+.my-past-rt q{font-style:italic}
 /* event tools, run sheet, event-day mode */
 .ev-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ev-topbar .back{margin-bottom:0}
@@ -1703,6 +1719,28 @@ const PAST_EVENTS = [
         rating:{ stars:3, tags:['Great set','Arrived late'], note:'Strong closing set, but arrived 40 minutes late.', date:'Sun 15 Nov' } },
       { kind:'supplier', name:'LumenSound BV', sub:'Sound & light · incl. operator', set:'Load-in 16:00', rating:null },
       { kind:'supplier', name:'Bar Kolibri',   sub:'Bar & artist catering',          set:'Bar 22:00 – 05:30', rating:null }
+    ]
+  },
+  {
+    id:'p2', name:'Nachtwerk Sessions #4', kind:'Club night', date:'2026-10-17',
+    venue:'Club Kelderman', city:'Antwerpen',
+    artists:[
+      { name:'KOBE b2b YASMINE', sub:'Hard groove · warm-up b2b', set:'23:00 – 01:00',
+        rating:{ stars:5, tags:['On time','Crowd loved it'], note:'Perfect warm-up, the room was full by midnight.', date:'Sun 18 Oct' } },
+      { name:'NØRA', sub:'Peak-time techno · hybrid live set', set:'01:00 – 03:00',
+        rating:{ stars:5, tags:['Great set','Professional'], note:'Packed floor from the first track.', date:'Sun 18 Oct' } },
+      { kind:'supplier', name:'LumenSound BV', sub:'Sound & light · incl. operator', set:'Load-in 16:00',
+        rating:{ stars:4, tags:['Equipment as agreed','Great crew'], note:'', date:'Sun 18 Oct' } }
+    ]
+  },
+  {
+    id:'p3', name:'Rooftop Sundowner', kind:'Open-air afternoon', date:'2026-09-05',
+    venue:'Dak Antwerpen', city:'Antwerpen',
+    artists:[
+      { name:'Mira Solis', sub:'Indie-soul · 4-piece band', set:'18:00 – 19:15',
+        rating:{ stars:5, tags:['Professional','Crowd loved it'], note:'', date:'Sun 6 Sep' } },
+      { kind:'supplier', name:'Bar Kolibri', sub:'Bar & artist catering', set:'Bar 15:00 – 22:00',
+        rating:{ stars:4, tags:['On time'], note:'', date:'Sun 6 Sep' } }
     ]
   }
 ];
@@ -2392,6 +2430,19 @@ const TR_ROWS = [
 ['Which events?','Welke events?','Quels événements ?','Welche Events?'],
 ['Add a name first.','Vul eerst een naam in.','Ajoute d’abord un nom.','Gib zuerst einen Namen ein.'],
 ['is invited (demo — no email is sent).','is uitgenodigd (demo — er wordt geen e-mail verstuurd).','est invité·e (démo — aucun e-mail n’est envoyé).','ist eingeladen (Demo — es wird keine E-Mail verschickt).'],
+['Coming up','Komt eraan','À venir','Kommend'],
+['people','mensen','personnes','Personen'],
+['people to rate','mensen te beoordelen','personnes à évaluer','Personen bewerten'],
+['person to rate','persoon te beoordelen','personne à évaluer','Person bewerten'],
+['Rated','Beoordeeld','Évalué','Bewertet'],
+['Still to rate','Nog te beoordelen','Encore à évaluer','Noch zu bewerten'],
+['How was','Hoe was','Comment s’est passé','Wie war'],
+['Your rating helps other promoters. Only the stars and your note are shown on their profile.','Je beoordeling helpt andere organisatoren. Alleen de sterren en je notitie staan op hun profiel.','Ton avis aide les autres organisateurs. Seules les étoiles et ta note apparaissent sur leur profil.','Deine Bewertung hilft anderen Veranstaltern. Nur die Sterne und deine Notiz erscheinen im Profil.'],
+['from Jonas','van Jonas','de Jonas','von Jonas'],
+['Not rated yet','Nog niet beoordeeld','Pas encore évalué','Noch nicht bewertet'],
+['No past gigs yet.','Nog geen voorbije optredens.','Pas encore de concerts passés.','Noch keine vergangenen Gigs.'],
+['No past jobs yet.','Nog geen voorbije opdrachten.','Pas encore de missions passées.','Noch keine vergangenen Aufträge.'],
+['Open-air afternoon','Openluchtnamiddag','Après-midi en plein air','Open-Air-Nachmittag'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -3325,11 +3376,23 @@ function promoterHome(){
     </button>`;
   }).join('');
 
-  const rateRows = PAST_EVENTS.map(pe => `<div class="rate-mini-hd">${esc(pe.name)} · ${fmtShort(pe.date)}</div>
-    ${pe.artists.map((a,i) => `<div class="rate-row">
-      <div class="rate-who"><b>${esc(a.name)}</b><small>${a.kind === 'supplier' ? 'Supplier' : 'Artist'}</small></div>
-      ${a.rating ? `<div class="done">${starsHtml(a.rating.stars)}</div>` : `<button class="btn solid sm" data-act="rate" data-id="${pe.id}:${i}">★ Rate</button>`}
-    </div>`).join('')}`).join('');
+  const past = S.evPast;
+  const pastCards = PAST_EVENTS.slice().sort((a, b) => b.date.localeCompare(a.date)).map(pe => {
+    const d = dparts(pe.date), open = pe.artists.filter(a => !a.rating).length;
+    return `<button class="ev-card past" data-act="past-open" data-id="${pe.id}">
+      <div class="ev-top">
+        <div class="dateblock"><div class="m">${d.dow}</div><div class="d">${d.day}</div><div class="m">${d.mon}</div></div>
+        <div><div class="tag">${esc(pe.kind)}</div><div class="nm" style="margin-top:8px" data-notr>${esc(pe.name)}</div>
+          <div class="vn" data-notr>${esc(pe.venue)} · ${esc(pe.city)}</div></div>
+      </div>
+      <div class="ev-chips"><span class="pill off">✓ <span>Done</span></span><span class="pill off"><span data-notr>${pe.artists.length}</span>&nbsp;<span>people</span></span></div>
+      <div class="ev-foot">${open ? `<span class="past-rate">★ <span data-notr>${open}</span> <span>${open > 1 ? 'people to rate' : 'person to rate'}</span></span>` : '<span class="past-rated">★ <span>Rated</span></span>'}<span style="color:var(--cyan);font-weight:700">Open →</span></div>
+    </button>`;
+  }).join('');
+  const seg = `<div class="evtabs ev-when" role="tablist">
+      <button class="evt ${past ? '' : 'on'}" data-act="ev-when" data-id="up" role="tab" aria-selected="${!past}">Upcoming<span class="evt-n">${EVENTS.length}</span></button>
+      <button class="evt ${past ? 'on' : ''}" data-act="ev-when" data-id="past" role="tab" aria-selected="${!!past}">Past<span class="evt-n">${PAST_EVENTS.length}</span>${toRateN ? `<span class="evt-dot" title="Still to rate"></span>` : ''}</button>
+    </div>`;
 
   return `<main class="wrap">
     <section class="hello"><h1>Hi ${USERS.promoter.first}, here’s your season.</h1>
@@ -3338,13 +3401,8 @@ function promoterHome(){
 
     ${todayBox()}
 
-    <h2 class="sec">Upcoming events</h2>
-    <div class="ev-row">${evCards}</div>
-
-    <details class="card rate-past">
-      <summary><b>Past events &amp; ratings</b>${toRateN ? `<span class="count pill wait">${toRateN} to rate</span>` : '<span class="count pill ok">All rated</span>'}<span class="doc-chev">▾</span></summary>
-      ${rateRows}
-    </details>
+    ${seg}
+    <div class="ev-row">${past ? pastCards : evCards}</div>
     <div class="spacer"></div>
   </main>`;
 }
@@ -3370,11 +3428,6 @@ function todayBox(){
     `<b class="mono">${msgUnread('promoter')}</b> <span>Unread messages</span>`,
     `<span data-notr>${unread.map(c => esc(profile(c.with).name)).join(', ')}</span>`,
     `<button class="btn sm ghost" data-act="open-convo" data-id="${unread[0].id}">Open</button>`)]);
-  const toR = []; PAST_EVENTS.forEach(pe => pe.artists.forEach((a, i) => { if (!a.rating) toR.push({ pe, i }); }));
-  if (toR.length) lines.push([5, line('off',
-    `<b class="mono">${toR.length}</b> <span>Artists &amp; suppliers to rate</span>`,
-    `<span data-notr>${[...new Set(toR.map(x => x.pe.name))].map(esc).join(', ')}</span>`,
-    `<button class="btn sm ghost" data-act="rate" data-id="${toR[0].pe.id}:${toR[0].i}">Rate</button>`)]);
   lines.sort((a, b) => a[0] - b[0]);
   const SHOW = 5, all = S.todayAll, shown = all ? lines : lines.slice(0, SHOW);
   if (!lines.length) return `<section class="todo-box done today"><div class="todo-hd"><b>Today</b></div>
@@ -4441,6 +4494,7 @@ function myHome(role){
   const myName = isA ? USERS.artist.name : 'LumenSound BV', sc = artistScore(myName);
   const pid = myProfileId(role);
   const next = list[0], later = list.slice(1);
+  const myPast = []; PAST_EVENTS.slice().sort((a, b) => b.date.localeCompare(a.date)).forEach(pe => pe.artists.forEach(a => { if (a.name === myName) myPast.push({ pe, a }); }));
   const facts = next ? (isA
     ? [['Set time', next.p.setTime], ['Stage', next.p.stage], ['Arrival', next.p.arrival]]
     : [['Load-in', next.p.loadIn], ['Soundcheck', next.p.soundcheck], ['Load-out', next.p.loadOut]]) : [];
@@ -4449,6 +4503,15 @@ function myHome(role){
 
     ${myTodayBox(role)}
 
+    <div class="evtabs ev-when" role="tablist">
+      <button class="evt ${S.myPast ? '' : 'on'}" data-act="my-when" data-id="up" role="tab" aria-selected="${!S.myPast}">Coming up<span class="evt-n">${list.length}</span></button>
+      <button class="evt ${S.myPast ? 'on' : ''}" data-act="my-when" data-id="past" role="tab" aria-selected="${!!S.myPast}">Past<span class="evt-n">${myPast.length}</span></button>
+    </div>
+    ${S.myPast ? (myPast.length ? `<div class="mine">${myPast.map(({ pe, a }) => { const d = dparts(pe.date); return `<div class="my-past card">
+        <div class="dateblock"><div class="m">${d.dow}</div><div class="d">${d.day}</div><div class="m">${d.mon}</div></div>
+        <div class="my-past-tx"><b data-notr>${esc(pe.name)}</b><small><span data-notr>${esc(pe.venue)}, ${esc(pe.city)}</span> · <span class="mono" data-notr>${esc(a.set)}</span></small>
+          ${a.rating ? `<div class="my-past-rt">${starsHtml(a.rating.stars, 'sm')}<span>from Jonas</span>${a.rating.note ? ` · <q data-notr>${esc(a.rating.note)}</q>` : ''}</div>` : '<div class="my-past-rt muted"><span>Not rated yet</span></div>'}</div>
+      </div>`; }).join('')}</div>` : `<div class="empty">${isA ? 'No past gigs yet.' : 'No past jobs yet.'}</div>`) : `
     ${next ? `<h2 class="sec"><span>${isA ? 'Your next gig' : 'Your next job'}</span> · <span>${daysToGo(next.e)}</span></h2>
     <div class="next-gig">
       ${myGigCard(role, next.e, next.p)}
@@ -4457,7 +4520,7 @@ function myHome(role){
     </div>` : `<div class="empty">${isA ? 'No gigs yet. When a promoter books you, it shows up here.' : 'No jobs yet. When a promoter books you, it shows up here.'}</div>`}
 
     ${later.length ? `<h2 class="sec"><span>${isA ? 'Later gigs' : 'Later jobs'}</span> · <span data-notr>${later.length}</span></h2>
-    <div class="mine">${later.map(({e,p}) => myGigCard(role, e, p)).join('')}</div>` : ''}
+    <div class="mine">${later.map(({e,p}) => myGigCard(role, e, p)).join('')}</div>` : ''}`}
 
     <details class="card my-more">
       <summary><b>My availability</b><small>Show promoters which days you’re free</small><span class="doc-chev">▾</span></summary>
@@ -4661,7 +4724,13 @@ function openProblemModal(pid){
     </div></div>`;
   setTimeout(() => $('#prob-text') && $('#prob-text').focus(), 50);
 }
-function closeModal(){ $('#modal').innerHTML = ''; }
+function closeModal(){
+  // closing a rating that was opened from a past event goes back to that event's list
+  const back = S.pastOpen && document.querySelector('.rate-modal:not(.past-modal)');
+  $('#modal').innerHTML = '';
+  if (back){ openPastEvent(S.pastOpen); return; }
+  S.pastOpen = null;
+}
 
 // promoter -> contact. Demo contacts without a login answer automatically after a moment;
 // NØRA and LumenSound have their own demo login, so you reply by switching role.
@@ -4777,6 +4846,21 @@ function openPlatformInvite(pid){
     </div></div>`;
 }
 
+function openPastEvent(id){
+  const pe = PAST_EVENTS.find(x => x.id === id); S.pastOpen = id;
+  $('#modal').innerHTML = `<div class="modal-bg" data-act="close-modal">
+    <div class="modal rate-modal past-modal" role="dialog" aria-modal="true" aria-labelledby="pm-h">
+      <h3 id="pm-h"><span>How was</span> <span data-notr>${esc(pe.name)}</span>?</h3>
+      <p class="sub"><span>${fmtDate(pe.date)}</span> · <span data-notr>${esc(pe.venue)}, ${esc(pe.city)}</span></p>
+      ${pe.artists.map((a, i) => `<div class="rate-row">
+        ${avatar(a.name)}
+        <div class="rate-who"><b data-notr>${esc(a.name)}</b><small><span>${a.kind === 'supplier' ? 'Supplier' : 'Artist'}</span> · <span class="mono" data-notr>${esc(a.set)}</span></small></div>
+        ${a.rating ? `<div class="done">${starsHtml(a.rating.stars)}</div>` : `<button class="btn solid sm" data-act="rate" data-id="${pe.id}:${i}">★ Rate</button>`}
+      </div>`).join('')}
+      <p class="muted past-note">Your rating helps other promoters. Only the stars and your note are shown on their profile.</p>
+      <div class="row"><button class="btn ghost" data-act="close-modal">Close</button></div>
+    </div></div>`;
+}
 function openRateModal(key){
   const [peId, idx] = key.split(':'), pe = PAST_EVENTS.find(x => x.id === peId), a = pe.artists[+idx];
   S.rateStars = 0;
@@ -4874,6 +4958,9 @@ const ACTIONS = {
   },
   problem(pid){ openProblemModal(pid); },
   rate(key){ openRateModal(key); },
+  'past-open'(id){ openPastEvent(id); },
+  'ev-when'(w){ S.evPast = w === 'past'; render(); },
+  'my-when'(w){ S.myPast = w === 'past'; render(); },
 
   /* ---- last-minute replacement ---- */
   replace(partyId){ openReplace(partyId); },
@@ -5152,6 +5239,7 @@ const ACTIONS = {
     a.rating = { stars:S.rateStars, tags, note, date:'Today' };
     (REVIEWS[a.name] = REVIEWS[a.name] || []).unshift({ stars:S.rateStars, by:'Nachtwerk Collective', date:'Today', tags, note, fresh:true });
     closeModal(); render();
+    if (S.pastOpen === peId) openPastEvent(peId);
     const s = artistScore(a.name);
     toast(`★ Rating saved. ${esc(a.name)} now has ★ ${s.avg.toFixed(1)} from ${s.count} review${s.count>1?'s':''}.`, 'ok');
   },

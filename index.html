@@ -4249,7 +4249,7 @@ function docsView(){
     const emptyC = isP ? `<div class="doc-empty"><span>No contracts yet.</span> <button class="linkbtn" data-act="new-contract" data-id="${e.id}">＋ Create contracts</button></div>`
       : '<div class="doc-empty"><span>No contract yet — Jonas will send it here.</span></div>';
     const emptyF = `<div class="doc-empty"><span>No files yet.</span> <button class="linkbtn" data-act="doc-upload">⬆ Upload a file</button></div>`;
-    return `<details class="doc-ev" open>
+    return `<details class="doc-ev" data-ev="${e.id}" ${f !== 'all' || (S.docOpen || {})[e.id] ? 'open' : ''}>
       <summary class="doc-ev-hd">
         <div class="dateblock"><div class="m">${dp.dow}</div><div class="d">${dp.day}</div><div class="m">${dp.mon}</div></div>
         <div class="doc-ev-tx"><b data-notr>${esc(e.name)}</b><small data-notr>${esc(e.venue)} · ${esc(e.city)}</small></div>
@@ -4260,7 +4260,7 @@ function docsView(){
     </details>`;
   }).join('');
   const loose = all.filter(d => match(d) && !d.eid);
-  const general = loose.length ? `<details class="doc-ev" open><summary class="doc-ev-hd"><div class="doc-ev-tx"><b>🔒 Private files</b><small>Not linked to an event · only you can see them</small></div>
+  const general = loose.length ? `<details class="doc-ev" data-ev="private" ${f !== 'all' || (S.docOpen || {}).private ? 'open' : ''}><summary class="doc-ev-hd"><div class="doc-ev-tx"><b>🔒 Private files</b><small>Not linked to an event · only you can see them</small></div>
       <div class="doc-ev-sum"><span class="doc-ev-n mono">${loose.length}</span><span class="doc-chev">▾</span></div></summary>
       <div class="doc-sub">${list(loose)}</div></details>` : '';
   const chip = (id, label, n) => `<button class="fchip ${f===id?'on':''}" data-act="doc-filter" data-id="${id}">${label}${n ? `<span class="mono"> ${n}</span>` : ''}</button>`;
@@ -5053,7 +5053,7 @@ const ACTIONS = {
 
   /* ---- messages ---- */
   'social-soon'(label){ toast(`${label}: coming soon — we’re setting up our account.`); },
-  docs(){ go('docs'); },
+  docs(){ S.docOpen = {}; go('docs'); },
   'doc-filter'(f){ S.docF = f; render(); },
   'doc-open'(id){ openContract(id); },
   'doc-print'(){ document.body.classList.add('print-doc'); window.print(); },
@@ -5171,6 +5171,11 @@ const ACTIONS = {
   }
 };
 
+// Documents: remember which event sections are open (they start closed)
+document.addEventListener('toggle', ev => {
+  const d = ev.target;
+  if (d.classList && d.classList.contains('doc-ev') && d.dataset.ev && (S.docF || 'all') === 'all') (S.docOpen = S.docOpen || {})[d.dataset.ev] = d.open;
+}, true);
 document.addEventListener('click', ev => {
   const openMenu = document.querySelector('.me-menu:not([hidden])');
   if (openMenu && !ev.target.closest('.me-wrap')){ openMenu.hidden = true; openMenu.previousElementSibling.setAttribute('aria-expanded', 'false'); }

@@ -4269,7 +4269,6 @@ function docsView(){
     <section class="hello"><h1>Documents</h1><p>${isP
       ? 'Contracts and files for all your events. Artists and suppliers only see what’s shared with them — private files only you.'
       : 'Your contracts and files. Shared files are visible to you and Jonas, private ones only to you.'}</p></section>
-    ${todo}
     <div class="doc-tools">
       <div class="fchips">${chip('all', 'All')}${chip('todo', 'To do', nTodoAll)}${chip('contracts', 'Contracts')}${chip('files', 'Other files')}${chip('private', '🔒 Private')}</div>
       <div class="doc-tools-r">${isP ? '<button class="btn" data-act="new-contract">＋ New contracts</button>' : ''}

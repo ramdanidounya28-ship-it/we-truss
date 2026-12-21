@@ -1135,25 +1135,105 @@ select.field{appearance:auto}
 .empty-thread h2{margin:6px 0 0;font-size:20px;color:var(--text)}
 .empty-thread p{margin:0 0 12px}
 .empty-ic{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--panel2);color:var(--accent)}
+/* profile photos */
+.has-photo{overflow:hidden;padding:0}
+.has-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+button.me{color:var(--text);background:none;font:inherit;cursor:pointer;text-align:left}
+button.me:hover{border-color:var(--accent)}
+.prof-pic{display:flex;align-items:center;gap:16px;margin:14px 0 6px}
+.prof-pic div{display:flex;flex-direction:column}
+.prof-pic small{color:var(--muted)}
+.av.prof-av{width:88px;height:88px;font-size:26px;flex:none}
+.prof-acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.prof-acts label{position:relative;cursor:pointer}
+.prof-acts input{position:absolute;width:1px;height:1px;opacity:0}
+.prof-acts label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.prof-note{font-size:12.5px;margin:0}
+/* profile page */
+.person-page .back{margin:18px 0 12px}
+.pp-hero{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel)}
+.pp-cover{height:230px;background:var(--panel2) center/cover no-repeat;position:relative}
+.pp-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.pp-head{display:flex;align-items:flex-end;gap:20px;padding:0 24px 22px;margin-top:-62px;position:relative;flex-wrap:wrap}
+.pp-av{flex:none;width:132px;height:132px;border-radius:50%;border:4px solid var(--panel);background:var(--panel2);display:grid;place-items:center;font:700 38px var(--mono);overflow:hidden}
+.pp-av img{width:100%;height:100%;object-fit:cover}
+.pp-id{flex:1;min-width:220px}
+.pp-id h1{margin:0 0 4px;font-size:clamp(26px,4vw,36px)}
+.pp-id p{margin:0;color:var(--muted)}
+.pp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px !important;font-size:14px}
+.pp-meta > span{display:inline-flex;align-items:center;gap:6px}
+.pp-score{color:var(--amber)} .pp-score b{color:var(--text)}
+.pp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.pp-acts .btn{display:inline-flex;align-items:center;gap:7px}
+.pp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:16px;align-items:start}
+.pp-main,.pp-side{display:flex;flex-direction:column;gap:16px}
+.pp-h{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 12px}
+.pp-bio{margin:0;font-size:15.5px;line-height:1.6;white-space:pre-wrap}
+.pp-tags{margin-top:14px}
+.pp-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pp-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.pp-dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.pp-dl dt{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.pp-dl dd{margin:0}
+.pp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pp-links a{padding:6px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--text);font-size:13px;text-decoration:none}
+.pp-links a:hover{border-color:var(--accent)}
+.pp-ev{padding:9px 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.pp-ev:first-of-type{border-top:0;padding-top:0}
+.pp-ev small{color:var(--muted)}
+.thread-name{color:var(--text);font:inherit;font-weight:700;padding:0;cursor:pointer}
+.thread-name:hover{text-decoration:underline}
+/* edit profile */
+.prof-modal{max-width:600px;max-height:calc(100vh - 40px);overflow:auto}
+.prof-form{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.prof-form .lbl{display:block;margin-top:8px;font:700 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.prof-form .lbl small{text-transform:none;letter-spacing:0;font-weight:500}
+.prof-form .field{margin:0}
+.prof-form textarea{resize:vertical}
+.pf-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-two .lbl{display:block}
+.pf-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pf-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.pf-shot{position:relative}
+.pf-shot img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.pf-shot button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:16px;cursor:pointer}
+.pf-add{aspect-ratio:1;border:1px dashed var(--line2);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;font-size:20px;position:relative}
+.pf-add span{font-size:12px}
+.pf-add input{position:absolute;width:1px;height:1px;opacity:0}
+.pf-add:hover,.pf-add:focus-within{border-color:var(--accent);color:var(--text)}
+.prof-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.prof-foot .linkbtn{color:var(--accent);cursor:pointer}
+@media (max-width:760px){
+  .pp-grid{grid-template-columns:1fr}
+  .pp-cover{height:150px}
+  .pp-head{padding:0 16px 18px;margin-top:-50px;gap:12px}
+  .pp-av{width:100px;height:100px;font-size:28px}
+  .pp-acts{width:100%}
+  .pf-two,.pf-links{grid-template-columns:1fr}
+}
 /* network: tabs + calm list */
 .net-tabs{margin:18px 0 0;display:inline-flex}
 .net-tools{margin:14px 0 14px}
 .net-tools #net-q{flex:1;min-width:220px}
-.net-list{display:flex;flex-direction:column;gap:8px}
-.net-row-wrap{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.net-list{display:flex;flex-direction:column;gap:6px}
+.net-row-wrap{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
 .net-row-wrap.open{border-color:var(--accent)}
-.net-row{display:flex;align-items:center;gap:10px;padding-right:12px}
-.net-row-main{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) 150px 64px 14px;align-items:center;gap:14px;background:none;border:0;color:var(--text);text-align:left;padding:12px 6px 12px 14px;cursor:pointer}
-.net-row-main:hover{background:var(--panel2)}
+.net-row{display:flex;align-items:center;gap:10px;padding-right:10px}
+.net-row-wrap:hover{background:var(--panel2)}
+.net-card.net-row-wrap{padding:0;gap:0;box-shadow:none !important}
+.net-row-id b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.net-row-main{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) 150px 64px 14px;align-items:center;gap:12px;background:none;border:0;color:var(--text);text-align:left;padding:7px 6px 7px 10px;cursor:pointer}
+.net-row-main .av{width:34px;height:34px;font-size:12px}
 .net-row-id{display:flex;flex-direction:column;min-width:0}
-.net-row-id b{font-size:15px}
-.net-row-id small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.net-row-id b{font-size:14.5px;line-height:1.25}
+.net-row-id small{color:var(--muted);font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .net-row-city{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
 .net-row-city svg{width:14px;height:14px;flex:none}
 .net-row-score{font-size:13px;color:var(--amber)}
 .net-row-score b{color:var(--text)}
 .net-row-score small{color:var(--dim)}
 .net-row-act{flex:none;min-width:84px;display:flex;justify-content:flex-end}
+.net-row-act .btn{padding:6px 12px;font-size:13px}
 .net-detail{padding:4px 16px 16px;border-top:1px solid var(--line)}
 .net-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 14px}
 .net-dl dt{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
@@ -1497,6 +1577,31 @@ const RATING_TAGS = { good:['On time','Great set','Easy to work with','Professio
 const SUPPLIER_TAGS = { good:['On time','Equipment as agreed','Professional','Easy to work with','Great crew'], bad:['Late load-in','Missing equipment','Hard to reach'] };
 function tagsFor(kind){ return kind === 'supplier' ? SUPPLIER_TAGS : RATING_TAGS; }
 const BAD_TAGS = [...RATING_TAGS.bad, ...SUPPLIER_TAGS.bad];
+
+const PEOPLE_MEDIA = {   // Unsplash photo, cover photo and short bio for each demo person
+  nora:{ photo:'1648090322527-138e464a299e', cover:'1648090326914-fcf7ad3f5aa1', bio:'Antwerp-based techno artist with a hybrid live set: modular synths, drum machines and a lot of energy. Plays peak-time slots in clubs across Belgium and the Netherlands.' },
+  kobe:{ photo:'1673131891738-3c38bb62b89c', cover:'1764510383709-14be6ec28548', bio:'Two DJs, one booth. KOBE and YASMINE play hard-groove b2b sets that keep the floor moving from start to finish.' },
+  brikke:{ photo:'1621623207386-54450400f7cb', cover:'1713450602872-9e7587ea22ae', bio:'Closing-set specialist splitting his time between Berlin and Brussels. Long, deep sets that end the night on a high.' },
+  mira:{ photo:'1632054553195-bfd7034fee25', cover:'1499364615650-ec38552f4f34', bio:'Indie-soul band led by singer Mira Solis. Warm vocals, a tight rhythm section and songs about city life.' },
+  ombres:{ photo:'1600442715242-3e496a4d7ec8', cover:'1649365810484-56b58827eb16', bio:'Dreamy synth-pop duo from Liège. Perfect as an opening act or for a late-night listening session.' },
+  ines:{ photo:'1612976023590-be5b6a14051d', cover:'1530189873666-a792be008b5b', bio:'Singer-songwriter from Ghent, singing in English and French. Plays solo or with a small band.' },
+  elise:{ photo:'1552422535-c45813c61732', cover:'1513883049090-d0b7439799bf', bio:'Classical pianist performing solo recitals and chamber music, from Bach to contemporary composers.' },
+  blueleie:{ photo:'1783496116757-cf1fd14a4621', cover:'1541804627596-3b5b9ef58c93', bio:'Jazz trio playing standards and their own compositions. Great for dinners, receptions and jazz clubs.' },
+  driss:{ photo:'1790486784206-1c6c47d30c15', cover:'1415886541506-6efc5e4b1786', bio:'Brussels hip-hop artist performing live with his DJ. Lyrics in French, Dutch and English.' },
+  zoe:{ photo:'1768369109932-c59be01e2460', cover:'1510915361894-db8b60106cb1', bio:'Folk singer with an acoustic guitar and a quiet, intimate set. Loves small venues and garden concerts.' },
+  lumen:{ photo:'1762952805560-130ccc74c3fa', cover:'1483000805330-4eaf0a0d82da', bio:'Sound and light rental with our own operators, from club nights to open-air stages. We deliver, set up and run the show.' },
+  kolibri:{ photo:'1647776112336-72f4c30fafc1', cover:'1566417713940-fe7c737a9ef2', bio:'Mobile bar and artist catering. We bring the bar, the staff and the drinks, and take care of the backstage too.' },
+  nightguard:{ photo:'1529747598642-d0b4e3667314', cover:'1790595742894-800a5aa2ee03', bio:'Licensed door and floor security for clubs, concerts and festivals. Calm, friendly and experienced staff.' },
+  kapitaal:{ photo:'1645536729183-33ad0e767aef', cover:'1619229725920-ac8b63b0631a', bio:'Sound rental for festivals and open-air events, with line arrays, monitors and experienced engineers.' },
+  stagecraft:{ photo:'1787630551683-312e094a390d', cover:'1670028514318-0ac718c0590d', bio:'Truss, stages and roofs for events of any size, built safely and on time by our rigging crew.' },
+  zuid:{ photo:'1506157786151-b8491531f063', cover:'1563841930606-67e2bce48b78', bio:'Ghent collective running techno and house nights in small clubs. Always looking for new talent and good crew.' },
+  nachten:{ photo:'1573339887617-d674bc961c31', cover:'1761998535969-11ca31e89f78', bio:'Warehouse parties and open-air raves in and around Brussels.' },
+  havenlicht:{ photo:'1582711012124-a56cf82307a0', cover:'1619229667009-e7e51684e8e6', bio:'Live concerts and small festivals in Antwerp, from indie to folk.' },
+  foodtruck:{ photo:'1790156591109-d501ccae2001', cover:'1656925545880-64c167c195c9', bio:'A group of Ghent food trucks and bars that come to your event together: food, drinks and good vibes.' },
+  beamteam:{ photo:'1758706552632-64ab529c2631', cover:'1576514129883-2f1d47a65da6', bio:'Lighting design and operators for concerts, club nights and theatre.' },
+};
+const PROMOTER_PHOTO = '1658874380130-9259e202b4ea';
+function unsplash(id, w, h){ return `https://images.unsplash.com/photo-${id}?w=${w}&h=${h || w}&fit=crop&auto=format&q=70`; }
 
 const REVIEWS = {
   'NØRA': [
@@ -1966,6 +2071,8 @@ const TR_ROWS = [
 ['The people you work with. Tap someone to see more or book them for an event.','De mensen met wie je samenwerkt. Tik op iemand voor meer info of om hen te boeken voor een evenement.','Les personnes avec qui vous travaillez. Touchez une personne pour en savoir plus ou la réserver pour un événement.','Die Leute, mit denen du arbeitest. Tippe auf jemanden, um mehr zu sehen oder sie für ein Event zu buchen.'],['Artists, suppliers and other promoters on we.TRUSS you don’t know yet. Add them to your network or send them a message.','Artiesten, leveranciers en andere promotors op we.TRUSS die je nog niet kent. Voeg ze toe aan je netwerk of stuur ze een bericht.','Artistes, prestataires et autres organisateurs sur we.TRUSS que vous ne connaissez pas encore. Ajoutez-les à votre réseau ou envoyez-leur un message.','Künstler, Dienstleister und andere Veranstalter auf we.TRUSS, die du noch nicht kennst. Füge sie deinem Netzwerk hinzu oder schreib ihnen.'],
 ['Call','Bellen','Appeler','Anrufen'],['Call again','Opnieuw bellen','Rappeler','Erneut anrufen'],['Voice call','Spraakoproep','Appel vocal','Sprachanruf'],['Missed voice call','Gemiste spraakoproep','Appel vocal manqué','Verpasster Sprachanruf'],['No answer','Geen antwoord','Sans réponse','Keine Antwort'],['Ringing…','Gaat over…','Ça sonne…','Klingelt…'],['Mute','Dempen','Muet','Stumm'],['Speaker','Luidspreker','Haut-parleur','Lautsprecher'],['End call','Ophangen','Raccrocher','Auflegen'],['we.TRUSS voice call','we.TRUSS-spraakoproep','Appel vocal we.TRUSS','we.TRUSS-Sprachanruf'],['Demo call — nobody is really being called.','Demo-oproep — er wordt niemand echt gebeld.','Appel de démo — personne n’est réellement appelé.','Demo-Anruf — es wird niemand wirklich angerufen.'],['Search chats','Chats zoeken','Rechercher une discussion','Chats durchsuchen'],['No chats found.','Geen chats gevonden.','Aucune discussion trouvée.','Keine Chats gefunden.'],['Attach a photo or file','Foto of bestand toevoegen','Joindre une photo ou un fichier','Foto oder Datei anhängen'],['No messages yet. Say hello or give them a call.','Nog geen berichten. Zeg hallo of bel even.','Pas encore de messages. Dites bonjour ou appelez.','Noch keine Nachrichten. Schreib Hallo oder ruf an.'],['Chat with or call your artists, suppliers and other promoters.','Chat of bel met je artiesten, leveranciers en andere organisatoren.','Écrivez à vos artistes, prestataires et autres organisateurs, ou appelez-les.','Schreib deinen Künstlern, Dienstleistern und anderen Veranstaltern oder ruf sie an.'],['Sent','Verzonden','Envoyé','Gesendet'],['Seen','Gelezen','Vu','Gelesen'],
 ['Your chats','Je chats','Vos discussions','Deine Chats'],['Pick a chat on the left to read it, reply or call.','Kies links een chat om te lezen, te antwoorden of te bellen.','Choisissez une discussion à gauche pour lire, répondre ou appeler.','Wähle links einen Chat, um zu lesen, zu antworten oder anzurufen.'],['Start a new chat','Nieuwe chat starten','Démarrer une discussion','Neuen Chat starten'],
+['Your profile','Je profiel','Votre profil','Dein Profil'],['Upload photo','Foto uploaden','Ajouter une photo','Foto hochladen'],['Change photo','Foto wijzigen','Changer la photo','Foto ändern'],['Remove photo','Foto verwijderen','Supprimer la photo','Foto entfernen'],['Done','Klaar','Terminé','Fertig'],['This is how everyone sees you in we.TRUSS.','Zo ziet iedereen je in we.TRUSS.','C’est ainsi que tout le monde vous voit dans we.TRUSS.','So sehen dich alle in we.TRUSS.'],['Add a photo so people recognise you in chats, line-ups and the network.','Voeg een foto toe zodat mensen je herkennen in chats, line-ups en het netwerk.','Ajoutez une photo pour qu’on vous reconnaisse dans les discussions, line-ups et le réseau.','Füge ein Foto hinzu, damit man dich in Chats, Line-ups und im Netzwerk erkennt.'],['A square photo works best. In this demo it’s only saved in this browser.','Een vierkante foto werkt het best. In deze demo wordt hij alleen in deze browser bewaard.','Une photo carrée fonctionne le mieux. Dans cette démo, elle n’est enregistrée que dans ce navigateur.','Ein quadratisches Foto passt am besten. In dieser Demo wird es nur in diesem Browser gespeichert.'],['✓ Profile photo saved.','✓ Profielfoto opgeslagen.','✓ Photo de profil enregistrée.','✓ Profilfoto gespeichert.'],['Profile photo removed.','Profielfoto verwijderd.','Photo de profil supprimée.','Profilfoto entfernt.'],['Choose an image file.','Kies een afbeelding.','Choisissez une image.','Wähle eine Bilddatei.'],['That image could not be opened.','Die afbeelding kan niet worden geopend.','Impossible d’ouvrir cette image.','Das Bild konnte nicht geöffnet werden.'],['That photo could not be saved in this browser.','Die foto kan niet in deze browser worden bewaard.','Impossible d’enregistrer cette photo dans ce navigateur.','Das Foto konnte in diesem Browser nicht gespeichert werden.'],
+['About you','Over jou','À propos de vous','Über dich'],['Genres','Genres','Genres','Genres'],['Services','Diensten','Services','Leistungen'],['Links','Links','Liens','Links'],['Photos from your shows','Foto’s van je shows','Photos de vos spectacles','Fotos von deinen Auftritten'],['(max. 6)','(max. 6)','(max. 6)','(max. 6)'],['Add','Toevoegen','Ajouter','Hinzufügen'],['View my public profile →','Mijn openbaar profiel bekijken →','Voir mon profil public →','Mein öffentliches Profil ansehen →'],['Save profile','Profiel opslaan','Enregistrer le profil','Profil speichern'],['Your style, your sets, what makes you special…','Je stijl, je sets, wat jou speciaal maakt…','Ton style, tes sets, ce qui te rend unique…','Dein Stil, deine Sets, was dich besonders macht…'],['What you offer and for which kind of events…','Wat je aanbiedt en voor welke evenementen…','Ce que vous proposez et pour quels événements…','Was du anbietest und für welche Events…'],['e.g. Techno, Live act','bv. Techno, Live act','ex. Techno, Live','z. B. Techno, Live-Act'],['e.g. Sound, Light','bv. Geluid, Licht','ex. Son, Lumière','z. B. Sound, Licht'],['e.g. € 800 – 1.200','bv. € 800 – 1.200','ex. 800 – 1 200 €','z. B. 800 – 1.200 €'],['Links must start with https://','Links moeten beginnen met https://','Les liens doivent commencer par https://','Links müssen mit https:// beginnen'],['Too many or too large photos to save in this browser. Remove one and try again.','Te veel of te grote foto’s om in deze browser te bewaren. Verwijder er een en probeer opnieuw.','Trop de photos ou photos trop lourdes pour ce navigateur. Supprimez-en une et réessayez.','Zu viele oder zu große Fotos für diesen Browser. Entferne eins und versuch es nochmal.'],['✓ Profile saved.','✓ Profiel opgeslagen.','✓ Profil enregistré.','✓ Profil gespeichert.'],['Photos','Foto’s','Photos','Fotos'],['Reviews from promoters','Beoordelingen van promotors','Avis des organisateurs','Bewertungen von Veranstaltern'],['Details','Details','Détails','Details'],['With you','Met jou','Avec vous','Mit dir'],['Past','Voorbij','Passé','Vergangen'],['Upcoming','Gepland','À venir','Bevorstehend'],['Edit my profile','Mijn profiel bewerken','Modifier mon profil','Mein Profil bearbeiten'],['View my profile','Mijn profiel bekijken','Voir mon profil','Mein Profil ansehen'],['Back','Terug','Retour','Zurück'],['No description yet.','Nog geen beschrijving.','Pas encore de description.','Noch keine Beschreibung.'],['You haven’t written anything about yourself yet.','Je hebt nog niets over jezelf geschreven.','Vous n’avez encore rien écrit sur vous.','Du hast noch nichts über dich geschrieben.'],['No reviews yet.','Nog geen beoordelingen.','Pas encore d’avis.','Noch keine Bewertungen.'],['This profile doesn’t exist.','Dit profiel bestaat niet.','Ce profil n’existe pas.','Dieses Profil gibt es nicht.'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2300,6 +2407,179 @@ function convoUnread(role, c){ return c.msgs.filter(m => !isMine(role, m) && !m.
 function msgUnread(role){ return convosFor(role).reduce((n,c) => n + convoUnread(role, c), 0); }
 function lastMsg(c){ return c.msgs[c.msgs.length - 1]; }
 function initials(name){ return name.replace(/[^A-Za-zÀ-ÿØø ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase() || name.slice(0,2).toUpperCase(); }
+
+/* ---------- profile photos ----------
+   Every login (promoter, artist, supplier) can add a photo. It is shrunk to a small square and kept in this
+   browser only (localStorage) — nothing is uploaded. Anywhere that person appears, the photo replaces the initials. */
+const PHOTO_KEY = r => 'wetruss-photo-' + r;
+function photoOf(role){ try { return localStorage.getItem(PHOTO_KEY(role)); } catch(e){ return null; } }
+function roleOfName(name){
+  if (name === USERS.promoter.name) return 'promoter';
+  if (name === USERS.supplier.name) return 'supplier';
+  const d = DIRECTORY.find(x => x.name === name && x.user); return d ? d.user : null;
+}
+// avatar for a person: their photo if they added one, otherwise their initials
+function demoPhoto(name){
+  if (name === USERS.promoter.name) return unsplash(PROMOTER_PHOTO, 160);
+  const d = profileByName(name) || (name === USERS.supplier.name ? profile('lumen') : null);
+  return d && PEOPLE_MEDIA[d.id] ? unsplash(PEOPLE_MEDIA[d.id].photo, 160) : null;
+}
+function avatar(name, cls, ini){
+  const r = roleOfName(name), ph = (r && photoOf(r)) || demoPhoto(name);
+  return `<span class="${cls || 'av'} ${ph ? 'has-photo' : ''}">${ph ? `<img src="${ph}" alt="">` : esc(ini || initials(name))}</span>`;
+}
+/* ---------- public profile (artists & suppliers can edit theirs) ---------- */
+const LINK_TYPES = [['instagram','Instagram'], ['soundcloud','SoundCloud'], ['spotify','Spotify'], ['website','Website']];
+const PROF_KEY = r => 'wetruss-profile-' + r;
+function savedProfile(role){ try { return JSON.parse(localStorage.getItem(PROF_KEY(role))) || null; } catch(e){ return null; } }
+// a directory entry + what that person wrote about themselves (for the 2 demo logins) + demo bio / photos
+function person(d){
+  const m = PEOPLE_MEDIA[d.id] || {}, own = d.user ? savedProfile(d.user) : null;
+  return Object.assign({ bio: m.bio || '', links:{}, gallery:[] }, d, own || {});
+}
+function personPhotoBig(d){
+  const own = d.user && photoOf(d.user), m = PEOPLE_MEDIA[d.id];
+  return own || (m ? unsplash(m.photo, 320) : null);
+}
+function safeUrl(u){ return /^https?:\/\/[^\s"'<>]+$/i.test(u || '') ? u : ''; }
+function galleryEdit(){
+  const g = S.profDraft.gallery;
+  return g.map((src, i) => `<span class="pf-shot"><img src="${src}" alt=""><button type="button" data-act="gallery-remove" data-id="${i}" aria-label="Remove photo">×</button></span>`).join('')
+    + (g.length < 6 ? `<label class="pf-add">＋<span>Add</span><input type="file" id="pf-gallery-file" accept="image/*" multiple></label>` : '');
+}
+function refreshProfilePic(){
+  const u = USERS[S.role], box = document.querySelector('.prof-pic .prof-av');
+  if (box) box.outerHTML = avatar(u.name, 'av prof-av', u.initials);
+  const acts = document.querySelector('.prof-acts');
+  if (acts) acts.innerHTML = `<label class="btn solid">Change photo<input type="file" id="prof-file" accept="image/*"></label><button class="btn ghost" data-act="photo-remove">Remove photo</button>`;
+}
+// gallery photos: longest side 900 px, so a few fit in the browser's storage
+function addGalleryFiles(files){
+  [...files].filter(f => /^image\//.test(f.type)).slice(0, 6 - S.profDraft.gallery.length).forEach(f => {
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      if (S.profDraft.gallery.length < 6) S.profDraft.gallery.push(c.toDataURL('image/jpeg', .8));
+      const box = $('#pf-gallery'); if (box) box.innerHTML = galleryEdit();
+    };
+    img.src = url;
+  });
+}
+function saveProfile(){
+  const role = S.role, links = {};
+  LINK_TYPES.forEach(([k]) => { const v = $('#pf-' + k).value.trim(); if (v) links[k] = v; });
+  const bad = Object.values(links).find(v => !safeUrl(v));
+  if (bad){ toast('Links must start with https://', 'bad'); return; }
+  const data = { bio: $('#pf-bio').value.trim(), tags: $('#pf-tags').value.split(',').map(t => t.trim()).filter(Boolean).slice(0, 8),
+    price: $('#pf-price').value.trim(), links, gallery: S.profDraft.gallery };
+  try { localStorage.setItem(PROF_KEY(role), JSON.stringify(data)); }
+  catch(e){ toast('Too many or too large photos to save in this browser. Remove one and try again.', 'bad'); return; }
+  closeModal(); render(); toast('✓ Profile saved.', 'ok');
+}
+
+// the profile page of one person (artist, supplier or promoter)
+function personView(id){
+  const d0 = profile(id); if (!d0) return '<main class="wrap"><div class="empty">This profile doesn’t exist.</div></main>';
+  const d = person(d0), m = PEOPLE_MEDIA[d.id] || {}, me = S.role !== 'promoter' && d.user === S.role, sc = artistScore(d.name);
+  const big = personPhotoBig(d), cover = d.gallery[0] || (m.cover ? unsplash(m.cover, 1400, 460) : big);
+  const isP = d.kind === 'promoter', canAct = S.role === 'promoter';
+  const withYou = EVENTS.filter(e => e.parties.some(p => p.name === d.name)).map(e => ({ name:e.name, date:e.date, past:false }))
+    .concat(PAST_EVENTS.filter(pe => pe.artists.some(a => a.name === d.name)).map(pe => ({ name:pe.name, date:pe.date, past:true })));
+  const reviews = REVIEWS[d.name] || [];
+  const facts = isP ? [['Events', d.perYear], ['Usual venues', d.venues], ['City', d.city]] : [['Fee', d.price], ['City', d.city]];
+  const links = LINK_TYPES.filter(([k]) => safeUrl(d.links[k]));
+  return `<main class="wrap person-page">
+    <button class="back" data-act="${S.role === 'promoter' ? 'network' : 'home'}">${I.back} ${S.role === 'promoter' ? 'Network' : 'Back'}</button>
+    <section class="pp-hero">
+      <div class="pp-cover" style="background-image:url('${cover}')"></div>
+      <div class="pp-head">
+        <span class="pp-av">${big ? `<img src="${big}" alt="">` : esc(initials(d.name))}</span>
+        <div class="pp-id"><h1 data-notr>${esc(d.name)}</h1>
+          <p><span>${kindLabel(d)}</span> · <span>${esc(d.sub)}</span></p>
+          <p class="pp-meta"><span>${I.pin} <span data-notr>${esc(d.city)}</span></span>${!isP && sc.count ? `<span class="pp-score">★ <b class="mono">${sc.avg.toFixed(1)}</b> · ${sc.count} review${sc.count > 1 ? 's' : ''}</span>` : ''}${canAct && d.inNetwork ? '<span class="pill ok">In your network</span>' : ''}</p></div>
+        <div class="pp-acts">${me ? `<button class="btn solid" data-act="profile">Edit my profile</button>`
+          : canAct ? `${!isP ? `<button class="btn solid" data-act="event-invite" data-id="${d.id}">Book for an event</button>` : ''}
+            <button class="btn ${isP ? 'solid' : 'ghost'}" data-act="message" data-id="${d.id}">Message</button>
+            <button class="btn ghost" data-act="call-person" data-id="${d.id}" aria-label="Call">${I.phone} <span>Call</span></button>
+            ${d.inNetwork ? '' : `<button class="btn ghost" data-act="net-add" data-id="${d.id}">+ Add to network</button>`}` : ''}</div>
+      </div>
+    </section>
+    <div class="pp-grid">
+      <div class="pp-main">
+        <section class="card"><h2 class="pp-h">Bio</h2>
+          ${d.bio ? `<p class="pp-bio">${esc(d.bio)}</p>` : `<p class="muted">${me ? 'You haven’t written anything about yourself yet.' : 'No description yet.'}</p>`}
+          ${d.tags.length ? `<div class="net-tags pp-tags">${d.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</section>
+        ${d.gallery.length ? `<section class="card"><h2 class="pp-h">Photos</h2><div class="pp-gallery">${d.gallery.map(src => `<img src="${src}" alt="">`).join('')}</div></section>` : ''}
+        ${!isP ? `<section class="card"><h2 class="pp-h">Reviews from promoters</h2>
+          ${reviews.length ? reviews.map(x => `<div class="review"><div class="rv-hd">${starsHtml(x.stars,'sm')}<span>${esc(x.by)} · ${esc(x.date)}</span></div>
+            ${x.tags.length ? `<div class="rv-tags">${x.tags.map(t => `<span class="${BAD_TAGS.includes(t)?'neg':''}">${esc(t)}</span>`).join('')}</div>` : ''}
+            ${x.note ? `<p>${esc(x.note)}</p>` : ''}</div>`).join('') : '<p class="muted">No reviews yet.</p>'}</section>` : ''}
+      </div>
+      <aside class="pp-side">
+        <section class="card"><h2 class="pp-h">Details</h2>
+          <dl class="pp-dl">${facts.filter(f => f[1]).map(([k, v]) => `<div><dt>${k}</dt><dd ${k === 'Fee' ? 'class="mono"' : 'data-notr'}>${esc(v)}</dd></div>`).join('')}</dl>
+          ${links.length ? `<div class="pp-links">${links.map(([k, label]) => `<a href="${esc(d.links[k])}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')}</div>` : ''}</section>
+        ${canAct && withYou.length ? `<section class="card"><h2 class="pp-h">With you</h2>
+          ${withYou.map(x => `<div class="pp-ev"><b data-notr>${esc(x.name)}</b><small>${fmtShort(x.date)} · <span>${x.past ? 'Past' : 'Upcoming'}</span></small></div>`).join('')}</section>` : ''}
+      </aside>
+    </div>
+    <div class="spacer"></div>
+  </main>`;
+}
+
+function openProfile(){
+  const r = S.role, u = USERS[r], ph = photoOf(r), pid = myProfileId(r);
+  const pr = r === 'promoter' ? null : person(profile(pid));
+  S.profDraft = pr ? { gallery: pr.gallery.slice() } : null;
+  $('#modal').innerHTML = `<div class="modal-bg" data-act="close-modal">
+    <div class="modal prof-modal" role="dialog" aria-modal="true" aria-labelledby="prof-h">
+      <h3 id="prof-h">Your profile</h3>
+      <div class="prof-pic">${avatar(u.name, 'av prof-av', u.initials)}
+        <div><b>${esc(u.name)}</b><small>${esc(u.org)}</small></div></div>
+      <p class="sub">${ph ? 'This is how everyone sees you in we.TRUSS.' : 'Add a photo so people recognise you in chats, line-ups and the network.'}</p>
+      <div class="prof-acts">
+        <label class="btn solid">${ph ? 'Change photo' : 'Upload photo'}<input type="file" id="prof-file" accept="image/*"></label>
+        ${ph ? '<button class="btn ghost" data-act="photo-remove">Remove photo</button>' : ''}
+      </div>
+      <p class="muted prof-note">A square photo works best. In this demo it’s only saved in this browser.</p>
+      ${pr ? `<div class="prof-form">
+        <label class="lbl" for="pf-bio">About you</label>
+        <textarea class="field" id="pf-bio" rows="4" maxlength="600" placeholder="${r === 'artist' ? 'Your style, your sets, what makes you special…' : 'What you offer and for which kind of events…'}">${esc(pr.bio)}</textarea>
+        <div class="pf-two">
+          <div><label class="lbl" for="pf-tags">${r === 'artist' ? 'Genres' : 'Services'}</label>
+            <input class="field" id="pf-tags" value="${esc(pr.tags.join(', '))}" placeholder="${r === 'artist' ? 'e.g. Techno, Live act' : 'e.g. Sound, Light'}"></div>
+          <div><label class="lbl" for="pf-price">Fee</label>
+            <input class="field" id="pf-price" value="${esc(pr.price || '')}" placeholder="e.g. € 800 – 1.200"></div>
+        </div>
+        <label class="lbl">Links</label>
+        <div class="pf-links">${LINK_TYPES.map(([k, label]) => `<input class="field" id="pf-${k}" type="url" value="${esc(pr.links[k] || '')}" placeholder="${label} — https://…" aria-label="${label}">`).join('')}</div>
+        <label class="lbl">Photos from your shows <small class="muted">(max. 6)</small></label>
+        <div class="pf-gallery" id="pf-gallery">${galleryEdit()}</div>
+      </div>` : ''}
+      <div class="prof-foot">
+        ${pr ? `<button class="linkbtn" data-act="view-person" data-id="${pid}">View my public profile →</button>` : '<span></span>'}
+        <span>${pr ? '<button class="btn ghost" data-act="close-modal">Cancel</button> <button class="btn solid" data-act="profile-save">Save profile</button>' : '<button class="btn ghost" data-act="close-modal">Done</button>'}</span>
+      </div>
+    </div></div>`;
+}
+// shrink to a 256 px square (centre crop) so it fits in the browser's storage
+function savePhoto(file){
+  if (!/^image\//.test(file.type)){ toast('Choose an image file.', 'bad'); return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const n = 256, c = document.createElement('canvas'), side = Math.min(img.width, img.height);
+    c.width = c.height = n;
+    c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, n, n);
+    URL.revokeObjectURL(url);
+    try { localStorage.setItem(PHOTO_KEY(S.role), c.toDataURL('image/jpeg', .85)); }
+    catch(e){ toast('That photo could not be saved in this browser.', 'bad'); return; }
+    render(); refreshProfilePic(); toast('✓ Profile photo saved.', 'ok');
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('That image could not be opened.', 'bad'); };
+  img.src = url;
+}
 function openItems(events){
   const items = [];
   events.forEach(e => e.parties.forEach(p => { if (p.status !== 'confirmed') items.push({ e, p }); }));
@@ -2359,18 +2639,18 @@ function header(){
   const roleBtn = r => {
     const n = r === S.role ? 0 : roleUnread(r);
     return `<button class="rs-btn ${r===S.role?'on':''}" data-act="login" data-id="${r}" title="Switch to ${USERS[r].label}">
-      <span class="av ${r}">${USERS[r].initials}</span><span class="rs-lbl">${USERS[r].label}</span>${n?`<span class="badge">${n}</span>`:''}</button>`;
+      ${avatar(USERS[r].name, 'av ' + r, USERS[r].initials)}<span class="rs-lbl">${USERS[r].label}</span>${n?`<span class="badge">${n}</span>`:''}</button>`;
   };
   const tab = (screens, act, label, n) => `<button class="${screens.includes(S.screen)?'on':''}" data-act="${act}">${label}${n?`<span class="badge">${n}</span>`:''}</button>`;
   const tabs = S.role === 'promoter'
-    ? tab(['home','event','new-event'],'home','Events') + tab(['network'],'network','Network') + tab(['messages'],'messages','Messages', msgUnread('promoter')) + tab(['docs'],'docs','Documents', docsBadge('promoter'))
+    ? tab(['home','event','new-event'],'home','Events') + tab(['network','person'],'network','Network') + tab(['messages'],'messages','Messages', msgUnread('promoter')) + tab(['docs'],'docs','Documents', docsBadge('promoter'))
     : tab(['home','mine'],'home', S.role === 'artist' ? 'My gigs' : 'My jobs') + tab(['messages'],'messages','Messages', msgUnread(S.role)) + tab(['docs'],'docs','Documents', docsBadge(S.role));
   return `<header class="top"><div class="wrap top-in">
     <button class="logo" data-act="to-landing" title="we.TRUSS home"><img class="logo-img" src="${LOGO}" alt="we.TRUSS"></button>
     <nav class="apptabs" aria-label="Sections">${tabs}</nav>
     <div class="top-right">
       ${langSelect()}
-      <div class="me"><span class="av ${S.role}">${u.initials}</span><span class="me-tx"><b>${esc(u.name)}</b><em>${u.label}</em></span></div>
+      <button class="me" data-act="profile" title="Your profile" aria-label="Your profile">${avatar(u.name, 'av ' + S.role, u.initials)}<span class="me-tx"><b>${esc(u.name)}</b><em>${u.label}</em></span></button>
       <button class="btn sm ghost" data-act="switch">Log out</button>
     </div>
   </div></header>`;
@@ -2382,7 +2662,7 @@ function loginView(){
     return `<button class="role-card ${r}" data-act="plans" data-id="${r}">
       ${n?`<span class="badge" title="${n} unread">${n}</span>`:''}
       <div class="rname">${u.label}</div>
-      <div class="ruser"><span class="av ${r}">${u.initials}</span><div><b>${esc(u.name)}</b><small>${esc(u.org)}</small></div></div>
+      <div class="ruser">${avatar(u.name, 'av ' + r, u.initials)}<div><b>${esc(u.name)}</b><small>${esc(u.org)}</small></div></div>
       <p>${desc}</p>
       <div class="go">ENTER AS ${u.label.toUpperCase()} →</div>
     </button>`;
@@ -2518,7 +2798,7 @@ function appPreview(){
 function landingView(){
   const prof = (r, num, title, who, pts, cta) => `<div class="lp-prof ${r} reveal">
     <div class="lp-num">${num}</div>
-    <div class="lp-prof-hd"><span class="av ${r}">${USERS[r].initials}</span><div><h3>${title}</h3><small>${who}</small></div></div>
+    <div class="lp-prof-hd">${avatar(USERS[r].name, 'av ' + r, USERS[r].initials)}<div><h3>${title}</h3><small>${who}</small></div></div>
     <ul>${pts.map(p => `<li>${p}</li>`).join('')}</ul>
     <button class="btn full" data-act="login" data-id="${r}">${cta} →</button>
   </div>`;
@@ -2843,7 +3123,7 @@ function partyRow(e, p){
   const open = S.openParty === p.id, s = STATUS[p.status];
   return `<div class="prow-wrap ${open ? 'open' : ''} ${s.cls}">
     <button class="prow" data-act="party-toggle" data-id="${p.id}" aria-expanded="${open}">
-      <span class="av">${esc(initials(p.name))}</span>
+      ${avatar(p.name)}
       <span class="prow-id"><b>${esc(p.name)}</b><small>${TYPE_LABEL[p.type]}${p.type === 'artist' && p.setTime ? ' · ' + esc(p.setTime) : p.loadIn ? ' · ' + esc(p.loadIn) : ''}</small></span>
       ${pill(p.status)}
       <span class="prow-chev">${open ? '▴' : '▾'}</span>
@@ -2944,7 +3224,7 @@ function nePool(start, end){
   const hidden = people.length - free.length;
   const pick = d => `<div class="pick">
       <label class="pick-hd"><input type="checkbox" name="ne-book" value="${d.id}">
-        <span class="av">${esc(initials(d.name))}</span>
+        ${avatar(d.name)}
         <span class="pick-id"><b>${esc(d.name)}</b><small>${esc(d.sub)} · ${esc(d.price)}</small></span>${availRange(d.id, start, end) === 'last' ? availPill(d.id, start, end) : ''}${scoreChip(d.name)}</label>
       <div class="pick-fields">
         <input class="field" data-ne-time="${d.id}" placeholder="${d.kind === 'artist' ? 'Set time — e.g. 22:00 – 23:30' : 'Load-in — e.g. 14:00 – 17:00'}">
@@ -3035,36 +3315,21 @@ function netMatches(d){
 }
 // one calm row per person; tap the row to see fee, tags and the booking button
 function netCard(d){
-  const convo = CONVOS.find(c => c.with === d.id), open = S.netOpen === d.id, sc = artistScore(d.name);
+  const sc = artistScore(d.name);
   const main = d.inNetwork
     ? `<button class="btn sm ghost" data-act="message" data-id="${d.id}">Message</button>`
     : `<button class="btn sm solid" data-act="net-add" data-id="${d.id}">+ Add</button>`;
-  return `<div class="net-card net-row-wrap ${open ? 'open' : ''} ${netMatches(d) ? '' : 'hide'}" data-id="${d.id}">
+  return `<div class="net-card net-row-wrap ${netMatches(d) ? '' : 'hide'}" data-id="${d.id}">
     <div class="net-row">
-      <button class="net-row-main" data-act="net-open" data-id="${d.id}" aria-expanded="${open}">
-        <span class="av">${esc(initials(d.name))}</span>
+      <button class="net-row-main" data-act="view-person" data-id="${d.id}" aria-label="Open profile of ${esc(d.name)}">
+        ${avatar(d.name)}
         <span class="net-row-id"><b>${esc(d.name)}</b><small><span>${kindLabel(d)}</span> · ${esc(d.sub)}</small></span>
         <span class="net-row-city">${I.pin} ${esc(d.city)}</span>
         <span class="net-row-score">${d.kind === 'promoter' ? '' : sc.count ? `★ <b class="mono">${sc.avg.toFixed(1)}</b>` : '<small>New</small>'}</span>
-        <span class="prow-chev">${open ? '▴' : '▾'}</span>
+        <span class="prow-chev">›</span>
       </button>
       <div class="net-row-act">${main}</div>
     </div>
-    ${open ? `<div class="net-detail">
-      <dl class="net-dl">${d.kind === 'promoter' ? `
-        <div><dt>Events</dt><dd>${esc(d.perYear)}</dd></div>
-        <div><dt>Usual venues</dt><dd data-notr>${esc(d.venues)}</dd></div>` : `
-        <div><dt>Fee</dt><dd class="mono">${esc(d.price)}</dd></div>
-        <div><dt>Rating</dt><dd>${scoreChip(d.name)}</dd></div>`}
-        <div><dt>Style</dt><dd><span class="net-tags">${d.tags.map(t => `<span>${esc(t)}</span>`).join('')}</span></dd></div>
-      </dl>
-      ${d.kind === 'promoter' ? '<p class="muted net-note">Other promoters only see your public profile — never your events, fees or contracts.</p>' : ''}
-      <div class="net-detail-act">
-        ${d.kind === 'promoter' ? `<button class="btn sm solid" data-act="message" data-id="${d.id}">Message</button>` : `<button class="btn sm solid" data-act="event-invite" data-id="${d.id}">Book for an event</button>
-        <button class="btn sm ghost" data-act="message" data-id="${d.id}">Message</button>`}
-        ${d.inNetwork ? '' : `<button class="linkbtn" data-act="net-add" data-id="${d.id}">+ Add to my network</button>`}
-      </div>
-    </div>` : ''}
   </div>`;
 }
 
@@ -3118,7 +3383,7 @@ function messagesView(){
     const n = active && active.id === c.id ? 0 : convoUnread(role, c), m = lastMsg(c);   // the open chat counts as read
     const [day, hour] = m ? m.time.split(' · ') : ['', ''], evs = convoEvents(c);
     return `<button class="conv ${active && active.id===c.id?'on':''} ${n?'unread':''}" data-act="open-convo" data-id="${c.id}" data-find="${esc([convoName(c,role), ...evs.map(e => e.name), ...c.msgs.map(x => x.text)].join(' ').toLowerCase())}">
-      <span class="av">${esc(initials(convoName(c,role)))}</span>
+      ${avatar(convoName(c,role))}
       <span class="conv-tx"><b data-notr>${esc(convoName(c,role))}</b>${evs.length ? `<span class="conv-ev" data-notr>${evs.map(e => esc(e.name)).join(' · ')}</span>` : ''}<small>${m ? msgPreview(role, m) : 'New conversation'}</small></span>
       <span class="conv-r"><small>${day === 'Today' ? esc(hour) : esc(day)}</small>${n?`<span class="badge">${n}</span>`:''}</span>
     </button>`;
@@ -3133,8 +3398,8 @@ function messagesView(){
   const thread = active ? `<div class="thread">
       <div class="thread-hd">
         <button class="icon-btn mobile-only" data-act="msg-list" aria-label="All chats" title="All chats">${I.back}</button>
-        <span class="av">${esc(initials(convoName(active,role)))}</span>
-        <div><b data-notr>${esc(convoName(active,role))}</b><small>${active.typing ? 'typing…' : esc(convoSub(active,role))}</small>
+        ${avatar(convoName(active,role))}
+        <div><b data-notr>${role === 'promoter' ? `<button class="linkbtn thread-name" data-act="view-person" data-id="${active.with}">${esc(convoName(active,role))}</button>` : esc(convoName(active,role))}</b><small>${active.typing ? 'typing…' : esc(convoSub(active,role))}</small>
           ${evs.length ? `<span class="thread-ev"><span>Booked for</span> ${evs.map(e => `<button class="linkbtn" data-notr data-act="${role === 'promoter' ? 'open-event' : 'open-mine'}" data-id="${role === 'promoter' ? e.id : e.parties.find(p => p.name === profile(active.with).name).id}">${esc(e.name)}</button>`).join(', ')}</span>` : ''}</div>
         <button class="btn sm ghost call-start" data-act="call" data-id="${active.id}" aria-label="Call">${I.phone}<span>Call</span></button>
       </div>
@@ -3202,7 +3467,7 @@ function startCall(cid){
   el.id = 'call'; el.className = 'call-screen';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Voice call');
   el.innerHTML = `<div class="call-top"><span class="call-kind">we.TRUSS voice call</span>
-      <span class="call-av">${esc(initials(convoName(c, S.role)))}</span>
+      ${avatar(convoName(c, S.role), 'call-av')}
       <h2 data-notr>${esc(convoName(c, S.role))}</h2><p id="call-state" aria-live="polite">Ringing…</p></div>
     <div><div class="call-btns">
       <button data-act="call-mute" aria-pressed="false"><span>${I.mic}</span><small>Mute</small></button>
@@ -3557,7 +3822,7 @@ function myHome(role){
     ? [['Set time', next.p.setTime], ['Stage', next.p.stage], ['Arrival', next.p.arrival]]
     : [['Load-in', next.p.loadIn], ['Soundcheck', next.p.soundcheck], ['Load-out', next.p.loadOut]]) : [];
   return `<main class="wrap" style="max-width:760px">
-    <section class="hello"><h1>Hey ${USERS[role].first} — here’s what’s coming up</h1><p>${esc(USERS[role].org)}</p></section>
+    <section class="hello"><h1>Hey ${USERS[role].first} — here’s what’s coming up</h1><p>${esc(USERS[role].org)} · <button class="linkbtn" data-act="view-person" data-id="${myProfileId(role)}">View my profile</button></p></section>
 
     ${myTodayBox(role)}
 
@@ -3694,6 +3959,8 @@ function render(){
   const after = [];
   if (S.screen === 'network' && S.role === 'promoter'){
     body = networkView();
+  } else if (S.screen === 'person'){
+    body = personView(S.id);
   } else if (S.screen === 'new-event' && S.role === 'promoter'){
     body = newEventView();
   } else if (S.screen === 'docs'){
@@ -3847,7 +4114,7 @@ function openReplace(partyId){
       <p class="sub">${esc(e.name)} · ${fmtWhen(e)} · ${p.type === 'artist' ? 'set' : 'load-in'} <span class="mono">${esc(slot || 'to agree')}</span>.
         Showing ${p.type === 'artist' ? 'artists' : 'suppliers'} who are available that day, last-minute first.</p>
       <div class="rep-list">${ok.length ? ok.map(d => `<div class="rep-row">
-          <span class="av">${esc(initials(d.name))}</span>
+          ${avatar(d.name)}
           <div class="rep-id"><b>${esc(d.name)}</b><small>${esc(d.sub)} · ${esc(d.price)}</small>
             <span class="rep-meta">${availPill(d.id, e.date, e.endDate)}${scoreChip(d.name)}</span></div>
           <button class="btn sm solid" data-act="replace-book" data-id="${p.id}|${d.id}">Book</button>
@@ -4056,10 +4323,13 @@ const ACTIONS = {
   network(){ S.id = null; go('network'); },
   'net-filter'(f){ S.netF = f; render(); },
   'net-tab'(t){ S.netTab = t; S.netOpen = null; render(); },
-  'net-open'(id){ S.netOpen = S.netOpen === id ? null : id; render(); },
+  'view-person'(id){ closeModal(); go('person', id); },
+  'call-person'(id){ let c = CONVOS.find(x => x.with === id); if (!c){ c = { id:'c-' + id, with:id, msgs:[] }; CONVOS.unshift(c); } startCall(c.id); },
+  'profile-save'(){ saveProfile(); },
+  'gallery-remove'(i){ S.profDraft.gallery.splice(+i, 1); $('#pf-gallery').innerHTML = galleryEdit(); },
   'net-date-clear'(){ S.netDate = null; if (S.netF === 'avail') S.netF = 'all'; render(); },
   'net-add'(pid){
-    const d = profile(pid); d.inNetwork = true; S.netOpen = null; render();
+    const d = profile(pid); d.inNetwork = true; render();
     toast(`✓ ${esc(d.name)} added to your network. You’ll find them under “My network”.`, 'ok');
   },
   'event-invite'(pid){ openEventInvite(pid); },
@@ -4169,6 +4439,8 @@ const ACTIONS = {
   'msg-list'(){ go('messages'); },
   'today-all'(){ S.todayAll = !S.todayAll; render(); },
   'today-docs'(){ S.docF = 'todo'; go('docs'); },
+  profile(){ openProfile(); },
+  'photo-remove'(){ try { localStorage.removeItem(PHOTO_KEY(S.role)); } catch(e){} render(); openProfile(); toast('Profile photo removed.'); },
   'quick-msg'(text){ const t = $('#msg-text'); t.value = tr(text); growMsg(t); t.focus(); },
   call(cid){ startCall(cid); },
   'call-end'(){ endCall(); },
@@ -4227,6 +4499,8 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.dataset.change === 'lang'){ setLang(t.value); return; }
+  if (t.id === 'prof-file' && t.files[0]){ savePhoto(t.files[0]); return; }
+  if (t.id === 'pf-gallery-file' && t.files.length){ addGalleryFiles(t.files); return; }
   if (t.id === 'msg-file' && t.files[0]){      // photo / file in a chat: stays in this browser, nothing is uploaded
     const f = t.files[0], c = CONVOS.find(x => x.id === t.dataset.id);
     const file = { kind:'file', url:URL.createObjectURL(f), img:/^image\//.test(f.type) };

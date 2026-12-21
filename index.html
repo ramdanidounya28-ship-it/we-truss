@@ -1211,6 +1211,89 @@ button.me:hover{border-color:var(--accent)}
   .pp-acts{width:100%}
   .pf-two,.pf-links{grid-template-columns:1fr}
 }
+/* account menu */
+.me-wrap{position:relative}
+.me-chev{font-size:10px;color:var(--dim);margin-left:2px}
+.me-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:200px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.me-menu[hidden]{display:none}
+.me-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--text);font:600 14px var(--sans);text-align:left;cursor:pointer}
+.me-menu button:hover,.me-menu button:focus-visible{background:var(--panel2)}
+.me-menu button svg{color:var(--muted)}
+.me-menu button:last-child{border-top:1px solid var(--line);border-radius:0 0 10px 10px;margin-top:4px}
+/* settings */
+.set-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}
+.set-nav{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px}
+.set-nav button{text-align:left;padding:9px 12px;border:0;border-radius:10px;background:none;color:var(--muted);font:600 14px var(--sans);cursor:pointer}
+.set-nav button:hover{background:var(--panel2);color:var(--text)}
+.set-body{display:flex;flex-direction:column;gap:16px}
+.set-card{scroll-margin-top:84px}
+.set-card h2{margin:0 0 6px;font-size:19px}
+.set-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.set-card h2 + .set-row{border-top:0}
+.set-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.set-tx b{font-size:14.5px}
+.set-tx small{color:var(--muted);font-size:13px}
+.set-ctl{flex:none;max-width:60%}
+.set-sub{font:700 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.set-empty,.set-note{font-size:13.5px;margin:6px 0}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.set-grid .lbl,.set-card .lbl{display:block;font:700 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.set-grid .field{margin:0}
+.set-actions{display:flex;justify-content:flex-end;margin:12px 0 4px}
+.set-sel{width:auto;min-width:180px;margin:0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--inset);border:1px solid var(--line2);border-radius:12px}
+.seg label{position:relative;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg label.on{background:var(--accent);color:var(--accent-ink)}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg label:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.switch{position:relative;display:inline-block;width:46px;height:26px;cursor:pointer}
+.switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.switch span{position:absolute;inset:0;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);transition:background .15s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.switch input:checked + span{background:var(--accent);border-color:var(--accent)}
+.switch input:checked + span::after{transform:translateX(20px);background:var(--accent-ink)}
+.switch input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.notif-table{display:flex;flex-direction:column;margin-top:6px}
+.nt-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,64px);align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.nt-row b{font-size:14px;font-weight:600}
+.nt-row span{text-align:center}
+.nt-row input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.nt-hd{border-top:0;font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.set-plan{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--line2);border-radius:14px;margin-top:8px}
+.set-plan > div{display:flex;flex-direction:column;gap:2px}
+.set-plan b{font-size:17px}
+.set-plan small{color:var(--muted)}
+.plan-pick-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plan-pick-set label{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--line2);border-radius:12px;cursor:pointer}
+.plan-pick-set label.on{border-color:var(--accent);background:rgba(245,165,120,.08)}
+.plan-pick-set input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.plan-pick-set label:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.plan-pick-set small{color:var(--muted)}
+.set-danger{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:14px;border:1px solid rgba(255,77,109,.35);border-radius:14px}
+.set-danger > div{display:flex;flex-direction:column;gap:3px}
+.set-danger small{color:var(--muted);font-size:13px}
+.btn.danger{background:#c9374f;border-color:#c9374f;color:#fff}
+.btn.danger:hover{background:#b02e44}
+.faq{border-top:1px solid var(--line);padding:12px 0}
+.set-card h2 + .faq{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;font-size:14.5px}
+.faq p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.cm-acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.chat-closed{margin:0;padding:14px 16px;text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+.pp-block{color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start;padding:0 4px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+@media (max-width:760px){
+  .set-layout{grid-template-columns:1fr}
+  .set-nav{position:sticky;top:96px;z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:6px 0;scrollbar-width:none}
+  .set-nav button{flex:none;white-space:nowrap;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:13px}
+  .set-row{flex-wrap:wrap}
+  .set-ctl{max-width:100%;width:100%}
+  .set-ctl:has(> .switch){width:auto}
+  .set-grid,.plan-pick-set{grid-template-columns:1fr}
+  .nt-row{grid-template-columns:minmax(0,1fr) repeat(3,48px)}
+  .set-danger{flex-direction:column;align-items:flex-start}
+  .set-card{scroll-margin-top:150px}
+}
 /* network: tabs + calm list */
 .net-tabs{margin:18px 0 0;display:inline-flex}
 .net-tools{margin:14px 0 14px}
@@ -2073,6 +2156,141 @@ const TR_ROWS = [
 ['Your chats','Je chats','Vos discussions','Deine Chats'],['Pick a chat on the left to read it, reply or call.','Kies links een chat om te lezen, te antwoorden of te bellen.','Choisissez une discussion à gauche pour lire, répondre ou appeler.','Wähle links einen Chat, um zu lesen, zu antworten oder anzurufen.'],['Start a new chat','Nieuwe chat starten','Démarrer une discussion','Neuen Chat starten'],
 ['Your profile','Je profiel','Votre profil','Dein Profil'],['Upload photo','Foto uploaden','Ajouter une photo','Foto hochladen'],['Change photo','Foto wijzigen','Changer la photo','Foto ändern'],['Remove photo','Foto verwijderen','Supprimer la photo','Foto entfernen'],['Done','Klaar','Terminé','Fertig'],['This is how everyone sees you in we.TRUSS.','Zo ziet iedereen je in we.TRUSS.','C’est ainsi que tout le monde vous voit dans we.TRUSS.','So sehen dich alle in we.TRUSS.'],['Add a photo so people recognise you in chats, line-ups and the network.','Voeg een foto toe zodat mensen je herkennen in chats, line-ups en het netwerk.','Ajoutez une photo pour qu’on vous reconnaisse dans les discussions, line-ups et le réseau.','Füge ein Foto hinzu, damit man dich in Chats, Line-ups und im Netzwerk erkennt.'],['A square photo works best. In this demo it’s only saved in this browser.','Een vierkante foto werkt het best. In deze demo wordt hij alleen in deze browser bewaard.','Une photo carrée fonctionne le mieux. Dans cette démo, elle n’est enregistrée que dans ce navigateur.','Ein quadratisches Foto passt am besten. In dieser Demo wird es nur in diesem Browser gespeichert.'],['✓ Profile photo saved.','✓ Profielfoto opgeslagen.','✓ Photo de profil enregistrée.','✓ Profilfoto gespeichert.'],['Profile photo removed.','Profielfoto verwijderd.','Photo de profil supprimée.','Profilfoto entfernt.'],['Choose an image file.','Kies een afbeelding.','Choisissez une image.','Wähle eine Bilddatei.'],['That image could not be opened.','Die afbeelding kan niet worden geopend.','Impossible d’ouvrir cette image.','Das Bild konnte nicht geöffnet werden.'],['That photo could not be saved in this browser.','Die foto kan niet in deze browser worden bewaard.','Impossible d’enregistrer cette photo dans ce navigateur.','Das Foto konnte in diesem Browser nicht gespeichert werden.'],
 ['About you','Over jou','À propos de vous','Über dich'],['Genres','Genres','Genres','Genres'],['Services','Diensten','Services','Leistungen'],['Links','Links','Liens','Links'],['Photos from your shows','Foto’s van je shows','Photos de vos spectacles','Fotos von deinen Auftritten'],['(max. 6)','(max. 6)','(max. 6)','(max. 6)'],['Add','Toevoegen','Ajouter','Hinzufügen'],['View my public profile →','Mijn openbaar profiel bekijken →','Voir mon profil public →','Mein öffentliches Profil ansehen →'],['Save profile','Profiel opslaan','Enregistrer le profil','Profil speichern'],['Your style, your sets, what makes you special…','Je stijl, je sets, wat jou speciaal maakt…','Ton style, tes sets, ce qui te rend unique…','Dein Stil, deine Sets, was dich besonders macht…'],['What you offer and for which kind of events…','Wat je aanbiedt en voor welke evenementen…','Ce que vous proposez et pour quels événements…','Was du anbietest und für welche Events…'],['e.g. Techno, Live act','bv. Techno, Live act','ex. Techno, Live','z. B. Techno, Live-Act'],['e.g. Sound, Light','bv. Geluid, Licht','ex. Son, Lumière','z. B. Sound, Licht'],['e.g. € 800 – 1.200','bv. € 800 – 1.200','ex. 800 – 1 200 €','z. B. 800 – 1.200 €'],['Links must start with https://','Links moeten beginnen met https://','Les liens doivent commencer par https://','Links müssen mit https:// beginnen'],['Too many or too large photos to save in this browser. Remove one and try again.','Te veel of te grote foto’s om in deze browser te bewaren. Verwijder er een en probeer opnieuw.','Trop de photos ou photos trop lourdes pour ce navigateur. Supprimez-en une et réessayez.','Zu viele oder zu große Fotos für diesen Browser. Entferne eins und versuch es nochmal.'],['✓ Profile saved.','✓ Profiel opgeslagen.','✓ Profil enregistré.','✓ Profil gespeichert.'],['Photos','Foto’s','Photos','Fotos'],['Reviews from promoters','Beoordelingen van promotors','Avis des organisateurs','Bewertungen von Veranstaltern'],['Details','Details','Détails','Details'],['With you','Met jou','Avec vous','Mit dir'],['Past','Voorbij','Passé','Vergangen'],['Upcoming','Gepland','À venir','Bevorstehend'],['Edit my profile','Mijn profiel bewerken','Modifier mon profil','Mein Profil bearbeiten'],['View my profile','Mijn profiel bekijken','Voir mon profil','Mein Profil ansehen'],['Back','Terug','Retour','Zurück'],['No description yet.','Nog geen beschrijving.','Pas encore de description.','Noch keine Beschreibung.'],['You haven’t written anything about yourself yet.','Je hebt nog niets over jezelf geschreven.','Vous n’avez encore rien écrit sur vous.','Du hast noch nichts über dich geschrieben.'],['No reviews yet.','Nog geen beoordelingen.','Pas encore d’avis.','Noch keine Bewertungen.'],['This profile doesn’t exist.','Dit profiel bestaat niet.','Ce profil n’existe pas.','Dieses Profil gibt es nicht.'],
+  ['My profile','Mijn profiel','Mon profil','Mein Profil'],
+  ['Settings','Instellingen','Paramètres','Einstellungen'],
+  ['Your account','Je account','Ton compte','Dein Konto'],
+  ['Account','Account','Compte','Konto'],
+  ['Privacy & contact','Privacy & contact','Confidentialité & contact','Privatsphäre & Kontakt'],
+  ['Notifications','Meldingen','Notifications','Benachrichtigungen'],
+  ['Subscription & payment','Abonnement & betaling','Abonnement & paiement','Abo & Zahlung'],
+  ['Payouts & invoices','Uitbetalingen & facturen','Paiements & factures','Auszahlungen & Rechnungen'],
+  ['Language & region','Taal & regio','Langue & région','Sprache & Region'],
+  ['Your data','Je gegevens','Tes données','Deine Daten'],
+  ['Help','Hulp','Aide','Hilfe'],
+  ['Phone number','Telefoonnummer','Numéro de téléphone','Telefonnummer'],
+  ['Save','Opslaan','Enregistrer','Speichern'],
+  ['Password','Wachtwoord','Mot de passe','Passwort'],
+  ['Change the password you sign in with.','Wijzig het wachtwoord waarmee je inlogt.','Change le mot de passe de connexion.','Ändere das Passwort, mit dem du dich anmeldest.'],
+  ['Change password','Wachtwoord wijzigen','Changer le mot de passe','Passwort ändern'],
+  ['Two-step sign-in','Inloggen in twee stappen','Connexion en deux étapes','Zwei-Faktor-Anmeldung'],
+  ['Ask for a code from your phone each time you sign in on a new device.','Vraag een code van je telefoon bij elke login op een nieuw toestel.','Demande un code sur ton téléphone à chaque connexion depuis un nouvel appareil.','Fragt bei jeder Anmeldung auf einem neuen Gerät nach einem Code von deinem Handy.'],
+  ['Signed-in devices','Ingelogde toestellen','Appareils connectés','Angemeldete Geräte'],
+  ['This browser','Deze browser','Ce navigateur','Dieser Browser'],
+  ['active now','nu actief','actif maintenant','gerade aktiv'],
+  ['Sign out everywhere','Overal uitloggen','Se déconnecter partout','Überall abmelden'],
+  ['Account type','Soort account','Type de compte','Konto-Typ'],
+  ['You’re signed in as','Je bent ingelogd als','Tu es connecté·e en tant que','Du bist angemeldet als'],
+  ['Also join as artist or supplier','Ook als artiest of leverancier','Aussi comme artiste ou prestataire','Auch als Artist oder Dienstleister'],
+  ['Also join as promoter','Ook als organisator','Aussi comme organisateur','Auch als Veranstalter'],
+  ['Who can message me?','Wie mag me berichten sturen?','Qui peut m’écrire ?','Wer darf mir schreiben?'],
+  ['Who can call me?','Wie mag me bellen?','Qui peut m’appeler ?','Wer darf mich anrufen?'],
+  ['Who can see my profile?','Wie ziet mijn profiel?','Qui voit mon profil ?','Wer sieht mein Profil?'],
+  ['Everyone','Iedereen','Tout le monde','Jeder'],
+  ['Only my network','Alleen mijn netwerk','Seulement mon réseau','Nur mein Netzwerk'],
+  ['Nobody','Niemand','Personne','Niemand'],
+  ['Everyone on we.TRUSS','Iedereen op we.TRUSS','Tout le monde sur we.TRUSS','Alle auf we.TRUSS'],
+  ['Show my fee on my profile','Toon mijn gage op mijn profiel','Afficher mon cachet sur mon profil','Meine Gage im Profil zeigen'],
+  ['If off, promoters see “On request”.','Staat dit uit, dan zien organisatoren “Op aanvraag”.','Si désactivé, les organisateurs voient « Sur demande ».','Wenn aus, sehen Veranstalter „Auf Anfrage“.'],
+  ['On request','Op aanvraag','Sur demande','Auf Anfrage'],
+  ['Show my email on my profile','Toon mijn e-mail op mijn profiel','Afficher mon e-mail sur mon profil','Meine E-Mail im Profil zeigen'],
+  ['Show my phone number on my profile','Toon mijn telefoonnummer op mijn profiel','Afficher mon numéro sur mon profil','Meine Telefonnummer im Profil zeigen'],
+  ['Read receipts','Leesbevestigingen','Confirmations de lecture','Lesebestätigungen'],
+  ['If off, you don’t send or see ✓✓ “Seen”.','Staat dit uit, dan stuur en zie je geen ✓✓ “Gelezen”.','Si désactivé, tu n’envoies ni ne vois de ✓✓ « Lu ».','Wenn aus, sendest und siehst du kein ✓✓ „Gelesen“.'],
+  ['Show when I was last online','Toon wanneer ik laatst online was','Afficher ma dernière connexion','Zeigen, wann ich zuletzt online war'],
+  ['Show me in “Find new people”','Toon mij bij “Nieuwe mensen vinden”','Me montrer dans « Trouver des gens »','Mich unter „Neue Leute finden“ zeigen'],
+  ['People who don’t know you yet can find you in the network.','Mensen die je nog niet kennen, vinden je in het netwerk.','Les personnes qui ne te connaissent pas encore te trouvent dans le réseau.','Leute, die dich noch nicht kennen, finden dich im Netzwerk.'],
+  ['Blocked people','Geblokkeerde mensen','Personnes bloquées','Blockierte Personen'],
+  ['You haven’t blocked anyone. You can block someone from their profile.','Je hebt niemand geblokkeerd. Blokkeren kan via iemands profiel.','Tu n’as bloqué personne. Tu peux bloquer quelqu’un depuis son profil.','Du hast niemanden blockiert. Blockieren geht über das Profil einer Person.'],
+  ['You haven’t blocked anyone.','Je hebt niemand geblokkeerd.','Tu n’as bloqué personne.','Du hast niemanden blockiert.'],
+  ['Block this person','Deze persoon blokkeren','Bloquer cette personne','Diese Person blockieren'],
+  ['Unblock','Deblokkeren','Débloquer','Blockierung aufheben'],
+  ['Push','Push','Push','Push'],
+  ['SMS','SMS','SMS','SMS'],
+  ['New message','Nieuw bericht','Nouveau message','Neue Nachricht'],
+  ['Calls','Oproepen','Appels','Anrufe'],
+  ['Event updates','Event-updates','Mises à jour d’événement','Event-Updates'],
+  ['Reminders before an event','Herinneringen voor een event','Rappels avant un événement','Erinnerungen vor einem Event'],
+  ['Daily summary by email','Dagelijkse samenvatting per e-mail','Résumé quotidien par e-mail','Tägliche Zusammenfassung per E-Mail'],
+  ['One email a day instead of one per notification.','Eén e-mail per dag in plaats van één per melding.','Un e-mail par jour au lieu d’un par notification.','Eine E-Mail am Tag statt einer pro Benachrichtigung.'],
+  ['Current plan','Huidig abonnement','Formule actuelle','Aktueller Plan'],
+  ['Cancelled','Opgezegd','Résilié','Gekündigt'],
+  ['Active','Actief','Actif','Aktiv'],
+  ['Free month not started','Gratis maand nog niet gestart','Mois gratuit pas encore commencé','Gratismonat noch nicht gestartet'],
+  ['Your plan stays active until','Je abonnement blijft actief tot','Ta formule reste active jusqu’au','Dein Plan bleibt aktiv bis'],
+  ['After that nothing is charged.','Daarna wordt niets aangerekend.','Ensuite, rien n’est facturé.','Danach wird nichts mehr berechnet.'],
+  ['Your plan is cancelled. Nothing will be charged.','Je abonnement is opgezegd. Er wordt niets aangerekend.','Ta formule est résiliée. Rien ne sera facturé.','Dein Plan ist gekündigt. Es wird nichts berechnet.'],
+  ['Your free month starts with your first event. Nothing is charged before that.','Je gratis maand start met je eerste event. Daarvoor wordt niets aangerekend.','Ton mois gratuit commence avec ton premier événement. Rien n’est facturé avant.','Dein Gratismonat startet mit deinem ersten Event. Vorher wird nichts berechnet.'],
+  ['Next payment on','Volgende betaling op','Prochain paiement le','Nächste Zahlung am'],
+  ['Free month until','Gratis maand tot','Mois gratuit jusqu’au','Gratismonat bis'],
+  ['Add a payment method to keep going after that.','Voeg een betaalmethode toe om daarna verder te gaan.','Ajoute un moyen de paiement pour continuer ensuite.','Füge eine Zahlungsmethode hinzu, um danach weiterzumachen.'],
+  ['Change plan','Abonnement wijzigen','Changer de formule','Plan wechseln'],
+  ['Payment method','Betaalmethode','Moyen de paiement','Zahlungsmethode'],
+  ['Card added','Kaart toegevoegd','Carte ajoutée','Karte hinterlegt'],
+  ['No payment method yet','Nog geen betaalmethode','Pas encore de moyen de paiement','Noch keine Zahlungsmethode'],
+  ['Change','Wijzigen','Modifier','Ändern'],
+  ['Invoices','Facturen','Factures','Rechnungen'],
+  ['No invoices yet — the first one comes on','Nog geen facturen — de eerste komt op','Pas encore de factures — la première arrive le','Noch keine Rechnungen — die erste kommt am'],
+  ['No invoices yet.','Nog geen facturen.','Pas encore de factures.','Noch keine Rechnungen.'],
+  ['Download','Downloaden','Télécharger','Herunterladen'],
+  ['Billing details','Factuurgegevens','Données de facturation','Rechnungsdaten'],
+  ['Company name, address and VAT number on your invoices.','Bedrijfsnaam, adres en btw-nummer op je facturen.','Nom de société, adresse et n° de TVA sur tes factures.','Firmenname, Adresse und USt-IdNr. auf deinen Rechnungen.'],
+  ['Edit','Bewerken','Modifier','Bearbeiten'],
+  ['Keep my subscription','Abonnement behouden','Garder mon abonnement','Abo behalten'],
+  ['Cancel subscription','Abonnement opzeggen','Résilier l’abonnement','Abo kündigen'],
+  ['Where promoters pay your fees, and what appears on your invoices.','Waar organisatoren je gage betalen en wat op je facturen staat.','Où les organisateurs paient ton cachet et ce qui figure sur tes factures.','Wohin Veranstalter deine Gage zahlen und was auf deinen Rechnungen steht.'],
+  ['Account holder','Rekeninghouder','Titulaire du compte','Kontoinhaber'],
+  ['IBAN','IBAN','IBAN','IBAN'],
+  ['Company or artist name','Bedrijfs- of artiestennaam','Nom de société ou d’artiste','Firmen- oder Künstlername'],
+  ['VAT / company number','Btw- / ondernemingsnummer','N° de TVA / d’entreprise','USt-IdNr. / Firmennummer'],
+  ['Payment term','Betaaltermijn','Délai de paiement','Zahlungsziel'],
+  ['14 days','14 dagen','14 jours','14 Tage'],
+  ['30 days','30 dagen','30 jours','30 Tage'],
+  ['On the night','Op de avond zelf','Le soir même','Am Abend selbst'],
+  ['In this demo, bank details are never saved.','In deze demo worden bankgegevens nooit opgeslagen.','Dans cette démo, les coordonnées bancaires ne sont jamais enregistrées.','In dieser Demo werden Bankdaten nie gespeichert.'],
+  ['Time zone','Tijdzone','Fuseau horaire','Zeitzone'],
+  ['Date format','Datumnotatie','Format de date','Datumsformat'],
+  ['Currency','Munteenheid','Devise','Währung'],
+  ['Download my data','Mijn gegevens downloaden','Télécharger mes données','Meine Daten herunterladen'],
+  ['Your profile, settings and messages as a file.','Je profiel, instellingen en berichten als bestand.','Ton profil, tes paramètres et messages dans un fichier.','Dein Profil, deine Einstellungen und Nachrichten als Datei.'],
+  ['Cookies for statistics','Cookies voor statistieken','Cookies statistiques','Cookies für Statistiken'],
+  ['Helps us see which pages are used. Off by default.','Helpt ons zien welke pagina’s gebruikt worden. Standaard uit.','Nous aide à voir quelles pages sont utilisées. Désactivé par défaut.','Hilft uns zu sehen, welche Seiten genutzt werden. Standardmäßig aus.'],
+  ['Cookies for marketing','Cookies voor marketing','Cookies marketing','Cookies für Marketing'],
+  ['Off by default.','Standaard uit.','Désactivé par défaut.','Standardmäßig aus.'],
+  ['Privacy policy','Privacybeleid','Politique de confidentialité','Datenschutzerklärung'],
+  ['Terms of use','Gebruiksvoorwaarden','Conditions d’utilisation','Nutzungsbedingungen'],
+  ['Legal notice','Wettelijke vermeldingen','Mentions légales','Impressum'],
+  ['Delete my account','Mijn account verwijderen','Supprimer mon compte','Mein Konto löschen'],
+  ['Your profile, messages and settings are removed. Signed contracts are kept for as long as the law requires.','Je profiel, berichten en instellingen worden verwijderd. Getekende contracten bewaren we zo lang de wet het vraagt.','Ton profil, tes messages et paramètres sont supprimés. Les contrats signés sont conservés aussi longtemps que la loi l’exige.','Dein Profil, deine Nachrichten und Einstellungen werden gelöscht. Unterschriebene Verträge bleiben so lange gespeichert, wie es das Gesetz verlangt.'],
+  ['Delete account','Account verwijderen','Supprimer le compte','Konto löschen'],
+  ['How do I add an event?','Hoe voeg ik een event toe?','Comment ajouter un événement ?','Wie lege ich ein Event an?'],
+  ['Go to Events and tap “Add event”. Pick the date and venue, then book people from your network.','Ga naar Events en tik op “Event toevoegen”. Kies datum en locatie en boek dan mensen uit je netwerk.','Va dans Événements et touche « Ajouter un événement ». Choisis la date et le lieu, puis réserve des gens de ton réseau.','Geh zu Veranstaltungen und tippe auf „Event hinzufügen“. Wähle Datum und Location und buche dann Leute aus deinem Netzwerk.'],
+  ['Who sees my messages?','Wie ziet mijn berichten?','Qui voit mes messages ?','Wer sieht meine Nachrichten?'],
+  ['Only you and the person you’re talking to.','Alleen jij en de persoon met wie je praat.','Seulement toi et la personne avec qui tu parles.','Nur du und die Person, mit der du schreibst.'],
+  ['How do contracts work?','Hoe werken contracten?','Comment fonctionnent les contrats ?','Wie funktionieren Verträge?'],
+  ['we.TRUSS makes a contract from the booking details. Both sides sign it in the app, and it’s stored under Documents.','we.TRUSS maakt een contract op basis van de boeking. Beide partijen tekenen in de app en het staat onder Documenten.','we.TRUSS crée un contrat à partir de la réservation. Les deux parties le signent dans l’app et il est rangé dans Documents.','we.TRUSS erstellt aus der Buchung einen Vertrag. Beide Seiten unterschreiben in der App, danach liegt er unter Dokumente.'],
+  ['Contact support','Contact met support','Contacter le support','Support kontaktieren'],
+  ['Report a problem','Een probleem melden','Signaler un problème','Problem melden'],
+  ['Something not working? Tell us what happened.','Werkt iets niet? Vertel ons wat er gebeurde.','Quelque chose ne marche pas ? Dis-nous ce qui s’est passé.','Etwas funktioniert nicht? Sag uns, was passiert ist.'],
+  ['Report','Melden','Signaler','Melden'],
+  ['App version','App-versie','Version de l’app','App-Version'],
+  ['Settings sections','Onderdelen van instellingen','Sections des paramètres','Bereiche der Einstellungen'],
+  ['That email address doesn’t look right.','Dat e-mailadres lijkt niet te kloppen.','Cette adresse e-mail ne semble pas correcte.','Diese E-Mail-Adresse sieht nicht richtig aus.'],
+  ['✓ Saved.','✓ Opgeslagen.','✓ Enregistré.','✓ Gespeichert.'],
+  ['Not available in the demo.','Niet beschikbaar in de demo.','Pas disponible dans la démo.','In der Demo nicht verfügbar.'],
+  ['✓ Your data was downloaded.','✓ Je gegevens zijn gedownload.','✓ Tes données ont été téléchargées.','✓ Deine Daten wurden heruntergeladen.'],
+  ['Go back','Terug','Retour','Zurück'],
+  ['Cancel your subscription?','Je abonnement opzeggen?','Résilier ton abonnement ?','Abo kündigen?'],
+  ['Your plan stays active until the end of the period you’ve paid for. After that nothing is charged, and you can come back any time.','Je abonnement blijft actief tot het einde van de betaalde periode. Daarna wordt niets aangerekend en je kunt altijd terugkomen.','Ta formule reste active jusqu’à la fin de la période payée. Ensuite rien n’est facturé, et tu peux revenir à tout moment.','Dein Plan bleibt bis zum Ende des bezahlten Zeitraums aktiv. Danach wird nichts berechnet, und du kannst jederzeit zurückkommen.'],
+  ['Your subscription is cancelled.','Je abonnement is opgezegd.','Ton abonnement est résilié.','Dein Abo ist gekündigt.'],
+  ['✓ Your subscription continues.','✓ Je abonnement loopt door.','✓ Ton abonnement continue.','✓ Dein Abo läuft weiter.'],
+  ['Delete your account?','Je account verwijderen?','Supprimer ton compte ?','Konto löschen?'],
+  ['In this demo this removes your photo, profile and settings from this browser and signs you out. It can’t be undone.','In deze demo verwijdert dit je foto, profiel en instellingen uit deze browser en log je uit. Dit kan niet ongedaan worden.','Dans cette démo, cela supprime ta photo, ton profil et tes paramètres de ce navigateur et te déconnecte. C’est irréversible.','In dieser Demo löscht das dein Foto, Profil und deine Einstellungen aus diesem Browser und meldet dich ab. Das lässt sich nicht rückgängig machen.'],
+  ['Your account data was deleted.','Je accountgegevens zijn verwijderd.','Les données de ton compte ont été supprimées.','Deine Kontodaten wurden gelöscht.'],
+  ['your plan is changed.','je abonnement is gewijzigd.','ta formule est modifiée.','dein Plan ist geändert.'],
+  ['Doesn’t accept calls from you','Aanvaardt geen oproepen van jou','N’accepte pas tes appels','Nimmt keine Anrufe von dir an'],
+  ['Only accepts messages from their network','Aanvaardt alleen berichten van het eigen netwerk','N’accepte que les messages de son réseau','Nimmt nur Nachrichten aus dem eigenen Netzwerk an'],
+  ['only accepts messages from people in their network.','aanvaardt alleen berichten van mensen uit het eigen netwerk.','n’accepte que les messages des personnes de son réseau.','nimmt nur Nachrichten von Leuten aus dem eigenen Netzwerk an.'],
+  ['Call — not possible','Bellen — niet mogelijk','Appeler — impossible','Anrufen — nicht möglich'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2188,6 +2406,8 @@ const DUE = s => {
   return s;
 };
 const PATTERNS = [
+  [/^(.+) is blocked\.$/, m => L(`${m[1]} is geblokkeerd.`, `${m[1]} est bloqué·e.`, `${m[1]} ist blockiert.`)],
+  [/^(.+) is unblocked\.$/, m => L(`${m[1]} is gedeblokkeerd.`, `${m[1]} est débloqué·e.`, `${m[1]} ist nicht mehr blockiert.`)],
   [/^(Instagram|TikTok|LinkedIn): coming soon — we’re setting up our account\.$/, m => L(`${m[1]}: binnenkort — we maken ons account aan.`, `${m[1]} : bientôt — nous créons notre compte.`, `${m[1]}: bald — wir richten unser Konto gerade ein.`)],
   [/^✓ Shared with (.+) — they get a notification\.$/, m => L(`✓ Gedeeld met ${m[1]} — zij krijgen een melding.`, `✓ Partagé avec ${m[1]} — notification envoyée.`, `✓ Mit ${m[1]} geteilt — Benachrichtigung gesendet.`)],
   [/^✉ (.+) (?:isn|aren)’t on we\.TRUSS yet — it goes out by email\.$/, m => L(`✉ Nog niet op we.TRUSS: ${m[1]} — het gaat per e-mail.`, `✉ Pas encore sur we.TRUSS : ${m[1]} — envoi par e-mail.`, `✉ Noch nicht auf we.TRUSS: ${m[1]} — es geht per E-Mail raus.`)],
@@ -2401,7 +2621,7 @@ function profile(id){ return DIRECTORY.find(d => d.id === id); }
 function profileByName(name){ return DIRECTORY.find(d => d.name === name); }
 function myProfileId(role){ const d = DIRECTORY.find(x => x.user === role); return d ? d.id : null; }
 // conversations visible to a role: the promoter sees all; an artist/supplier only their own
-function convosFor(role){ return role === 'promoter' ? CONVOS : CONVOS.filter(c => c.with === myProfileId(role)); }
+function convosFor(role){ return role === 'promoter' ? CONVOS.filter(c => !settingsOf('promoter').blocked.includes(c.with)) : CONVOS.filter(c => c.with === myProfileId(role)); }
 function isMine(role, m){ return role === 'promoter' ? m.from === 'me' : m.from === 'them'; }
 function convoUnread(role, c){ return c.msgs.filter(m => !isMine(role, m) && !m.read).length; }
 function msgUnread(role){ return convosFor(role).reduce((n,c) => n + convoUnread(role, c), 0); }
@@ -2488,7 +2708,9 @@ function personView(id){
   const withYou = EVENTS.filter(e => e.parties.some(p => p.name === d.name)).map(e => ({ name:e.name, date:e.date, past:false }))
     .concat(PAST_EVENTS.filter(pe => pe.artists.some(a => a.name === d.name)).map(pe => ({ name:pe.name, date:pe.date, past:true })));
   const reviews = REVIEWS[d.name] || [];
-  const facts = isP ? [['Events', d.perYear], ['Usual venues', d.venues], ['City', d.city]] : [['Fee', d.price], ['City', d.city]];
+  const own = d.user ? settingsOf(d.user) : null;
+  const facts = (isP ? [['Events', d.perYear], ['Usual venues', d.venues], ['City', d.city]] : [['Fee', feeOf(d)], ['City', d.city]])
+    .concat(own && own.showEmail && own.account.email ? [['Email', own.account.email]] : [], own && own.showPhone && own.account.phone ? [['Phone', own.account.phone]] : []);
   const links = LINK_TYPES.filter(([k]) => safeUrl(d.links[k]));
   return `<main class="wrap person-page">
     <button class="back" data-act="${S.role === 'promoter' ? 'network' : 'home'}">${I.back} ${S.role === 'promoter' ? 'Network' : 'Back'}</button>
@@ -2501,8 +2723,8 @@ function personView(id){
           <p class="pp-meta"><span>${I.pin} <span data-notr>${esc(d.city)}</span></span>${!isP && sc.count ? `<span class="pp-score">★ <b class="mono">${sc.avg.toFixed(1)}</b> · ${sc.count} review${sc.count > 1 ? 's' : ''}</span>` : ''}${canAct && d.inNetwork ? '<span class="pill ok">In your network</span>' : ''}</p></div>
         <div class="pp-acts">${me ? `<button class="btn solid" data-act="profile">Edit my profile</button>`
           : canAct ? `${!isP ? `<button class="btn solid" data-act="event-invite" data-id="${d.id}">Book for an event</button>` : ''}
-            <button class="btn ${isP ? 'solid' : 'ghost'}" data-act="message" data-id="${d.id}">Message</button>
-            <button class="btn ghost" data-act="call-person" data-id="${d.id}" aria-label="Call">${I.phone} <span>Call</span></button>
+            <button class="btn ${isP ? 'solid' : 'ghost'}" data-act="message" data-id="${d.id}" ${canReach(d, 'msg') ? '' : 'disabled title="Only accepts messages from their network"'}>Message</button>
+            <button class="btn ghost" data-act="call-person" data-id="${d.id}" aria-label="Call" ${canReach(d, 'call') ? '' : 'disabled title="Doesn’t accept calls from you"'}>${I.phone} <span>Call</span></button>
             ${d.inNetwork ? '' : `<button class="btn ghost" data-act="net-add" data-id="${d.id}">+ Add to network</button>`}` : ''}</div>
       </div>
     </section>
@@ -2523,6 +2745,7 @@ function personView(id){
           ${links.length ? `<div class="pp-links">${links.map(([k, label]) => `<a href="${esc(d.links[k])}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')}</div>` : ''}</section>
         ${canAct && withYou.length ? `<section class="card"><h2 class="pp-h">With you</h2>
           ${withYou.map(x => `<div class="pp-ev"><b data-notr>${esc(x.name)}</b><small>${fmtShort(x.date)} · <span>${x.past ? 'Past' : 'Upcoming'}</span></small></div>`).join('')}</section>` : ''}
+        ${canAct ? `<button class="linkbtn pp-block" data-act="${settingsOf('promoter').blocked.includes(d.id) ? 'unblock' : 'block'}" data-id="${d.id}">${settingsOf('promoter').blocked.includes(d.id) ? 'Unblock' : 'Block this person'}</button>` : ''}
       </aside>
     </div>
     <div class="spacer"></div>
@@ -2617,6 +2840,9 @@ function toRate(){ return PAST_EVENTS.reduce((n,pe) => n + pe.artists.filter(a =
 
 /* ---------------- icons ---------------- */
 const I = {
+  user:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  gear:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  logout:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
   chat:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>',
   clip:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.1a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>',
   mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/><path class="slash" d="M3 3l18 18"/></svg>',
@@ -2650,8 +2876,14 @@ function header(){
     <nav class="apptabs" aria-label="Sections">${tabs}</nav>
     <div class="top-right">
       ${langSelect()}
-      <button class="me" data-act="profile" title="Your profile" aria-label="Your profile">${avatar(u.name, 'av ' + S.role, u.initials)}<span class="me-tx"><b>${esc(u.name)}</b><em>${u.label}</em></span></button>
-      <button class="btn sm ghost" data-act="switch">Log out</button>
+      <div class="me-wrap">
+        <button class="me" data-act="me-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Your account">${avatar(u.name, 'av ' + S.role, u.initials)}<span class="me-tx"><b>${esc(u.name)}</b><em>${u.label}</em></span></button>
+        <div class="me-menu" role="menu" hidden>
+          <button role="menuitem" data-act="${S.role === 'promoter' ? 'profile' : 'view-person'}" data-id="${myProfileId(S.role) || ''}">${I.user}<span>My profile</span></button>
+          <button role="menuitem" data-act="settings">${I.gear}<span>Settings</span></button>
+          <button role="menuitem" data-act="switch">${I.logout}<span>Log out</span></button>
+        </div>
+      </div>
     </div>
   </div></header>`;
 }
@@ -3317,7 +3549,7 @@ function netMatches(d){
 function netCard(d){
   const sc = artistScore(d.name);
   const main = d.inNetwork
-    ? `<button class="btn sm ghost" data-act="message" data-id="${d.id}">Message</button>`
+    ? `<button class="btn sm ghost" data-act="message" data-id="${d.id}" ${canReach(d, 'msg') ? '' : 'disabled'}>Message</button>`
     : `<button class="btn sm solid" data-act="net-add" data-id="${d.id}">+ Add</button>`;
   return `<div class="net-card net-row-wrap ${netMatches(d) ? '' : 'hide'}" data-id="${d.id}">
     <div class="net-row">
@@ -3335,7 +3567,8 @@ function netCard(d){
 
 function networkView(){
   const f = S.netF || 'all', tab = S.netTab || 'mine';
-  const people = DIRECTORY.filter(d => d.onPlatform);
+  const blocked = settingsOf('promoter').blocked;
+  const people = DIRECTORY.filter(d => d.onPlatform && !blocked.includes(d.id) && !(d.user && !d.inNetwork && !settingsOf(d.user).discoverable));
   const nMine = people.filter(d => d.inNetwork).length, nNew = people.length - nMine;
   const chip = (id, label) => `<button class="fchip ${f===id?'on':''}" data-act="net-filter" data-id="${id}">${label}</button>`;
   const tb = (id, label, n) => `<button class="evt ${tab === id ? 'on' : ''}" data-act="net-tab" data-id="${id}">${label}<span class="evt-n">${n}</span></button>`;
@@ -3355,6 +3588,163 @@ function networkView(){
       <button class="btn sm" data-act="new-invite">✉ Invite someone new</button></div>
     <div class="spacer"></div>
   </main>`;
+}
+
+/* ---------------- settings (per login, kept in this browser) ---------------- */
+const SET_KEY = r => 'wetruss-settings-' + r;
+const NOTIF_TYPES = [['msg','New message'], ['call','Calls'], ['update','Event updates'], ['contract','Contracts to sign'], ['booking','Booking requests'], ['reminder','Reminders before an event']];
+const DEMO_EMAIL = { promoter:'jonas@example.com', artist:'noor@example.com', supplier:'pieter@example.com' };
+function defaultSettings(role){
+  const notif = {}; NOTIF_TYPES.forEach(([k]) => notif[k] = { push:true, email: k === 'contract' || k === 'booking', sms:false });
+  return { msgWho:'all', callWho:'all', profileWho:'all', showPhone:false, showEmail:false, showFee:true, readReceipts:true, lastSeen:true,
+    discoverable:true, blocked:[], notif, digest:false, twofa:false, tz:'Europe/Brussels', datefmt:'dmy', currency:'EUR',
+    cookies:{ analytics:false, marketing:false }, account:{ email: DEMO_EMAIL[role], phone:'' } };
+}
+const SETTINGS_CACHE = {};
+function settingsOf(role){
+  if (!SETTINGS_CACHE[role]){
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(SET_KEY(role))); } catch(e){}
+    const d = defaultSettings(role);
+    SETTINGS_CACHE[role] = Object.assign(d, saved || {}, { notif: Object.assign(d.notif, (saved && saved.notif) || {}), cookies: Object.assign(d.cookies, (saved && saved.cookies) || {}), account: Object.assign(d.account, (saved && saved.account) || {}) });
+  }
+  return SETTINGS_CACHE[role];
+}
+function setSetting(path, value){
+  const st = settingsOf(S.role), keys = path.split('.'); let o = st;
+  keys.slice(0, -1).forEach(k => o = o[k]); o[keys[keys.length - 1]] = value;
+  try { localStorage.setItem(SET_KEY(S.role), JSON.stringify(st)); } catch(e){}
+}
+// may the current user message / call this person? (their own privacy setting decides)
+function canReach(d, kind){
+  if (!d) return true;
+  if (S.role === 'promoter' && settingsOf('promoter').blocked.includes(d.id)) return false;
+  if (!d.user) return true;
+  const who = settingsOf(d.user)[kind === 'call' ? 'callWho' : 'msgWho'];
+  return who === 'all' || (who === 'network' && d.inNetwork);
+}
+// for artists / suppliers: may they reach the promoter?
+function canReachPromoter(kind){
+  const who = settingsOf('promoter')[kind === 'call' ? 'callWho' : 'msgWho'], me = profile(myProfileId(S.role));
+  return who === 'all' || (who === 'network' && me && me.inNetwork);
+}
+function feeOf(d){ return d.user && !settingsOf(d.user).showFee ? 'On request' : d.price; }
+function demoOnly(){ toast('Not available in the demo.'); }
+
+function settingsView(){
+  const role = S.role, st = settingsOf(role), u = USERS[role], isP = role === 'promoter';
+  const seg = (key, opts) => `<div class="seg" role="radiogroup">${opts.map(([v, label]) => `<label class="${st[key] === v ? 'on' : ''}"><input type="radio" name="set-${key}" value="${v}" data-change="set" data-key="${key}" ${st[key] === v ? 'checked' : ''}><span>${label}</span></label>`).join('')}</div>`;
+  const sw = (path, on, label) => `<label class="switch"><input type="checkbox" role="switch" data-change="set" data-key="${path}" ${on ? 'checked' : ''} aria-label="${label}"><span aria-hidden="true"></span></label>`;
+  const row = (title, hint, control) => `<div class="set-row"><div class="set-tx"><b>${title}</b>${hint ? `<small>${hint}</small>` : ''}</div><div class="set-ctl">${control}</div></div>`;
+  const who = [['all','Everyone'], ['network','Only my network'], ['none','Nobody']];
+  const sections = [
+    ['account','Account'], ['privacy','Privacy & contact'], ['notif','Notifications'],
+    isP ? ['billing','Subscription & payment'] : ['payout','Payouts & invoices'],
+    ['region','Language & region'], ['data','Your data'], ['help','Help']
+  ];
+  const t = S.trial || {}, pl = PLANS.promoter.find(x => x.id === t.plan) || PLANS.promoter[1];
+  const end = t.start ? addDays(t.start, 30) : null;
+  const blocked = st.blocked.map(id => profile(id)).filter(Boolean);
+  const body = {
+    account: `
+      <div class="set-grid">
+        <div><label class="lbl" for="set-email">Email</label><input class="field" id="set-email" type="email" value="${esc(st.account.email)}" autocomplete="off"></div>
+        <div><label class="lbl" for="set-phone">Phone number</label><input class="field" id="set-phone" type="tel" value="${esc(st.account.phone)}" placeholder="+32 …" autocomplete="off"></div>
+      </div>
+      <div class="set-actions"><button class="btn sm solid" data-act="set-account">Save</button></div>
+      ${row('Password', 'Change the password you sign in with.', '<button class="btn sm ghost" data-act="demo-only">Change password</button>')}
+      ${row('Two-step sign-in', 'Ask for a code from your phone each time you sign in on a new device.', sw('twofa', st.twofa, 'Two-step sign-in'))}
+      ${row('Signed-in devices', '<span>This browser</span> · <span>active now</span>', '<button class="btn sm ghost" data-act="demo-only">Sign out everywhere</button>')}
+      ${row('Account type', `<span>You’re signed in as</span> <span>${u.label}</span>.`, `<button class="btn sm ghost" data-act="demo-only">${isP ? 'Also join as artist or supplier' : 'Also join as promoter'}</button>`)}`,
+    privacy: `
+      ${row('Who can message me?', '', seg('msgWho', who))}
+      ${row('Who can call me?', '', seg('callWho', who))}
+      ${row('Who can see my profile?', '', seg('profileWho', [['all','Everyone on we.TRUSS'], ['network','Only my network']]))}
+      ${!isP ? row('Show my fee on my profile', 'If off, promoters see “On request”.', sw('showFee', st.showFee, 'Show my fee')) : ''}
+      ${row('Show my email on my profile', '', sw('showEmail', st.showEmail, 'Show my email'))}
+      ${row('Show my phone number on my profile', '', sw('showPhone', st.showPhone, 'Show my phone number'))}
+      ${row('Read receipts', 'If off, you don’t send or see ✓✓ “Seen”.', sw('readReceipts', st.readReceipts, 'Read receipts'))}
+      ${row('Show when I was last online', '', sw('lastSeen', st.lastSeen, 'Show when I was last online'))}
+      ${row('Show me in “Find new people”', 'People who don’t know you yet can find you in the network.', sw('discoverable', st.discoverable, 'Show me in Find new people'))}
+      <div class="set-sub">Blocked people</div>
+      ${blocked.length ? blocked.map(d => `<div class="set-row">${avatar(d.name)}<div class="set-tx"><b data-notr>${esc(d.name)}</b><small>${kindLabel(d)}</small></div><button class="btn sm ghost" data-act="unblock" data-id="${d.id}">Unblock</button></div>`).join('')
+        : `<p class="muted set-empty">${isP ? 'You haven’t blocked anyone. You can block someone from their profile.' : 'You haven’t blocked anyone.'}</p>`}`,
+    notif: `
+      <div class="notif-table" role="table">
+        <div class="nt-row nt-hd" role="row"><span role="columnheader"></span><span role="columnheader">Push</span><span role="columnheader">Email</span><span role="columnheader">SMS</span></div>
+        ${NOTIF_TYPES.map(([k, label]) => `<div class="nt-row" role="row"><b role="rowheader">${label}</b>${['push','email','sms'].map(ch => `<span role="cell"><input type="checkbox" data-change="set" data-key="notif.${k}.${ch}" ${st.notif[k][ch] ? 'checked' : ''} aria-label="${label} · ${ch === 'push' ? 'Push' : ch === 'email' ? 'Email' : 'SMS'}"></span>`).join('')}</div>`).join('')}
+      </div>
+      ${row('Daily summary by email', 'One email a day instead of one per notification.', sw('digest', st.digest, 'Daily summary by email'))}`,
+    billing: `
+      <div class="set-plan"><div><span class="set-sub" style="margin:0">Current plan</span>
+        <b>${pl.name}</b><small><span data-notr>${pl.price}</span> <span>${pl.per}</span></small></div>
+        ${t.cancelled ? `<span class="pill bad">Cancelled</span>` : t.start ? '<span class="pill ok">Active</span>' : '<span class="pill wait">Free month not started</span>'}</div>
+      <p class="muted set-note">${t.cancelled ? (end ? `<span>Your plan stays active until</span> <span data-notr>${fmtDate(end)}</span>. <span>After that nothing is charged.</span>` : 'Your plan is cancelled. Nothing will be charged.')
+        : !t.start ? 'Your free month starts with your first event. Nothing is charged before that.'
+        : t.paid ? `<span>Next payment on</span> <span data-notr>${fmtDate(end)}</span>.` : `<span>Free month until</span> <span data-notr>${fmtDate(end)}</span>. <span>Add a payment method to keep going after that.</span>`}</p>
+      <div class="set-sub">Change plan</div>
+      <div class="plan-pick-set">${PLANS.promoter.map(x => `<label class="${x.id === pl.id ? 'on' : ''}"><input type="radio" name="set-plan" value="${x.id}" data-change="set-plan" ${x.id === pl.id ? 'checked' : ''}><b>${x.name}</b><small><span data-notr>${x.price}</span> <span>${x.per}</span></small></label>`).join('')}</div>
+      ${row('Payment method', t.paid ? 'Card added' : 'No payment method yet', `<button class="btn sm ghost" data-act="${t.paid ? 'demo-only' : 'add-payment'}">${t.paid ? 'Change' : 'Add payment method'}</button>`)}
+      ${row('Invoices', t.paid && end ? `<span>No invoices yet — the first one comes on</span> <span data-notr>${fmtDate(end)}</span>.` : 'No invoices yet.', '<button class="btn sm ghost" disabled>Download</button>')}
+      ${row('Billing details', 'Company name, address and VAT number on your invoices.', '<button class="btn sm ghost" data-act="demo-only">Edit</button>')}
+      <div class="set-danger">${t.cancelled ? '<button class="btn sm" data-act="sub-resume">Keep my subscription</button>' : '<button class="btn sm danger" data-act="sub-cancel">Cancel subscription</button>'}</div>`,
+    payout: `
+      <p class="muted set-note">Where promoters pay your fees, and what appears on your invoices.</p>
+      <div class="set-grid">
+        <div><label class="lbl" for="set-holder">Account holder</label><input class="field" id="set-holder" autocomplete="off"></div>
+        <div><label class="lbl" for="set-iban">IBAN</label><input class="field" id="set-iban" autocomplete="off" placeholder="BE.. .... .... ...."></div>
+        <div><label class="lbl" for="set-company">Company or artist name</label><input class="field" id="set-company" autocomplete="off" value="${esc(role === 'supplier' ? 'LumenSound BV' : '')}"></div>
+        <div><label class="lbl" for="set-vat">VAT / company number</label><input class="field" id="set-vat" autocomplete="off" placeholder="BE 0..."></div>
+        <div><label class="lbl" for="set-term">Payment term</label><select class="field" id="set-term"><option>14 days</option><option selected>30 days</option><option>On the night</option></select></div>
+      </div>
+      <p class="muted set-note">In this demo, bank details are never saved.</p>
+      <div class="set-actions"><button class="btn sm solid" data-act="demo-only">Save</button></div>`,
+    region: `
+      ${row('Language', '', `<select class="field set-sel" data-change="lang" aria-label="Language">${LANGS.map(l => `<option value="${l}" ${S.lang === l ? 'selected' : ''}>${{ en:'English', nl:'Nederlands', fr:'Français', de:'Deutsch' }[l]}</option>`).join('')}</select>`)}
+      ${row('Time zone', '', `<select class="field set-sel" data-change="set" data-key="tz" aria-label="Time zone">${['Europe/Brussels','Europe/Amsterdam','Europe/Paris','Europe/Berlin','Europe/London','Europe/Lisbon'].map(z => `<option ${st.tz === z ? 'selected' : ''}>${z}</option>`).join('')}</select>`)}
+      ${row('Date format', '', `<select class="field set-sel" data-change="set" data-key="datefmt" aria-label="Date format">${[['dmy','31/12/2026'],['mdy','12/31/2026'],['ymd','2026-12-31']].map(([v, l]) => `<option value="${v}" ${st.datefmt === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
+      ${row('Currency', '', `<select class="field set-sel" data-change="set" data-key="currency" aria-label="Currency">${['EUR','GBP','CHF'].map(c => `<option ${st.currency === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`)}`,
+    data: `
+      ${row('Download my data', 'Your profile, settings and messages as a file.', '<button class="btn sm ghost" data-act="data-export">Download</button>')}
+      ${row('Cookies for statistics', 'Helps us see which pages are used. Off by default.', sw('cookies.analytics', st.cookies.analytics, 'Cookies for statistics'))}
+      ${row('Cookies for marketing', 'Off by default.', sw('cookies.marketing', st.cookies.marketing, 'Cookies for marketing'))}
+      ${row('Privacy policy', '', '<button class="btn sm ghost" data-act="demo-only">Read</button>')}
+      ${row('Terms of use', '', '<button class="btn sm ghost" data-act="demo-only">Read</button>')}
+      ${row('Legal notice', '', '<button class="btn sm ghost" data-act="demo-only">Read</button>')}
+      <div class="set-danger"><div><b>Delete my account</b><small>Your profile, messages and settings are removed. Signed contracts are kept for as long as the law requires.</small></div>
+        <button class="btn sm danger" data-act="account-delete">Delete account</button></div>`,
+    help: `
+      <details class="faq"><summary>How do I add an event?</summary><p>Go to Events and tap “Add event”. Pick the date and venue, then book people from your network.</p></details>
+      <details class="faq"><summary>Who sees my messages?</summary><p>Only you and the person you’re talking to.</p></details>
+      <details class="faq"><summary>How do contracts work?</summary><p>we.TRUSS makes a contract from the booking details. Both sides sign it in the app, and it’s stored under Documents.</p></details>
+      ${row('Contact support', '', `<a class="btn sm ghost" href="mailto:${CONTACT.email}" data-notr>${CONTACT.email}</a>`)}
+      ${row('Report a problem', 'Something not working? Tell us what happened.', `<a class="btn sm ghost" href="mailto:${CONTACT.email}?subject=Problem%20report">Report</a>`)}
+      ${row('App version', '', '<span class="mono muted" data-notr>we.TRUSS demo 0.9</span>')}`
+  };
+  return `<main class="wrap settings-page">
+    <section class="hello"><h1>Settings</h1><p>${esc(u.name)} · <span>${u.label}</span></p></section>
+    <div class="set-layout">
+      <nav class="set-nav" aria-label="Settings sections">${sections.map(([id, label]) => `<button data-act="set-go" data-id="${id}">${label}</button>`).join('')}</nav>
+      <div class="set-body">${sections.map(([id, label]) => `<section class="card set-card" id="set-${id}"><h2>${label}</h2>${body[id]}</section>`).join('')}</div>
+    </div>
+    <div class="spacer"></div>
+  </main>`;
+}
+function exportMyData(){
+  const role = S.role, pid = myProfileId(role);
+  const data = { exported: new Date().toISOString(), account: USERS[role], settings: settingsOf(role),
+    profile: savedProfile(role), conversations: convosFor(role).map(c => ({ with: convoName(c, role), messages: c.msgs.map(m => ({ from: isMine(role, m) ? 'me' : 'them', text: m.text, time: m.time })) })),
+    documents: docsFor(role).map(d => d.name) };
+  if (pid) data.publicProfile = (({ name, sub, city, tags }) => ({ name, sub, city, tags }))(profile(pid));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' }));
+  a.download = 'wetruss-my-data.json'; document.body.appendChild(a); a.click(); a.remove();
+  toast('✓ Your data was downloaded.', 'ok');
+}
+function confirmModal(title, text, btn, act){
+  $('#modal').innerHTML = `<div class="modal-bg" data-act="close-modal"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="cm-h">
+    <h3 id="cm-h">${title}</h3><p class="sub">${text}</p>
+    <div class="cm-acts"><button class="btn ghost" data-act="close-modal">Go back</button><button class="btn danger" data-act="${act}">${btn}</button></div></div></div>`;
+  $('.cm-acts .btn').focus();
 }
 
 /* ---------------- views: messages (all roles) ---------------- */
@@ -3401,16 +3791,17 @@ function messagesView(){
         ${avatar(convoName(active,role))}
         <div><b data-notr>${role === 'promoter' ? `<button class="linkbtn thread-name" data-act="view-person" data-id="${active.with}">${esc(convoName(active,role))}</button>` : esc(convoName(active,role))}</b><small>${active.typing ? 'typing…' : esc(convoSub(active,role))}</small>
           ${evs.length ? `<span class="thread-ev"><span>Booked for</span> ${evs.map(e => `<button class="linkbtn" data-notr data-act="${role === 'promoter' ? 'open-event' : 'open-mine'}" data-id="${role === 'promoter' ? e.id : e.parties.find(p => p.name === profile(active.with).name).id}">${esc(e.name)}</button>`).join(', ')}</span>` : ''}</div>
-        <button class="btn sm ghost call-start" data-act="call" data-id="${active.id}" aria-label="Call">${I.phone}<span>Call</span></button>
+        ${(role === 'promoter' ? canReach(profile(active.with), 'call') : canReachPromoter('call')) ? `<button class="btn sm ghost call-start" data-act="call" data-id="${active.id}" aria-label="Call">${I.phone}<span>Call</span></button>`
+          : `<button class="btn sm ghost call-start" disabled title="Doesn’t accept calls from you" aria-label="Call — not possible">${I.phone}<span>Call</span></button>`}
       </div>
       <div class="bubbles" id="bubbles">${bubbles || '<p class="chat-empty">No messages yet. Say hello or give them a call.</p>'}
         ${active.typing ? '<div class="bubble them typing"><p>typing…</p></div>' : ''}</div>
-      <div class="quick">${replies.map(r => `<button class="tpl" data-act="quick-msg" data-id="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+      ${(role === 'promoter' ? canReach(profile(active.with), 'msg') : canReachPromoter('msg')) ? `<div class="quick">${replies.map(r => `<button class="tpl" data-act="quick-msg" data-id="${esc(r)}">${esc(r)}</button>`).join('')}</div>
       <div class="composer">
         <label class="icon-btn" title="Attach a photo or file">${I.clip}<input type="file" id="msg-file" data-id="${active.id}" aria-label="Attach a photo or file"></label>
         <textarea id="msg-text" rows="1" placeholder="Write a message…"></textarea>
         <button class="icon-btn send" data-act="send-msg" data-id="${active.id}" aria-label="Send" title="Send">${I.send}</button>
-      </div>
+      </div>` : `<p class="chat-closed">${esc(convoName(active, role))} <span>only accepts messages from people in their network.</span></p>`}
     </div>` : `<div class="thread empty-thread"><span class="empty-ic">${I.chat}</span><h2>Your chats</h2>
       <p>${list.length ? 'Pick a chat on the left to read it, reply or call.' : 'No conversations yet.'}</p>
       ${role === 'promoter' ? '<button class="btn sm ghost" data-act="network">Start a new chat</button>' : ''}</div>`;
@@ -3424,7 +3815,7 @@ function messagesView(){
   </main>`;
 }
 // ✓ = sent, ✓✓ = read by the other person
-function ticks(m){ return `<span class="ticks ${m.read ? 'read' : ''}" role="img" aria-label="${m.read ? 'Seen' : 'Sent'}" title="${m.read ? 'Seen' : 'Sent'}">${m.read ? '✓✓' : '✓'}</span>`; }
+function ticks(m){ if (!settingsOf(S.role).readReceipts) m = { read:false }; return `<span class="ticks ${m.read ? 'read' : ''}" role="img" aria-label="${m.read ? 'Seen' : 'Sent'}" title="${m.read ? 'Seen' : 'Sent'}">${m.read ? '✓✓' : '✓'}</span>`; }
 function fmtSecs(n){ return Math.floor(n / 60) + ':' + String(n % 60).padStart(2,'0'); }
 function callLabel(role, m){ return m.secs != null ? 'Voice call' : isMine(role, m) ? 'No answer' : 'Missed voice call'; }
 function msgPreview(role, m){
@@ -3961,6 +4352,8 @@ function render(){
     body = networkView();
   } else if (S.screen === 'person'){
     body = personView(S.id);
+  } else if (S.screen === 'settings'){
+    body = settingsView();
   } else if (S.screen === 'new-event' && S.role === 'promoter'){
     body = newEventView();
   } else if (S.screen === 'docs'){
@@ -4076,7 +4469,7 @@ function openEventInvite(pid){
   $('#modal').innerHTML = `<div class="modal-bg" data-act="close-modal">
     <div class="modal rate-modal" role="dialog" aria-modal="true">
       <h3>Book ${esc(d.name)} for an event</h3>
-      <p class="sub">${esc(d.sub)} · ${esc(d.price)}. They get the request in their messages and appear in your event as <b>Waiting</b>.</p>
+      <p class="sub">${esc(d.sub)} · ${esc(feeOf(d))}. They get the request in their messages and appear in your event as <b>Waiting</b>.</p>
       <div class="ev-pick">${(() => {
         // can't book: already in that event, or busy / booked elsewhere on that date
         const blocked = e => e.parties.some(p => p.name === d.name) || !isAvailable(availRange(d.id, e.date, e.endDate)) && availRange(d.id, e.date, e.endDate) !== 'unknown';
@@ -4324,6 +4717,30 @@ const ACTIONS = {
   'net-filter'(f){ S.netF = f; render(); },
   'net-tab'(t){ S.netTab = t; S.netOpen = null; render(); },
   'view-person'(id){ closeModal(); go('person', id); },
+  'me-menu'(id, t){
+    const m = t.nextElementSibling, open = m.hidden;
+    m.hidden = !open; t.setAttribute('aria-expanded', open);
+    if (open) m.querySelector('button').focus();
+  },
+  settings(){ go('settings'); },
+  'set-go'(id){ const el = document.getElementById('set-' + id); if (el){ el.scrollIntoView({ behavior:'smooth', block:'start' }); } },
+  'set-account'(){
+    const email = $('#set-email').value.trim();
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast('That email address doesn’t look right.', 'bad'); return; }
+    setSetting('account.email', email); setSetting('account.phone', $('#set-phone').value.trim()); toast('✓ Saved.', 'ok');
+  },
+  'demo-only'(){ demoOnly(); },
+  'data-export'(){ exportMyData(); },
+  'sub-cancel'(){ confirmModal('Cancel your subscription?', 'Your plan stays active until the end of the period you’ve paid for. After that nothing is charged, and you can come back any time.', 'Cancel subscription', 'sub-cancel-ok'); },
+  'sub-cancel-ok'(){ S.trial = S.trial || {}; S.trial.cancelled = true; closeModal(); render(); toast('Your subscription is cancelled.'); },
+  'sub-resume'(){ S.trial.cancelled = false; render(); toast('✓ Your subscription continues.', 'ok'); },
+  'account-delete'(){ confirmModal('Delete your account?', 'In this demo this removes your photo, profile and settings from this browser and signs you out. It can’t be undone.', 'Delete account', 'account-delete-ok'); },
+  'account-delete-ok'(){
+    const r = S.role; [PHOTO_KEY(r), PROF_KEY(r), SET_KEY(r)].forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
+    delete SETTINGS_CACHE[r]; closeModal(); ACTIONS.switch(); toast('Your account data was deleted.');
+  },
+  block(id){ const b = settingsOf('promoter').blocked; if (!b.includes(id)){ b.push(id); setSetting('blocked', b); } render(); toast(`${esc(profile(id).name)} is blocked.`); },
+  unblock(id){ setSetting('blocked', settingsOf(S.role).blocked.filter(x => x !== id)); render(); toast(`${esc(profile(id).name)} is unblocked.`); },
   'call-person'(id){ let c = CONVOS.find(x => x.with === id); if (!c){ c = { id:'c-' + id, with:id, msgs:[] }; CONVOS.unshift(c); } startCall(c.id); },
   'profile-save'(){ saveProfile(); },
   'gallery-remove'(i){ S.profDraft.gallery.splice(+i, 1); $('#pf-gallery').innerHTML = galleryEdit(); },
@@ -4488,6 +4905,8 @@ const ACTIONS = {
 };
 
 document.addEventListener('click', ev => {
+  const openMenu = document.querySelector('.me-menu:not([hidden])');
+  if (openMenu && !ev.target.closest('.me-wrap')){ openMenu.hidden = true; openMenu.previousElementSibling.setAttribute('aria-expanded', 'false'); }
   const t = ev.target.closest('[data-act]');
   if (!t) return;
   const a = t.dataset.act;
@@ -4499,6 +4918,15 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.dataset.change === 'lang'){ setLang(t.value); return; }
+  if (t.dataset.change === 'set'){
+    setSetting(t.dataset.key, t.type === 'checkbox' ? t.checked : t.value);
+    if (t.type === 'radio') t.closest('.seg').querySelectorAll('label').forEach(l => l.classList.toggle('on', l.contains(t)));
+    return;   // the control itself shows the new state — no toast per click
+  }
+  if (t.dataset.change === 'set-plan' && S.trial){
+    S.trial.plan = t.value; const y = scrollY; render(); scrollTo(0, y);
+    toast(`✓ ${esc(PLANS.promoter.find(x => x.id === t.value).name)} — ${tr('your plan is changed.')}`, 'ok'); return;
+  }
   if (t.id === 'prof-file' && t.files[0]){ savePhoto(t.files[0]); return; }
   if (t.id === 'pf-gallery-file' && t.files.length){ addGalleryFiles(t.files); return; }
   if (t.id === 'msg-file' && t.files[0]){      // photo / file in a chat: stays in this browser, nothing is uploaded
@@ -4519,7 +4947,11 @@ document.addEventListener('change', ev => {
   }
 });
 document.addEventListener('keydown', ev => {
-  if (ev.key === 'Escape') closeModal();
+  if (ev.key === 'Escape'){
+    const m = document.querySelector('.me-menu:not([hidden])');
+    if (m){ m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false'); m.previousElementSibling.focus(); return; }
+    closeModal();
+  }
   // Enter sends a chat message (Shift+Enter = new line)
   if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && ev.target.id === 'msg-text'){
     ev.preventDefault();

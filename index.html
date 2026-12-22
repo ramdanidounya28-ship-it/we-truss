@@ -1900,6 +1900,7 @@ const GENRES = ['Techno','Hard techno','House','Disco','Trance','Drum & bass','E
 const ACT_TYPES = ['DJ','Live act','Band','Duo','Trio','Solo'];
 const MAX_GENRES = 5;
 const SERVICES = ['Sound','Light','Video & LED','Stage','Truss','Backline','Power','Bar','Catering','Food trucks','Security','First aid','Transport','Decoration','Photo & video','Ticketing','Cleaning'];
+const PER_YEAR = ['1–5','6–10','11–20','21–50','50+'];   // events per year
 const EVENT_TYPES = ['Club night','Concert','Festival','Open air','Warehouse party','Theatre & comedy','Private event','Corporate event'];
 // every category in the network has its own filter
 const FACETS = { artist:{ label:'Genre', list:GENRES }, supplier:{ label:'Service', list:SERVICES }, promoter:{ label:'Type of event', list:EVENT_TYPES } };
@@ -1919,9 +1920,9 @@ const DIRECTORY = [
   { id:'nightguard', kind:'supplier', name:'NightGuard BV',      sub:'Door & floor security',               city:'Antwerpen', price:'€ 38 / guard / hour', tags:['Security'],          inNetwork:true,  onPlatform:true },
   { id:'kapitaal',   kind:'supplier', name:'Kapitaal Audio',     sub:'Sound rental · festivals & open air', city:'Gent',      price:'From € 2.000 / day', tags:['Sound'],   inNetwork:false, onPlatform:true },
   { id:'stagecraft', kind:'supplier', name:'StageCraft Rigging', sub:'Truss, stages & roofs',               city:'Mechelen',  price:'On quote',        tags:['Stage','Truss'],        inNetwork:false, onPlatform:true },
-  { id:'zuid',       kind:'promoter', name:'Kollektief Zuid',    sub:'Techno & house nights',                city:'Gent',      perYear:'~10 events / year', venues:'Kompass, Charlatan', tags:['Club night','Techno','House'],    inNetwork:true,  onPlatform:true },
-  { id:'nachten',    kind:'promoter', name:'Brusselse Nachten',  sub:'Warehouse parties & open air',         city:'Brussel',   perYear:'~6 events / year',  venues:'Fuse, Tour & Taxis',  tags:['Warehouse party','Open air','Techno'],        inNetwork:false, onPlatform:true },
-  { id:'havenlicht', kind:'promoter', name:'Havenlicht',         sub:'Live concerts & small festivals',      city:'Antwerpen', perYear:'~15 events / year', venues:'Trix, Het Bos',       tags:['Concert','Festival','Indie'],  inNetwork:false, onPlatform:true },
+  { id:'zuid',       kind:'promoter', name:'Kollektief Zuid',    sub:'Techno & house nights',                city:'Gent',      perYear:'6–10', venues:'Kompass, Charlatan', tags:['Club night','Techno','House'],    inNetwork:true,  onPlatform:true },
+  { id:'nachten',    kind:'promoter', name:'Brusselse Nachten',  sub:'Warehouse parties & open air',         city:'Brussel',   perYear:'6–10',  venues:'Fuse, Tour & Taxis',  tags:['Warehouse party','Open air','Techno'],        inNetwork:false, onPlatform:true },
+  { id:'havenlicht', kind:'promoter', name:'Havenlicht',         sub:'Live concerts & small festivals',      city:'Antwerpen', perYear:'11–20', venues:'Trix, Het Bos',       tags:['Concert','Festival','Indie'],  inNetwork:false, onPlatform:true },
   { id:'foodtruck',  kind:'supplier', name:'Gentse Foodtruck Kollectief', sub:'Food trucks & bars',        city:'Gent',      price:'€ 250 pitch + 15%', tags:['Food trucks','Bar'],         inNetwork:true,  onPlatform:true },
   { id:'beamteam',   kind:'supplier', name:'BeamTeam Lighting',  sub:'Lighting design & operators',         city:'Kortrijk',  price:'On quote',        tags:['Light'],                inNetwork:false, onPlatform:false }
 ];
@@ -2553,8 +2554,8 @@ const TR_ROWS = [
 ['Events per year','Events per jaar','Événements par an','Events pro Jahr'],
 ['Photos from your events','Foto’s van je events','Photos de tes événements','Fotos von deinen Events'],
 ['Which events you organise, for whom, and what makes them special…','Welke events je organiseert, voor wie, en wat ze bijzonder maakt…','Quels événements tu organises, pour qui, et ce qui les rend uniques…','Welche Events du machst, für wen, und was sie besonders macht…'],
-['e.g. ~6 events / year','bv. ~6 events / jaar','ex. ~6 événements / an','z. B. ~6 Events / Jahr'],
 ['e.g. Club Kelderman','bv. Club Kelderman','ex. Club Kelderman','z. B. Club Kelderman'],
+['Choose…','Kies…','Choisir…','Auswählen…'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2882,7 +2883,7 @@ function availPill(pid, date, end){
 /* messages helpers */
 function kindLabel(d){ return d.kind === 'artist' ? 'Artist' : d.kind === 'promoter' ? 'Promoter' : 'Supplier'; }
 // Jonas' own profile: not in DIRECTORY, so you never find yourself in your own network
-const MY_PROMOTER = { id:'jonas', kind:'promoter', name:USERS.promoter.name, sub:USERS.promoter.org, city:'Antwerpen', perYear:'~6 events / year', venues:'Club Kelderman, Zaal Lumière',
+const MY_PROMOTER = { id:'jonas', kind:'promoter', name:USERS.promoter.name, sub:USERS.promoter.org, city:'Antwerpen', perYear:'6–10', venues:'Club Kelderman, Zaal Lumière',
   tags:['Club night','Concert','Festival'], inNetwork:true, onPlatform:true, user:'promoter' };
 function profile(id){ return id === MY_PROMOTER.id ? MY_PROMOTER : DIRECTORY.find(d => d.id === id); }
 function profileByName(name){ return DIRECTORY.find(d => d.name === name); }
@@ -2998,7 +2999,7 @@ function personView(id){
     .concat(PAST_EVENTS.filter(pe => pe.artists.some(a => a.name === d.name)).map(pe => ({ name:pe.name, date:pe.date, past:true })));
   const reviews = REVIEWS[d.name] || [];
   const own = d.user ? settingsOf(d.user) : null;
-  const facts = (isP ? [['Events', d.perYear], ['Usual venues', d.venues], ['City', d.city]] : [['Fee', feeOf(d)], ['City', d.city]])
+  const facts = (isP ? [['Events per year', PER_YEAR.includes(d.perYear) ? d.perYear : ''], ['Usual venues', d.venues], ['City', d.city]] : [['Fee', feeOf(d)], ['City', d.city]])
     .concat(own && own.showEmail && own.account.email ? [['Email', own.account.email]] : [], own && own.showPhone && own.account.phone ? [['Phone', own.account.phone]] : []);
   const links = LINK_TYPES.filter(([k]) => safeUrl(d.links[k]));
   return `<main class="wrap person-page">
@@ -3073,7 +3074,7 @@ function openProfile(){
         <div class="opts pf-opts" role="group" aria-labelledby="pf-s-l">${SERVICES.map(g => `<label class="opt tagopt"><input type="checkbox" name="pf-service" value="${esc(g)}" ${pr.tags.includes(g) ? 'checked' : ''}><span>${esc(g)}</span></label>`).join('')}</div>`}
         ${isP ? `<div class="pf-two">
           <div><label class="lbl" for="pf-year">Events per year</label>
-            <input class="field" id="pf-year" value="${esc(pr.perYear || '')}" placeholder="e.g. ~6 events / year"></div>
+            <select class="field" id="pf-year"><option value="">Choose…</option>${PER_YEAR.map(y => `<option ${pr.perYear === y ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
           <div><label class="lbl" for="pf-venues">Usual venues</label>
             <input class="field" id="pf-venues" value="${esc(pr.venues || '')}" placeholder="e.g. Club Kelderman"></div>
         </div>` : `<label class="lbl" for="pf-price">Fee</label>

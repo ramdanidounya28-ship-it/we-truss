@@ -154,6 +154,15 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 /* plan overview (after picking a role) */
 .login.plans{justify-content:flex-start;padding-top:48px}
 .plans-h{font-size:clamp(28px,5vw,44px);font-weight:800;margin:10px 0 0}
+.plans-h2{font-size:clamp(22px,3.6vw,30px);margin-top:40px}
+.guide{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:980px;text-align:left}
+.guide li{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px}
+.guide-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);margin-bottom:12px;flex:none}
+.guide-ic svg{width:18px;height:18px}
+.guide h3{margin:0 0 4px;font-size:16.5px}
+.guide p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.guide-more{margin:14px 0 0;color:var(--muted);font-size:13px}
+@media (max-width:760px){ .guide{grid-template-columns:1fr;gap:10px} .guide li{display:flex;gap:14px;padding:14px} .guide-ic{margin:0} }
 .plan-grid{display:grid;gap:16px;width:100%;margin-top:24px;text-align:left}
 .plan-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
 .plan-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px}
@@ -1397,6 +1406,8 @@ button.me:hover{border-color:var(--accent)}
 .set-card h2 + .faq{border-top:0}
 .faq summary{cursor:pointer;font-weight:600;font-size:14.5px}
 .faq p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.faq ol{margin:8px 0 2px;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.55}
+.faq li + li{margin-top:5px}
 .cm-acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
 .chat-closed{margin:0;padding:14px 16px;text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
 .pp-block{color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start;padding:0 4px}
@@ -2411,8 +2422,6 @@ const TR_ROWS = [
   ['Delete my account','Mijn account verwijderen','Supprimer mon compte','Mein Konto löschen'],
   ['Your profile, messages and settings are removed. Signed contracts are kept for as long as the law requires.','Je profiel, berichten en instellingen worden verwijderd. Getekende contracten bewaren we zo lang de wet het vraagt.','Ton profil, tes messages et paramètres sont supprimés. Les contrats signés sont conservés aussi longtemps que la loi l’exige.','Dein Profil, deine Nachrichten und Einstellungen werden gelöscht. Unterschriebene Verträge bleiben so lange gespeichert, wie es das Gesetz verlangt.'],
   ['Delete account','Account verwijderen','Supprimer le compte','Konto löschen'],
-  ['How do I add an event?','Hoe voeg ik een event toe?','Comment ajouter un événement ?','Wie lege ich ein Event an?'],
-  ['Go to Events and tap “Add event”. Pick the date and venue, then book people from your network.','Ga naar Events en tik op “Event toevoegen”. Kies datum en locatie en boek dan mensen uit je netwerk.','Va dans Événements et touche « Ajouter un événement ». Choisis la date et le lieu, puis réserve des gens de ton réseau.','Geh zu Veranstaltungen und tippe auf „Event hinzufügen“. Wähle Datum und Location und buche dann Leute aus deinem Netzwerk.'],
   ['Who sees my messages?','Wie ziet mijn berichten?','Qui voit mes messages ?','Wer sieht meine Nachrichten?'],
   ['Only you and the person you’re talking to.','Alleen jij en de persoon met wie je praat.','Seulement toi et la personne avec qui tu parles.','Nur du und die Person, mit der du schreibst.'],
   ['How do contracts work?','Hoe werken contracten?','Comment fonctionnent les contrats ?','Wie funktionieren Verträge?'],
@@ -2563,6 +2572,89 @@ const TR_ROWS = [
 ['Only you can see your ratings. You can change this in Settings.','Alleen jij ziet je beoordelingen. Je kunt dit wijzigen in Instellingen.','Vous seul·e voyez vos évaluations. Vous pouvez changer cela dans les paramètres.','Nur du siehst deine Bewertungen. Das kannst du in den Einstellungen ändern.'],
 ['Keeps their ratings private.','Houdt de beoordelingen privé.','Garde ses évaluations privées.','Hält die eigenen Bewertungen privat.'],
 ['★ Rating saved.','★ Beoordeling opgeslagen.','★ Évaluation enregistrée.','★ Bewertung gespeichert.'],
+['Create your event','Maak je event aan','Créez votre événement','Event anlegen'],
+['Enter the date, venue and times once.','Vul datum, locatie en tijden één keer in.','Indiquez une seule fois la date, le lieu et les horaires.','Datum, Ort und Zeiten einmal eintragen.'],
+['Book your people','Boek je mensen','Réservez vos équipes','Leute buchen'],
+['Search artists by genre and suppliers by service, then send a request.','Zoek artiesten op genre en leveranciers op dienst, en stuur een aanvraag.','Cherchez les artistes par genre et les prestataires par service, puis envoyez une demande.','Künstler nach Genre und Dienstleister nach Leistung suchen und anfragen.'],
+['Keep the overview','Houd het overzicht','Gardez la vue d’ensemble','Überblick behalten'],
+['See who has confirmed, and send changes to the right people.','Zie wie bevestigd heeft en stuur wijzigingen naar de juiste mensen.','Voyez qui a confirmé et envoyez les changements aux bonnes personnes.','Sehen, wer bestätigt hat, und Änderungen an die richtigen Leute schicken.'],
+['Fill in your profile','Vul je profiel in','Complétez votre profil','Profil ausfüllen'],
+['Add your genres, bio, photos and the days you’re free.','Voeg je genres, bio, foto’s en vrije dagen toe.','Ajoutez vos genres, votre bio, vos photos et vos jours libres.','Genres, Bio, Fotos und freie Tage eintragen.'],
+['Confirm your gigs','Bevestig je optredens','Confirmez vos dates','Gigs bestätigen'],
+['Say yes with one tap, or report a problem.','Zeg ja met één tik, of meld een probleem.','Dites oui en un clic, ou signalez un problème.','Mit einem Tipp zusagen oder ein Problem melden.'],
+['Have everything with you','Heb alles bij je','Ayez tout sur vous','Alles dabei haben'],
+['Set time, rider and contract, always up to date on your phone.','Speeltijd, rider en contract, altijd actueel op je telefoon.','Heure de passage, rider et contrat, toujours à jour sur votre téléphone.','Set-Zeit, Rider und Vertrag, immer aktuell auf dem Handy.'],
+['Show what you offer','Laat zien wat je aanbiedt','Montrez ce que vous proposez','Leistungen angeben'],
+['Pick your services, such as sound, light or bar, and the days you’re free.','Kies je diensten, zoals geluid, licht of bar, en je vrije dagen.','Choisissez vos services, comme le son, la lumière ou le bar, et vos jours libres.','Leistungen wie Ton, Licht oder Bar wählen und freie Tage eintragen.'],
+['Confirm your jobs','Bevestig je opdrachten','Confirmez vos missions','Aufträge bestätigen'],
+['Check the equipment list and say yes, or report a problem.','Controleer de materiaallijst en zeg ja, of meld een probleem.','Vérifiez la liste du matériel et dites oui, ou signalez un problème.','Equipment-Liste prüfen und zusagen oder ein Problem melden.'],
+['Arrive prepared','Kom voorbereid aan','Arrivez préparé','Vorbereitet ankommen'],
+['Load-in, site access and your contact person in one place.','Load-in, toegang en je contactpersoon op één plek.','Montage, accès au site et personne de contact au même endroit.','Load-in, Zufahrt und Ansprechperson an einem Ort.'],
+['How do I sign a contract?','Hoe onderteken ik een contract?','Comment signer un contrat ?','Wie unterschreibe ich einen Vertrag?'],
+['Go to “Documents” and tap the event.','Ga naar “Documenten” en tik op het event.','Allez dans « Documents » et touchez l’événement.','Geh zu „Dokumente“ und tippe auf das Event.'],
+['Tap “Sign”, read the contract and sign it in the app.','Tik op “Ondertekenen”, lees het contract en onderteken het in de app.','Touchez « Signer », lisez le contrat et signez-le dans l’application.','Tippe auf „Unterschreiben“, lies den Vertrag und unterschreibe ihn in der App.'],
+['The signed contract stays under “Documents”.','Het ondertekende contract blijft onder “Documenten” staan.','Le contrat signé reste dans « Documents ».','Der unterschriebene Vertrag bleibt unter „Dokumente“.'],
+['Who can see my ratings?','Wie kan mijn beoordelingen zien?','Qui peut voir mes évaluations ?','Wer kann meine Bewertungen sehen?'],
+['Everyone on we.TRUSS, unless you switch it off.','Iedereen op we.TRUSS, tenzij je het uitzet.','Tout le monde sur we.TRUSS, sauf si vous le désactivez.','Alle auf we.TRUSS, außer du schaltest es aus.'],
+['You find the switch in the settings under “Privacy & contact”: “Show my ratings publicly”.','Je vindt de schakelaar in de instellingen onder “Privacy & contact”: “Mijn beoordelingen openbaar tonen”.','L’option se trouve dans les paramètres sous « Confidentialité & contact » : « Afficher mes évaluations publiquement ».','Den Schalter findest du in den Einstellungen unter „Privatsphäre & Kontakt“: „Meine Bewertungen öffentlich zeigen“.'],
+['How do I create an event?','Hoe maak ik een event aan?','Comment créer un événement ?','Wie lege ich ein Event an?'],
+['Go to “Events” and tap “New event”.','Ga naar “Evenementen” en tik op “Nieuw evenement”.','Allez dans « Événements » et touchez « Nouvel événement ».','Geh zu „Veranstaltungen“ und tippe auf „Neue Veranstaltung“.'],
+['Fill in the name, dates, times and venue.','Vul naam, data, tijden en locatie in.','Indiquez le nom, les dates, les horaires et le lieu.','Trage Name, Datum, Zeiten und Location ein.'],
+['Pick people from your network. You only see those who are free on that date.','Kies mensen uit je netwerk. Je ziet alleen wie die datum vrij is.','Choisissez des personnes de votre réseau. Seules celles libres à cette date s’affichent.','Wähle Leute aus deinem Netzwerk. Du siehst nur, wer an dem Datum frei ist.'],
+['How do I find and book someone?','Hoe vind en boek ik iemand?','Comment trouver et réserver quelqu’un ?','Wie finde und buche ich jemanden?'],
+['Go to “Network” and choose “Artists” or “Suppliers”.','Ga naar “Netwerk” en kies “Artiesten” of “Leveranciers”.','Allez dans « Réseau » et choisissez « Artistes » ou « Prestataires ».','Geh zu „Netzwerk“ und wähle „Künstler“ oder „Dienstleister“.'],
+['Filter by genre or service. New contacts are under “Find new people”.','Filter op genre of dienst. Nieuwe contacten staan onder “Nieuwe mensen vinden”.','Filtrez par genre ou par service. Les nouveaux contacts sont sous « Trouver de nouvelles personnes ».','Filtere nach Genre oder Leistung. Neue Kontakte findest du unter „Neue Leute finden“.'],
+['Open a profile and tap “Book for an event”. They get your request in their messages.','Open een profiel en tik op “Boeken voor een evenement”. Je aanvraag komt in hun berichten.','Ouvrez un profil et touchez « Réserver pour un événement ». Votre demande arrive dans ses messages.','Öffne ein Profil und tippe auf „Für ein Event buchen“. Deine Anfrage landet dort in den Nachrichten.'],
+['How do I see who has confirmed?','Hoe zie ik wie bevestigd heeft?','Comment voir qui a confirmé ?','Wie sehe ich, wer bestätigt hat?'],
+['Open the event.','Open het event.','Ouvrez l’événement.','Öffne das Event.'],
+['Under “To do” you see who still needs to confirm, most urgent first.','Onder “Te doen” zie je wie nog moet bevestigen, het dringendst eerst.','Sous « À faire », vous voyez qui doit encore confirmer, du plus urgent au moins urgent.','Unter „Zu erledigen“ siehst du, wer noch bestätigen muss, das Dringendste zuerst.'],
+['The percentage shows how many people have confirmed everything.','Het percentage toont hoeveel mensen alles bevestigd hebben.','Le pourcentage montre combien de personnes ont tout confirmé.','Die Prozentzahl zeigt, wie viele Leute alles bestätigt haben.'],
+['How do I tell people about a change?','Hoe geef ik een wijziging door?','Comment annoncer un changement ?','Wie gebe ich eine Änderung weiter?'],
+['Open the event and go to “Updates”.','Open het event en ga naar “Updates”.','Ouvrez l’événement et allez dans « Mises à jour ».','Öffne das Event und geh zu „Updates“.'],
+['Write what changes and select the people it affects. Only they get notified.','Schrijf wat er verandert en kies wie het aangaat. Alleen zij krijgen een melding.','Écrivez ce qui change et sélectionnez les personnes concernées. Elles seules sont prévenues.','Schreib, was sich ändert, und wähle, wen es betrifft. Nur diese Leute werden benachrichtigt.'],
+['Under “Sent updates” you see who has read it.','Onder “Verstuurde updates” zie je wie het gelezen heeft.','Sous « Mises à jour envoyées », vous voyez qui l’a lu.','Unter „Gesendete Updates“ siehst du, wer es gelesen hat.'],
+['Someone can’t make it. What do I do?','Iemand kan niet komen. Wat doe ik?','Quelqu’un ne peut pas venir. Que faire ?','Jemand fällt aus. Was mache ich?'],
+['Open the event and tap the person who reported a problem.','Open het event en tik op de persoon die een probleem meldde.','Ouvrez l’événement et touchez la personne qui a signalé un problème.','Öffne das Event und tippe auf die Person, die ein Problem gemeldet hat.'],
+['Tap “Find a replacement”. You only see people who are free that day.','Tik op “Zoek een vervanger”. Je ziet alleen mensen die die dag vrij zijn.','Touchez « Trouver un remplaçant ». Seules les personnes libres ce jour-là s’affichent.','Tippe auf „Ersatz finden“. Du siehst nur Leute, die an dem Tag frei sind.'],
+['Create a contract. we.TRUSS fills it in from the booking details.','Maak een contract. we.TRUSS vult het in met de boekingsgegevens.','Créez un contrat. we.TRUSS le remplit avec les détails de la réservation.','Erstelle einen Vertrag. we.TRUSS füllt ihn mit den Buchungsdetails aus.'],
+['Tap “Send for signature”. Both sides sign in the app.','Tik op “Ter ondertekening sturen”. Beide partijen ondertekenen in de app.','Touchez « Envoyer pour signature ». Les deux parties signent dans l’application.','Tippe auf „Zur Unterschrift senden“. Beide Seiten unterschreiben in der App.'],
+['What helps me on the day itself?','Wat helpt mij op de dag zelf?','Qu’est-ce qui m’aide le jour J ?','Was hilft mir am Event-Tag selbst?'],
+['Open the event and tap “Event-day mode”.','Open het event en tik op “Eventdag-modus”.','Ouvrez l’événement et touchez « Mode jour J ».','Öffne das Event und tippe auf „Event-Tag-Modus“.'],
+['Tick off who has arrived, and call whoever is still missing.','Vink af wie er is en bel wie nog ontbreekt.','Cochez les personnes arrivées et appelez celles qui manquent.','Hake ab, wer da ist, und ruf an, wer noch fehlt.'],
+['How do I rate someone?','Hoe beoordeel ik iemand?','Comment évaluer quelqu’un ?','Wie bewerte ich jemanden?'],
+['Go to “Events”, choose “Past” and open the event.','Ga naar “Evenementen”, kies “Voorbij” en open het event.','Allez dans « Événements », choisissez « Passé » et ouvrez l’événement.','Geh zu „Veranstaltungen“, wähle „Vergangen“ und öffne das Event.'],
+['Tap “Rate” and give 1 to 5 stars.','Tik op “Beoordeel” en geef 1 tot 5 sterren.','Touchez « Évaluer » et donnez de 1 à 5 étoiles.','Tippe auf „Bewerten“ und gib 1 bis 5 Sterne.'],
+['How do promoters find me?','Hoe vinden organisatoren mij?','Comment les organisateurs me trouvent-ils ?','Wie finden mich Veranstalter?'],
+['Tap your photo at the top right and choose “My profile”.','Tik rechtsboven op je foto en kies “Mijn profiel”.','Touchez votre photo en haut à droite et choisissez « Mon profil ».','Tippe oben rechts auf dein Foto und wähle „Mein Profil“.'],
+['Tap “Edit my profile” and pick your genres. Promoters filter by them.','Tik op “Mijn profiel bewerken” en kies je genres. Organisatoren filteren daarop.','Touchez « Modifier mon profil » et choisissez vos genres. Les organisateurs filtrent selon ces genres.','Tippe auf „Mein Profil bearbeiten“ und wähle deine Genres. Veranstalter filtern danach.'],
+['Add a short bio and photos, then tap “Save profile”.','Voeg een korte bio en foto’s toe en tik op “Profiel opslaan”.','Ajoutez une courte bio et des photos, puis touchez « Enregistrer le profil ».','Ergänze eine kurze Bio und Fotos und tippe auf „Profil speichern“.'],
+['How do I show when I’m free?','Hoe laat ik zien wanneer ik vrij ben?','Comment indiquer quand je suis libre ?','Wie zeige ich, wann ich frei bin?'],
+['Go to “My gigs” and open “My availability”.','Ga naar “Mijn optredens” en open “Mijn beschikbaarheid”.','Allez dans « Mes dates » et ouvrez « Mes disponibilités ».','Geh zu „Meine Gigs“ und öffne „Meine Verfügbarkeit“.'],
+['Tap a day to switch between available, busy and last-minute OK.','Tik op een dag om te wisselen tussen beschikbaar, bezet en last-minute OK.','Touchez un jour pour passer de disponible à occupé ou à OK en dernière minute.','Tippe auf einen Tag, um zwischen verfügbar, belegt und kurzfristig möglich zu wechseln.'],
+['Promoters see this before they book you.','Organisatoren zien dit voordat ze je boeken.','Les organisateurs le voient avant de vous réserver.','Veranstalter sehen das, bevor sie dich buchen.'],
+['How do I confirm a gig?','Hoe bevestig ik een optreden?','Comment confirmer une date ?','Wie bestätige ich einen Gig?'],
+['You get a booking request under “Messages”.','Je krijgt een boekingsaanvraag onder “Berichten”.','Vous recevez une demande de réservation dans « Messages ».','Du bekommst eine Buchungsanfrage unter „Nachrichten“.'],
+['Go to “My gigs”, open the event and check the details.','Ga naar “Mijn optredens”, open het event en controleer de details.','Allez dans « Mes dates », ouvrez l’événement et vérifiez les détails.','Geh zu „Meine Gigs“, öffne das Event und prüfe die Details.'],
+['Tap “Confirm I’ll be there”. The promoter sees it right away.','Tik op “Ik bevestig dat ik er ben”. De organisator ziet het meteen.','Touchez « Je confirme ma présence ». L’organisateur le voit tout de suite.','Tippe auf „Ich bestätige meine Teilnahme“. Der Veranstalter sieht es sofort.'],
+['Go to “My gigs” and open the event.','Ga naar “Mijn optredens” en open het event.','Allez dans « Mes dates » et ouvrez l’événement.','Geh zu „Meine Gigs“ und öffne das Event.'],
+['Changes appear at the top under “Latest updates for you”.','Wijzigingen staan bovenaan onder “Laatste updates voor jou”.','Les changements s’affichent en haut sous « Dernières mises à jour pour vous ».','Änderungen stehen oben unter „Neueste Updates für dich“.'],
+['Under “Your day” you see your times in order.','Onder “Jouw dag” zie je je tijden op volgorde.','Sous « Ta journée », vous voyez vos horaires dans l’ordre.','Unter „Dein Tag“ siehst du deine Zeiten der Reihe nach.'],
+['Below that you find arrival, parking, your contact person and your rider.','Daaronder vind je aankomst, parking, je contactpersoon en je rider.','Plus bas : arrivée, parking, personne de contact et rider.','Darunter findest du Ankunft, Parken, Ansprechperson und deinen Rider.'],
+['Where do I find my set time and rider?','Waar vind ik mijn speeltijd en rider?','Où trouver mon heure de passage et mon rider ?','Wo finde ich meine Set-Zeit und meinen Rider?'],
+['Something isn’t right. What do I do?','Er klopt iets niet. Wat doe ik?','Quelque chose ne va pas. Que faire ?','Etwas stimmt nicht. Was mache ich?'],
+['Tap “Report a problem” and describe what’s wrong. The promoter sees it right away.','Tik op “Meld een probleem” en beschrijf wat er mis is. De organisator ziet het meteen.','Touchez « Signaler un problème » et décrivez le problème. L’organisateur le voit tout de suite.','Tippe auf „Problem melden“ und beschreibe, was nicht stimmt. Der Veranstalter sieht es sofort.'],
+['Tap “Edit my profile” and pick your services. Promoters filter by them.','Tik op “Mijn profiel bewerken” en kies je diensten. Organisatoren filteren daarop.','Touchez « Modifier mon profil » et choisissez vos services. Les organisateurs filtrent selon ces services.','Tippe auf „Mein Profil bearbeiten“ und wähle deine Leistungen. Veranstalter filtern danach.'],
+['Go to “My jobs” and open “My availability”.','Ga naar “Mijn opdrachten” en open “Mijn beschikbaarheid”.','Allez dans « Mes missions » et ouvrez « Mes disponibilités ».','Geh zu „Meine Aufträge“ und öffne „Meine Verfügbarkeit“.'],
+['How do I confirm a job?','Hoe bevestig ik een opdracht?','Comment confirmer une mission ?','Wie bestätige ich einen Auftrag?'],
+['Go to “My jobs”, open the event and check the details.','Ga naar “Mijn opdrachten”, open het event en controleer de details.','Allez dans « Mes missions », ouvrez l’événement et vérifiez les détails.','Geh zu „Meine Aufträge“, öffne das Event und prüfe die Details.'],
+['Tap “Confirm this job”. The promoter sees it right away.','Tik op “Bevestig deze opdracht”. De organisator ziet het meteen.','Touchez « Confirmer cette mission ». L’organisateur le voit tout de suite.','Tippe auf „Diesen Auftrag bestätigen“. Der Veranstalter sieht es sofort.'],
+['Go to “My jobs” and open the event.','Ga naar “Mijn opdrachten” en open het event.','Allez dans « Mes missions » et ouvrez l’événement.','Geh zu „Meine Aufträge“ und öffne das Event.'],
+['Below that you find the equipment list, load-in, site access and your contact person.','Daaronder vind je de materiaallijst, load-in, toegang en je contactpersoon.','Plus bas : liste du matériel, montage, accès au site et personne de contact.','Darunter findest du Equipment-Liste, Load-in, Zufahrt und Ansprechperson.'],
+['Where do I find my times and equipment list?','Waar vind ik mijn tijden en materiaallijst?','Où trouver mes horaires et la liste du matériel ?','Wo finde ich meine Zeiten und die Equipment-Liste?'],
+['Tap “Flag a problem” and describe what’s wrong. The promoter sees it right away.','Tik op “Meld een probleem” en beschrijf wat er mis is. De organisator ziet het meteen.','Touchez « Signaler un problème » et décrivez le problème. L’organisateur le voit tout de suite.','Tippe auf „Problem melden“ und beschreibe, was nicht stimmt. Der Veranstalter sieht es sofort.'],
+['How it works for you','Zo werkt het voor jou','Comment ça marche pour vous','So funktioniert’s für dich'],
+['Tap a question to see the steps.','Tik op een vraag om de stappen te zien.','Touchez une question pour voir les étapes.','Tippe auf eine Frage, um die Schritte zu sehen.'],
+['You’ll find a longer guide in the app, under Settings → Help.','Een uitgebreidere uitleg vind je in de app, onder Instellingen → Help.','Un guide plus détaillé se trouve dans l’application, sous Paramètres → Aide.','Eine ausführlichere Anleitung findest du in der App unter Einstellungen → Hilfe.'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -3162,6 +3254,7 @@ const I = {
   pause:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',
   trash:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
   plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+  check:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   user:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   gear:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   logout:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
@@ -3259,6 +3352,64 @@ const PLANS = {
       feats:['Several crew members','Stock & inventory check','Quotes & invoices','Get found by promoters'] }
   ]
 };
+/* ---------------- guide per account: 3 short steps above the plans, the longer version in Settings → Help ---------------- */
+const GUIDE = {
+  promoter: {
+    steps: [
+      ["cal", "Create your event", "Enter the date, venue and times once."],
+      ["users", "Book your people", "Search artists by genre and suppliers by service, then send a request."],
+      ["check", "Keep the overview", "See who has confirmed, and send changes to the right people."]
+    ],
+    help: [
+      ["How do I create an event?", ["Go to “Events” and tap “New event”.", "Fill in the name, dates, times and venue.", "Pick people from your network. You only see those who are free on that date."]],
+      ["How do I find and book someone?", ["Go to “Network” and choose “Artists” or “Suppliers”.", "Filter by genre or service. New contacts are under “Find new people”.", "Open a profile and tap “Book for an event”. They get your request in their messages."]],
+      ["How do I see who has confirmed?", ["Open the event.", "Under “To do” you see who still needs to confirm, most urgent first.", "The percentage shows how many people have confirmed everything."]],
+      ["How do I tell people about a change?", ["Open the event and go to “Updates”.", "Write what changes and select the people it affects. Only they get notified.", "Under “Sent updates” you see who has read it."]],
+      ["Someone can’t make it. What do I do?", ["Open the event and tap the person who reported a problem.", "Tap “Find a replacement”. You only see people who are free that day."]],
+      ["How do contracts work?", ["Go to “Documents” and tap the event.", "Create a contract. we.TRUSS fills it in from the booking details.", "Tap “Send for signature”. Both sides sign in the app."]],
+      ["What helps me on the day itself?", ["Open the event and tap “Event-day mode”.", "Tick off who has arrived, and call whoever is still missing."]],
+      ["How do I rate someone?", ["Go to “Events”, choose “Past” and open the event.", "Tap “Rate” and give 1 to 5 stars."]],
+      ["Who sees my messages?", ["Only you and the person you’re talking to."]]
+    ]
+  },
+  artist: {
+    steps: [
+      ["user", "Fill in your profile", "Add your genres, bio, photos and the days you’re free."],
+      ["check", "Confirm your gigs", "Say yes with one tap, or report a problem."],
+      ["clock", "Have everything with you", "Set time, rider and contract, always up to date on your phone."]
+    ],
+    help: [
+      ["How do promoters find me?", ["Tap your photo at the top right and choose “My profile”.", "Tap “Edit my profile” and pick your genres. Promoters filter by them.", "Add a short bio and photos, then tap “Save profile”."]],
+      ["How do I show when I’m free?", ["Go to “My gigs” and open “My availability”.", "Tap a day to switch between available, busy and last-minute OK.", "Promoters see this before they book you."]],
+      ["How do I confirm a gig?", ["You get a booking request under “Messages”.", "Go to “My gigs”, open the event and check the details.", "Tap “Confirm I’ll be there”. The promoter sees it right away."]],
+      ["Where do I find my set time and rider?", ["Go to “My gigs” and open the event.", "Changes appear at the top under “Latest updates for you”.", "Under “Your day” you see your times in order.", "Below that you find arrival, parking, your contact person and your rider."]],
+      ["Something isn’t right. What do I do?", ["Go to “My gigs” and open the event.", "Tap “Report a problem” and describe what’s wrong. The promoter sees it right away."]],
+      ["How do I sign a contract?", ["Go to “Documents” and tap the event.", "Tap “Sign”, read the contract and sign it in the app.", "The signed contract stays under “Documents”."]],
+      ["Who can see my ratings?", ["Everyone on we.TRUSS, unless you switch it off.", "You find the switch in the settings under “Privacy & contact”: “Show my ratings publicly”."]],
+      ["Who sees my messages?", ["Only you and the person you’re talking to."]]
+    ]
+  },
+  supplier: {
+    steps: [
+      ["user", "Show what you offer", "Pick your services, such as sound, light or bar, and the days you’re free."],
+      ["check", "Confirm your jobs", "Check the equipment list and say yes, or report a problem."],
+      ["pin", "Arrive prepared", "Load-in, site access and your contact person in one place."]
+    ],
+    help: [
+      ["How do promoters find me?", ["Tap your photo at the top right and choose “My profile”.", "Tap “Edit my profile” and pick your services. Promoters filter by them.", "Add a short bio and photos, then tap “Save profile”."]],
+      ["How do I show when I’m free?", ["Go to “My jobs” and open “My availability”.", "Tap a day to switch between available, busy and last-minute OK.", "Promoters see this before they book you."]],
+      ["How do I confirm a job?", ["You get a booking request under “Messages”.", "Go to “My jobs”, open the event and check the details.", "Tap “Confirm this job”. The promoter sees it right away."]],
+      ["Where do I find my times and equipment list?", ["Go to “My jobs” and open the event.", "Changes appear at the top under “Latest updates for you”.", "Under “Your day” you see your times in order.", "Below that you find the equipment list, load-in, site access and your contact person."]],
+      ["Something isn’t right. What do I do?", ["Go to “My jobs” and open the event.", "Tap “Flag a problem” and describe what’s wrong. The promoter sees it right away."]],
+      ["How do I sign a contract?", ["Go to “Documents” and tap the event.", "Tap “Sign”, read the contract and sign it in the app.", "The signed contract stays under “Documents”."]],
+      ["Who can see my ratings?", ["Everyone on we.TRUSS, unless you switch it off.", "You find the switch in the settings under “Privacy & contact”: “Show my ratings publicly”."]],
+      ["Who sees my messages?", ["Only you and the person you’re talking to."]]
+    ]
+  }
+};
+function guideSteps(role){
+  return `<ol class="guide">${GUIDE[role].steps.map(([ic, t, d], i) => `<li><span class="guide-ic" aria-hidden="true">${I[ic]}</span><div><h3><span data-notr>${i + 1}.</span> <span>${t}</span></h3><p>${d}</p></div></li>`).join('')}</ol>`;
+}
 function plansView(){
   const r = S.planRole, u = USERS[r], list = PLANS[r];
   const title = { promoter:'Plans for promoters', artist:'Plans for artists', supplier:'Plans for suppliers' }[r];
@@ -3274,7 +3425,10 @@ function plansView(){
     </div>`;
   return `${siteNav()}<div class="login plans">
     <button class="linkbtn" data-act="to-login">← All roles</button>
-    <h1 class="plans-h">${title}</h1>
+    <h1 class="plans-h">How it works for you</h1>
+    ${guideSteps(r)}
+    <p class="guide-more">You’ll find a longer guide in the app, under Settings → Help.</p>
+    <h2 class="plans-h plans-h2">${title}</h2>
     <p class="tagline">${r === 'promoter' ? 'Everything you need to run your events.' : 'Start for free — no credit card needed. More plans are on the way.'}</p>
     <div class="plan-grid cols-${list.length}">${list.map(card).join('')}</div>
     ${r === 'promoter' ? `<p class="plans-all"><b>Every plan includes:</b> <span>unlimited artists & suppliers per event.</span></p>
@@ -4176,9 +4330,8 @@ function settingsView(){
       <div class="set-danger"><div><b>Delete my account</b><small>Your profile, messages and settings are removed. Signed contracts are kept for as long as the law requires.</small></div>
         <button class="btn sm danger" data-act="account-delete">Delete account</button></div>`,
     help: `
-      <details class="faq"><summary>How do I add an event?</summary><p>Go to Events and tap “Add event”. Pick the date and venue, then book people from your network.</p></details>
-      <details class="faq"><summary>Who sees my messages?</summary><p>Only you and the person you’re talking to.</p></details>
-      <details class="faq"><summary>How do contracts work?</summary><p>we.TRUSS makes a contract from the booking details. Both sides sign it in the app, and it’s stored under Documents.</p></details>
+      <p class="muted set-note">Tap a question to see the steps.</p>
+      ${GUIDE[role].help.map(([q, a]) => `<details class="faq"><summary>${q}</summary>${a.length > 1 ? `<ol>${a.map(x => `<li>${x}</li>`).join('')}</ol>` : `<p>${a[0]}</p>`}</details>`).join('')}
       ${row('Contact support', '', `<a class="btn sm ghost" href="mailto:${CONTACT.email}" data-notr>${CONTACT.email}</a>`)}
       ${row('Report a problem', 'Something not working? Tell us what happened.', `<a class="btn sm ghost" href="mailto:${CONTACT.email}?subject=Problem%20report">Report</a>`)}
       ${row('App version', '', '<span class="mono muted" data-notr>we.TRUSS demo 0.9</span>')}`

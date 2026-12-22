@@ -1216,7 +1216,8 @@ button.me:hover{border-color:var(--accent)}
 .genre-panel .fchip{background:var(--inset)}
 .genre-panel .fchip.on{background:var(--accent)}
 .genre-panel .linkbtn{margin-left:6px}
-.genre-chev{font-size:10px}
+.facet-l{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 6px 0 2px}
+@media (max-width:760px){ .facet-l{flex-basis:100%;margin:2px 0 4px} }
 .net-empty > div{margin-top:12px}
 .pp-tags button{font:inherit;color:inherit;background:none;border:0;padding:0}
 .pp-tags button{border:1px solid var(--line2);border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer}
@@ -1894,10 +1895,14 @@ const REVIEWS = {
    DIRECTORY: artists and suppliers a promoter can find, add to their network, message or invite.
    onPlatform:false = not on we.TRUSS yet -> the promoter sends a platform invite instead of a message.
    user: links a profile to a demo login (NØRA = artist role, LumenSound = supplier role). */
-// one shared list: artists pick from it in their profile, promoters filter by it in the network
+// shared lists: artists and suppliers pick from them in their profile, promoters filter by them in the network
 const GENRES = ['Techno','Hard techno','House','Disco','Trance','Drum & bass','Electronica','Ambient','Hip-hop','R&B','Soul','Funk','Afrobeats','Latin','Reggae','Pop','Indie','Rock','Metal','Punk','Folk','Singer-songwriter','Jazz','Blues','Classical'];
 const ACT_TYPES = ['DJ','Live act','Band','Duo','Trio','Solo'];
 const MAX_GENRES = 5;
+const SERVICES = ['Sound','Light','Video & LED','Stage','Truss','Backline','Power','Bar','Catering','Food trucks','Security','First aid','Transport','Decoration','Photo & video','Ticketing','Cleaning'];
+const EVENT_TYPES = ['Club night','Concert','Festival','Open air','Warehouse party','Theatre & comedy','Private event','Corporate event'];
+// every category in the network has its own filter
+const FACETS = { artist:{ label:'Genre', list:GENRES }, supplier:{ label:'Service', list:SERVICES }, promoter:{ label:'Type of event', list:EVENT_TYPES } };
 const DIRECTORY = [
   { id:'nora',       kind:'artist',   name:'NØRA',               sub:'Techno · hybrid live set',            city:'Antwerpen', price:'€ 1.000 – 1.800', tags:['Techno','Electronica','Live act'],     inNetwork:true,  onPlatform:true, user:'artist' },
   { id:'kobe',       kind:'artist',   name:'KOBE b2b YASMINE',   sub:'Hard groove · b2b DJ set',            city:'Gent',      price:'€ 600 – 900',     tags:['Techno','Hard techno','DJ'],          inNetwork:true,  onPlatform:true },
@@ -1912,12 +1917,12 @@ const DIRECTORY = [
   { id:'lumen',      kind:'supplier', name:'LumenSound BV',      sub:'Sound & light rental · with operator',city:'Antwerpen', price:'From € 1.500 / night', tags:['Sound','Light'],     inNetwork:true,  onPlatform:true, user:'supplier' },
   { id:'kolibri',    kind:'supplier', name:'Bar Kolibri',        sub:'Bar & artist catering',               city:'Antwerpen', price:'35% margin share', tags:['Bar','Catering'],       inNetwork:true,  onPlatform:true },
   { id:'nightguard', kind:'supplier', name:'NightGuard BV',      sub:'Door & floor security',               city:'Antwerpen', price:'€ 38 / guard / hour', tags:['Security'],          inNetwork:true,  onPlatform:true },
-  { id:'kapitaal',   kind:'supplier', name:'Kapitaal Audio',     sub:'Sound rental · festivals & open air', city:'Gent',      price:'From € 2.000 / day', tags:['Sound','Festival'],   inNetwork:false, onPlatform:true },
+  { id:'kapitaal',   kind:'supplier', name:'Kapitaal Audio',     sub:'Sound rental · festivals & open air', city:'Gent',      price:'From € 2.000 / day', tags:['Sound'],   inNetwork:false, onPlatform:true },
   { id:'stagecraft', kind:'supplier', name:'StageCraft Rigging', sub:'Truss, stages & roofs',               city:'Mechelen',  price:'On quote',        tags:['Stage','Truss'],        inNetwork:false, onPlatform:true },
-  { id:'zuid',       kind:'promoter', name:'Kollektief Zuid',    sub:'Techno & house nights',                city:'Gent',      perYear:'~10 events / year', venues:'Kompass, Charlatan', tags:['Techno','House','Club'],    inNetwork:true,  onPlatform:true },
-  { id:'nachten',    kind:'promoter', name:'Brusselse Nachten',  sub:'Warehouse parties & open air',         city:'Brussel',   perYear:'~6 events / year',  venues:'Fuse, Tour & Taxis',  tags:['Techno','Open air'],        inNetwork:false, onPlatform:true },
-  { id:'havenlicht', kind:'promoter', name:'Havenlicht',         sub:'Live concerts & small festivals',      city:'Antwerpen', perYear:'~15 events / year', venues:'Trix, Het Bos',       tags:['Live','Festival','Indie'],  inNetwork:false, onPlatform:true },
-  { id:'foodtruck',  kind:'supplier', name:'Gentse Foodtruck Kollectief', sub:'Food trucks & bars',        city:'Gent',      price:'€ 250 pitch + 15%', tags:['Food','Bar'],         inNetwork:true,  onPlatform:true },
+  { id:'zuid',       kind:'promoter', name:'Kollektief Zuid',    sub:'Techno & house nights',                city:'Gent',      perYear:'~10 events / year', venues:'Kompass, Charlatan', tags:['Club night','Techno','House'],    inNetwork:true,  onPlatform:true },
+  { id:'nachten',    kind:'promoter', name:'Brusselse Nachten',  sub:'Warehouse parties & open air',         city:'Brussel',   perYear:'~6 events / year',  venues:'Fuse, Tour & Taxis',  tags:['Warehouse party','Open air','Techno'],        inNetwork:false, onPlatform:true },
+  { id:'havenlicht', kind:'promoter', name:'Havenlicht',         sub:'Live concerts & small festivals',      city:'Antwerpen', perYear:'~15 events / year', venues:'Trix, Het Bos',       tags:['Concert','Festival','Indie'],  inNetwork:false, onPlatform:true },
+  { id:'foodtruck',  kind:'supplier', name:'Gentse Foodtruck Kollectief', sub:'Food trucks & bars',        city:'Gent',      price:'€ 250 pitch + 15%', tags:['Food trucks','Bar'],         inNetwork:true,  onPlatform:true },
   { id:'beamteam',   kind:'supplier', name:'BeamTeam Lighting',  sub:'Lighting design & operators',         city:'Kortrijk',  price:'On quote',        tags:['Light'],                inNetwork:false, onPlatform:false }
 ];
 
@@ -2520,12 +2525,36 @@ const TR_ROWS = [
 ['Type of act','Soort act','Type de formation','Art des Acts'],
 ['Promoters can filter by these in their network.','Organisatoren kunnen hierop filteren in hun netwerk.','Les organisateurs peuvent filtrer par genre dans leur réseau.','Veranstalter können in ihrem Netzwerk danach filtern.'],
 ['Pick up to 5 genres.','Kies maximaal 5 genres.','Choisis 5 genres maximum.','Wähle höchstens 5 Genres.'],
-['Show all artists with this genre','Toon alle artiesten met dit genre','Afficher tous les artistes de ce genre','Alle Künstler mit diesem Genre zeigen'],
 ['Look in “Find new people”','Zoek bij nieuwe mensen','Chercher de nouvelles personnes','Bei neuen Leuten suchen'],
 ['Look in “My network”','Zoek in mijn netwerk','Chercher dans mon réseau','In meinem Netzwerk suchen'],
 ['Band','Band','Groupe','Band'],
 ['Solo','Solo','Solo','Solo'],
-['All genres','Alle genres','Tous les genres','Alle Genres'],
+['Service','Dienst','Service','Leistung'],
+['Show everyone with this','Toon iedereen hiermee','Afficher toutes les personnes concernées','Alle dazu anzeigen'],
+['Video & LED','Video & led','Vidéo & LED','Video & LED'],
+['Truss','Truss','Truss','Truss'],
+['Backline','Backline','Backline','Backline'],
+['Power','Stroom','Électricité','Strom'],
+['Bar','Bar','Bar','Bar'],
+['Catering','Catering','Catering','Catering'],
+['Food trucks','Foodtrucks','Food trucks','Foodtrucks'],
+['First aid','Eerste hulp','Premiers secours','Erste Hilfe'],
+['Transport','Transport','Transport','Transport'],
+['Decoration','Decoratie','Décoration','Dekoration'],
+['Photo & video','Foto & video','Photo & vidéo','Foto & Video'],
+['Ticketing','Ticketing','Billetterie','Ticketing'],
+['Cleaning','Schoonmaak','Nettoyage','Reinigung'],
+['Festival','Festival','Festival','Festival'],
+['Open air','Open air','Plein air','Open Air'],
+['Warehouse party','Warehouseparty','Warehouse party','Warehouse-Party'],
+['Corporate event','Bedrijfsevent','Événement d’entreprise','Firmenevent'],
+['Type of events','Type events','Types d’événements','Art der Events'],
+['Other promoters can filter by these in their network.','Andere organisatoren kunnen hierop filteren in hun netwerk.','Les autres organisateurs peuvent filtrer par type dans leur réseau.','Andere Veranstalter können in ihrem Netzwerk danach filtern.'],
+['Events per year','Events per jaar','Événements par an','Events pro Jahr'],
+['Photos from your events','Foto’s van je events','Photos de tes événements','Fotos von deinen Events'],
+['Which events you organise, for whom, and what makes them special…','Welke events je organiseert, voor wie, en wat ze bijzonder maakt…','Quels événements tu organises, pour qui, et ce qui les rend uniques…','Welche Events du machst, für wen, und was sie besonders macht…'],
+['e.g. ~6 events / year','bv. ~6 events / jaar','ex. ~6 événements / an','z. B. ~6 Events / Jahr'],
+['e.g. Club Kelderman','bv. Club Kelderman','ex. Club Kelderman','z. B. Club Kelderman'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2852,9 +2881,12 @@ function availPill(pid, date, end){
 
 /* messages helpers */
 function kindLabel(d){ return d.kind === 'artist' ? 'Artist' : d.kind === 'promoter' ? 'Promoter' : 'Supplier'; }
-function profile(id){ return DIRECTORY.find(d => d.id === id); }
+// Jonas' own profile: not in DIRECTORY, so you never find yourself in your own network
+const MY_PROMOTER = { id:'jonas', kind:'promoter', name:USERS.promoter.name, sub:USERS.promoter.org, city:'Antwerpen', perYear:'~6 events / year', venues:'Club Kelderman, Zaal Lumière',
+  tags:['Club night','Concert','Festival'], inNetwork:true, onPlatform:true, user:'promoter' };
+function profile(id){ return id === MY_PROMOTER.id ? MY_PROMOTER : DIRECTORY.find(d => d.id === id); }
 function profileByName(name){ return DIRECTORY.find(d => d.name === name); }
-function myProfileId(role){ const d = DIRECTORY.find(x => x.user === role); return d ? d.id : null; }
+function myProfileId(role){ if (role === 'promoter') return MY_PROMOTER.id; const d = DIRECTORY.find(x => x.user === role); return d ? d.id : null; }
 // conversations visible to a role: the promoter sees all; an artist/supplier only their own
 function convosFor(role){ return role === 'promoter' ? CONVOS.filter(c => !settingsOf('promoter').blocked.includes(c.with)) : CONVOS.filter(c => c.with === myProfileId(role)); }
 function isMine(role, m){ return role === 'promoter' ? m.from === 'me' : m.from === 'them'; }
@@ -2888,26 +2920,30 @@ const LINK_TYPES = [['instagram','Instagram'], ['soundcloud','SoundCloud'], ['sp
 const PROF_KEY = r => 'wetruss-profile-' + r;
 function savedProfile(role){ try { return JSON.parse(localStorage.getItem(PROF_KEY(role))) || null; } catch(e){ return null; } }
 // a directory entry + what that person wrote about themselves (for the 2 demo logins) + demo bio / photos
+function mediaOf(d){
+  return d.id === MY_PROMOTER.id ? { photo:PROMOTER_PHOTO, cover:'1470229722913-7c0e2dbbafd3', bio:'Runs Nachtwerk Collective in Antwerp: techno club nights, intimate concerts and one open-air festival every summer.' } : PEOPLE_MEDIA[d.id] || {};
+}
 function person(d){
-  const m = PEOPLE_MEDIA[d.id] || {}, own = d.user ? savedProfile(d.user) : null;
+  const m = mediaOf(d), own = d.user ? savedProfile(d.user) : null;
   const p = Object.assign({ bio: m.bio || '', links:{}, gallery:[] }, d, own || {});
-  if (own && d.kind === 'artist' && own.tags){
-    p.tags = normTags(own.tags);
+  if (own && own.tags){
+    p.tags = normTags(own.tags, d.kind);
     // the short line under the name follows the chosen genres
-    if (p.tags.length && p.tags.join() !== d.tags.join()) p.sub = [p.tags.filter(t => GENRES.includes(t)).slice(0, 2).join(', '), p.tags.find(t => ACT_TYPES.includes(t))].filter(Boolean).join(' · ');
+    if (d.kind !== 'promoter' && p.tags.length && p.tags.join() !== d.tags.join()) p.sub = d.kind === 'supplier' ? p.tags.slice(0, 3).join(', ')
+      : [p.tags.filter(t => GENRES.includes(t)).slice(0, 2).join(', '), p.tags.find(t => ACT_TYPES.includes(t))].filter(Boolean).join(' · ');
   }
   return p;
 }
 // keep only terms from the shared list (older profiles were free text)
-function normTags(list){
-  const all = [...GENRES, ...ACT_TYPES], low = list.map(t => String(t).toLowerCase().trim());
+function normTags(list, kind){
+  const all = kind === 'supplier' ? SERVICES : kind === 'promoter' ? EVENT_TYPES : [...GENRES, ...ACT_TYPES], low = list.map(t => String(t).toLowerCase().trim());
   return all.filter(t => low.includes(t.toLowerCase()));
 }
-function genresOf(d){ return d.kind === 'artist' ? person(d).tags.filter(t => GENRES.includes(t)) : []; }
-function genreMatch(d){ const g = S.netG || []; return !g.length || genresOf(d).some(x => g.includes(x)); }
+function facetsOf(d){ return person(d).tags.filter(t => FACETS[d.kind].list.includes(t)); }
+function facetMatch(d){ const g = S.netG || []; return !g.length || (d.kind === S.netF && facetsOf(d).some(x => g.includes(x))); }
 function personPhotoBig(d){
-  const own = d.user && photoOf(d.user), m = PEOPLE_MEDIA[d.id];
-  return own || (m ? unsplash(m.photo, 320) : null);
+  const own = d.user && photoOf(d.user), m = mediaOf(d);
+  return own || (m.photo ? unsplash(m.photo, 320) : null);
 }
 function safeUrl(u){ return /^https?:\/\/[^\s"'<>]+$/i.test(u || '') ? u : ''; }
 function galleryEdit(){
@@ -2940,10 +2976,11 @@ function saveProfile(){
   LINK_TYPES.forEach(([k]) => { const v = $('#pf-' + k).value.trim(); if (v) links[k] = v; });
   const bad = Object.values(links).find(v => !safeUrl(v));
   if (bad){ toast('Links must start with https://', 'bad'); return; }
-  const tags = role === 'artist' ? [...document.querySelectorAll('input[name=pf-genre]:checked, input[name=pf-act]:checked')].map(c => c.value)
-    : $('#pf-tags').value.split(',').map(t => t.trim()).filter(Boolean).slice(0, 8);
+  const tags = [...document.querySelectorAll('input[name=pf-genre]:checked, input[name=pf-act]:checked, input[name=pf-service]:checked, input[name=pf-type]:checked')].map(c => c.value);
   const data = { bio: $('#pf-bio').value.trim(), tags,
-    price: $('#pf-price').value.trim(), links, gallery: S.profDraft.gallery };
+    links, gallery: S.profDraft.gallery };
+  if (role === 'promoter') Object.assign(data, { perYear: $('#pf-year').value.trim(), venues: $('#pf-venues').value.trim() });
+  else data.price = $('#pf-price').value.trim();
   try { localStorage.setItem(PROF_KEY(role), JSON.stringify(data)); }
   catch(e){ toast('Too many or too large photos to save in this browser. Remove one and try again.', 'bad'); return; }
   closeModal(); render(); toast('✓ Profile saved.', 'ok');
@@ -2952,10 +2989,12 @@ function saveProfile(){
 // the profile page of one person (artist, supplier or promoter)
 function personView(id){
   const d0 = profile(id); if (!d0) return '<main class="wrap"><div class="empty">This profile doesn’t exist.</div></main>';
-  const d = person(d0), m = PEOPLE_MEDIA[d.id] || {}, me = S.role !== 'promoter' && d.user === S.role, sc = artistScore(d.name);
+  const d = person(d0), m = mediaOf(d), me = d.user === S.role, sc = artistScore(d.name);
   const big = personPhotoBig(d), cover = d.gallery[0] || (m.cover ? unsplash(m.cover, 1400, 460) : big);
-  const isP = d.kind === 'promoter', canAct = S.role === 'promoter';
-  const withYou = EVENTS.filter(e => e.parties.some(p => p.name === d.name)).map(e => ({ name:e.name, date:e.date, past:false }))
+  const isP = d.kind === 'promoter', canAct = S.role === 'promoter' && !me;
+  const theirs = !me && S.role !== 'promoter' && d.user === 'promoter';   // an artist or supplier looks at the promoter
+  const chat = theirs && convosFor(S.role)[0];
+  const withYou = theirs ? myParties(S.role).map(({ e }) => ({ name:e.name, date:e.date, past:false })) : EVENTS.filter(e => e.parties.some(p => p.name === d.name)).map(e => ({ name:e.name, date:e.date, past:false }))
     .concat(PAST_EVENTS.filter(pe => pe.artists.some(a => a.name === d.name)).map(pe => ({ name:pe.name, date:pe.date, past:true })));
   const reviews = REVIEWS[d.name] || [];
   const own = d.user ? settingsOf(d.user) : null;
@@ -2963,7 +3002,7 @@ function personView(id){
     .concat(own && own.showEmail && own.account.email ? [['Email', own.account.email]] : [], own && own.showPhone && own.account.phone ? [['Phone', own.account.phone]] : []);
   const links = LINK_TYPES.filter(([k]) => safeUrl(d.links[k]));
   return `<main class="wrap person-page">
-    <button class="back" data-act="${S.role === 'promoter' ? 'network' : 'home'}">${I.back} ${S.role === 'promoter' ? 'Network' : 'Back'}</button>
+    <button class="back" data-act="${canAct ? 'network' : chat ? 'messages' : 'home'}">${I.back} ${canAct ? 'Network' : chat ? 'Messages' : 'Back'}</button>
     <section class="pp-hero">
       <div class="pp-cover" style="background-image:url('${cover}')"></div>
       <div class="pp-head">
@@ -2975,14 +3014,14 @@ function personView(id){
           : canAct ? `${!isP ? `<button class="btn solid" data-act="event-invite" data-id="${d.id}">Book for an event</button>` : ''}
             <button class="btn ${isP ? 'solid' : 'ghost'}" data-act="message" data-id="${d.id}" ${canReach(d, 'msg') ? '' : 'disabled title="Only accepts messages from their network"'}>Message</button>
             <button class="btn ghost" data-act="call-person" data-id="${d.id}" aria-label="Call" ${canReach(d, 'call') ? '' : 'disabled title="Doesn’t accept calls from you"'}>${I.phone} <span>Call</span></button>
-            ${d.inNetwork ? '' : `<button class="btn ghost" data-act="net-add" data-id="${d.id}">+ Add to network</button>`}` : ''}</div>
+            ${d.inNetwork ? '' : `<button class="btn ghost" data-act="net-add" data-id="${d.id}">+ Add to network</button>`}` : chat ? `<button class="btn solid" data-act="open-convo" data-id="${chat.id}">Message</button>` : ''}</div>
       </div>
     </section>
     <div class="pp-grid">
       <div class="pp-main">
         <section class="card"><h2 class="pp-h">Bio</h2>
           ${d.bio ? `<p class="pp-bio">${esc(d.bio)}</p>` : `<p class="muted">${me ? 'You haven’t written anything about yourself yet.' : 'No description yet.'}</p>`}
-          ${d.tags.length ? `<div class="net-tags pp-tags">${d.tags.map(t => canAct && d.kind === 'artist' && GENRES.includes(t) ? `<button data-act="genre-find" data-id="${esc(t)}" title="Show all artists with this genre">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('')}</div>` : ''}</section>
+          ${d.tags.length ? `<div class="net-tags pp-tags">${d.tags.map(t => canAct && FACETS[d.kind].list.includes(t) ? `<button data-act="genre-find" data-id="${esc(t)}" title="Show everyone with this">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('')}</div>` : ''}</section>
         ${d.gallery.length ? `<section class="card"><h2 class="pp-h">Photos</h2><div class="pp-gallery">${d.gallery.map(src => `<img src="${src}" alt="">`).join('')}</div></section>` : ''}
         ${!isP ? `<section class="card"><h2 class="pp-h">Reviews from promoters</h2>
           ${reviews.length ? reviews.map(x => `<div class="review"><div class="rv-hd">${starsHtml(x.stars,'sm')}<span>${esc(x.by)} · ${esc(x.date)}</span></div>
@@ -2996,7 +3035,7 @@ function personView(id){
         ${canAct && !isP ? `<section class="card"><h2 class="pp-h">Free for your events?</h2>
           ${EVENTS.map(e => { const inEv = e.parties.some(p => p.name === d.name);
             return `<div class="pp-ev pp-av-row"><div><b data-notr>${esc(e.name)}</b><small>${fmtShort(e.date)}</small></div>${inEv ? '<span class="pill ok">Booked with you</span>' : availPill(d.id, e.date, e.endDate)}</div>`; }).join('')}</section>` : ''}
-        ${canAct && withYou.length ? `<section class="card"><h2 class="pp-h">With you</h2>
+        ${(canAct || theirs) && withYou.length ? `<section class="card"><h2 class="pp-h">With you</h2>
           ${withYou.map(x => `<div class="pp-ev"><b data-notr>${esc(x.name)}</b><small>${fmtShort(x.date)} · <span>${x.past ? 'Past' : 'Upcoming'}</span></small></div>`).join('')}</section>` : ''}
         ${canAct ? `<button class="linkbtn pp-block" data-act="${settingsOf('promoter').blocked.includes(d.id) ? 'unblock' : 'block'}" data-id="${d.id}">${settingsOf('promoter').blocked.includes(d.id) ? 'Unblock' : 'Block this person'}</button>` : ''}
       </aside>
@@ -3007,7 +3046,7 @@ function personView(id){
 
 function openProfile(){
   const r = S.role, u = USERS[r], ph = photoOf(r), pid = myProfileId(r);
-  const pr = r === 'promoter' ? null : person(profile(pid));
+  const pr = person(profile(pid)), isP = r === 'promoter';
   S.profDraft = pr ? { gallery: pr.gallery.slice() } : null;
   $('#modal').innerHTML = `<div class="modal-bg" data-act="close-modal">
     <div class="modal prof-modal" role="dialog" aria-modal="true" aria-labelledby="prof-h">
@@ -3022,21 +3061,26 @@ function openProfile(){
       <p class="muted prof-note">A square photo works best. In this demo it’s only saved in this browser.</p>
       ${pr ? `<div class="prof-form">
         <label class="lbl" for="pf-bio">About you</label>
-        <textarea class="field" id="pf-bio" rows="4" maxlength="600" placeholder="${r === 'artist' ? 'Your style, your sets, what makes you special…' : 'What you offer and for which kind of events…'}">${esc(pr.bio)}</textarea>
+        <textarea class="field" id="pf-bio" rows="4" maxlength="600" placeholder="${r === 'artist' ? 'Your style, your sets, what makes you special…' : isP ? 'Which events you organise, for whom, and what makes them special…' : 'What you offer and for which kind of events…'}">${esc(pr.bio)}</textarea>
         ${r === 'artist' ? `<div class="lbl" id="pf-g-l"><span>Genres</span> <small class="muted">(max. 5)</small></div>
         <p class="muted pf-hint">Promoters can filter by these in their network.</p>
         <div class="opts pf-opts" role="group" aria-labelledby="pf-g-l">${GENRES.map(g => `<label class="opt tagopt"><input type="checkbox" name="pf-genre" value="${esc(g)}" ${pr.tags.includes(g) ? 'checked' : ''}><span>${esc(g)}</span></label>`).join('')}</div>
         <div class="lbl" id="pf-a-l">Type of act</div>
-        <div class="opts pf-opts" role="group" aria-labelledby="pf-a-l">${ACT_TYPES.map(g => `<label class="opt tagopt"><input type="checkbox" name="pf-act" value="${esc(g)}" ${pr.tags.includes(g) ? 'checked' : ''}><span>${esc(g)}</span></label>`).join('')}</div>` : ''}
-        <div class="${r === 'artist' ? '' : 'pf-two'}">
-          ${r === 'artist' ? '' : `<div><label class="lbl" for="pf-tags">Services</label>
-            <input class="field" id="pf-tags" value="${esc(pr.tags.join(', '))}" placeholder="e.g. Sound, Light"></div>`}
-          <div><label class="lbl" for="pf-price">Fee</label>
-            <input class="field" id="pf-price" value="${esc(pr.price || '')}" placeholder="e.g. € 800 – 1.200"></div>
-        </div>
+        <div class="opts pf-opts" role="group" aria-labelledby="pf-a-l">${ACT_TYPES.map(g => `<label class="opt tagopt"><input type="checkbox" name="pf-act" value="${esc(g)}" ${pr.tags.includes(g) ? 'checked' : ''}><span>${esc(g)}</span></label>`).join('')}</div>` : isP ? `<div class="lbl" id="pf-t-l">Type of events</div>
+        <p class="muted pf-hint">Other promoters can filter by these in their network.</p>
+        <div class="opts pf-opts" role="group" aria-labelledby="pf-t-l">${EVENT_TYPES.map(g => `<label class="opt tagopt"><input type="checkbox" name="pf-type" value="${esc(g)}" ${pr.tags.includes(g) ? 'checked' : ''}><span>${esc(g)}</span></label>`).join('')}</div>` : `<div class="lbl" id="pf-s-l">Services</div>
+        <p class="muted pf-hint">Promoters can filter by these in their network.</p>
+        <div class="opts pf-opts" role="group" aria-labelledby="pf-s-l">${SERVICES.map(g => `<label class="opt tagopt"><input type="checkbox" name="pf-service" value="${esc(g)}" ${pr.tags.includes(g) ? 'checked' : ''}><span>${esc(g)}</span></label>`).join('')}</div>`}
+        ${isP ? `<div class="pf-two">
+          <div><label class="lbl" for="pf-year">Events per year</label>
+            <input class="field" id="pf-year" value="${esc(pr.perYear || '')}" placeholder="e.g. ~6 events / year"></div>
+          <div><label class="lbl" for="pf-venues">Usual venues</label>
+            <input class="field" id="pf-venues" value="${esc(pr.venues || '')}" placeholder="e.g. Club Kelderman"></div>
+        </div>` : `<label class="lbl" for="pf-price">Fee</label>
+        <input class="field" id="pf-price" value="${esc(pr.price || '')}" placeholder="e.g. € 800 – 1.200">`}
         <label class="lbl">Links</label>
         <div class="pf-links">${LINK_TYPES.map(([k, label]) => `<input class="field" id="pf-${k}" type="url" value="${esc(pr.links[k] || '')}" placeholder="${label} — https://…" aria-label="${label}">`).join('')}</div>
-        <label class="lbl">Photos from your shows <small class="muted">(max. 6)</small></label>
+        <label class="lbl"><span>${isP ? 'Photos from your events' : 'Photos from your shows'}</span> <small class="muted">(max. 6)</small></label>
         <div class="pf-gallery" id="pf-gallery">${galleryEdit()}</div>
       </div>` : ''}
       <div class="prof-foot">
@@ -3134,7 +3178,7 @@ function header(){
   };
   const tab = (screens, act, label, n) => `<button class="${screens.includes(S.screen)?'on':''}" data-act="${act}">${label}${n?`<span class="badge">${n}</span>`:''}</button>`;
   const tabs = S.role === 'promoter'
-    ? tab(['home','event','new-event'],'home','Events') + tab(['network','person'],'network','Network') + tab(['messages'],'messages','Messages', msgUnread('promoter')) + tab(['docs'],'docs','Documents', docsBadge('promoter'))
+    ? tab(['home','event','new-event'],'home','Events') + tab(S.id === MY_PROMOTER.id ? ['network'] : ['network','person'],'network','Network') + tab(['messages'],'messages','Messages', msgUnread('promoter')) + tab(['docs'],'docs','Documents', docsBadge('promoter'))
     : tab(['home','mine'],'home', S.role === 'artist' ? 'My gigs' : 'My jobs') + tab(['messages'],'messages','Messages', msgUnread(S.role)) + tab(['docs'],'docs','Documents', docsBadge(S.role));
   return `<header class="top"><div class="wrap top-in">
     <button class="logo" data-act="to-landing" title="we.TRUSS home"><img class="logo-img" src="${LOGO}" alt="we.TRUSS"></button>
@@ -3144,7 +3188,7 @@ function header(){
       <div class="me-wrap">
         <button class="me" data-act="me-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Your account">${avatar(u.name, 'av ' + S.role, u.initials)}<span class="me-tx"><b>${esc(u.name)}</b><em>${u.label}</em></span></button>
         <div class="me-menu" role="menu" hidden>
-          <button role="menuitem" data-act="${S.role === 'promoter' ? 'profile' : 'view-person'}" data-id="${myProfileId(S.role) || ''}">${I.user}<span>My profile</span></button>
+          <button role="menuitem" data-act="view-person" data-id="${myProfileId(S.role)}">${I.user}<span>My profile</span></button>
           <button role="menuitem" data-act="settings">${I.gear}<span>Settings</span></button>
           <button role="menuitem" data-act="switch">${I.logout}<span>Log out</span></button>
         </div>
@@ -3825,7 +3869,7 @@ function netMatches(d){
   if (tab === 'mine' && !d.inNetwork) return false;
   if (tab === 'find' && d.inNetwork) return false;
   if (f === 'avail' && !(S.netDate && isAvailable(availOn(d.id, S.netDate)))) return false;
-  if (!genreMatch(d)) return false;
+  if (!facetMatch(d)) return false;
   const p = person(d);
   return !q || [d.name, p.sub, d.city, ...p.tags, ...p.tags.map(tr)].join(' ').toLowerCase().includes(q);
 }
@@ -3839,7 +3883,7 @@ function netCard(d){
     <div class="net-row">
       <button class="net-row-main" data-act="view-person" data-id="${d.id}" aria-label="Open profile of ${esc(d.name)}">
         ${avatar(d.name)}
-        <span class="net-row-id"><b>${esc(d.name)}</b><small><span>${kindLabel(d)}</span> · ${(S.netG || []).length && d.kind === 'artist' ? genresOf(d).map(g => `<span>${esc(g)}</span>`).join(', ') : `<span>${esc(person(d).sub)}</span>`}</small></span>
+        <span class="net-row-id"><b>${esc(d.name)}</b><small><span>${kindLabel(d)}</span> · ${(S.netG || []).length && d.kind === S.netF ? facetsOf(d).map(g => `<span>${esc(g)}</span>`).join(', ') : `<span>${esc(person(d).sub)}</span>`}</small></span>
         <span class="net-row-city">${I.pin} ${esc(d.city)}</span>
         <span class="net-row-score">${d.kind === 'promoter' ? '' : sc.count ? `★ <b class="mono">${sc.avg.toFixed(1)}</b>` : '<small>New</small>'}</span>
         <span class="prow-chev">›</span>
@@ -3853,9 +3897,9 @@ function networkView(){
   const f = S.netF || 'all', tab = S.netTab || 'mine';
   const blocked = settingsOf('promoter').blocked;
   const people = DIRECTORY.filter(d => d.onPlatform && !blocked.includes(d.id) && !(d.user && !d.inNetwork && !settingsOf(d.user).discoverable));
-  const picked = S.netG || [], counted = people.filter(genreMatch);   // with a genre picked, the tab numbers count only matches
+  const picked = S.netG || [], counted = people.filter(facetMatch);   // with a filter picked, the tab numbers count only matches
   const nMine = counted.filter(d => d.inNetwork).length, nNew = counted.length - nMine;
-  const genres = GENRES.filter(g => picked.includes(g) || people.some(d => genresOf(d).includes(g)));   // no dead ends
+  const facet = FACETS[f], options = facet ? facet.list.filter(g => picked.includes(g) || people.some(d => d.kind === f && facetsOf(d).includes(g))) : [];   // no dead ends
   const elsewhere = picked.length && (tab === 'mine' ? nNew : nMine);
   const chip = (id, label) => `<button class="fchip ${f===id?'on':''}" data-act="net-filter" data-id="${id}">${label}</button>`;
   const tb = (id, label, n) => `<button class="evt ${tab === id ? 'on' : ''}" data-act="net-tab" data-id="${id}">${label}<span class="evt-n">${n}</span></button>`;
@@ -3867,12 +3911,11 @@ function networkView(){
     <div class="evtabs net-tabs" role="tablist">${tb('mine', 'My network', nMine)}${tb('find', 'Find new people', nNew)}</div>
     <div class="net-tools">
       <input id="net-q" type="search" placeholder="Search by name, genre, service or city…" value="${esc(S.netQ||'')}" autocomplete="off">
-      <div class="fchips">${chip('all','All')}${chip('artist','Artists')}${chip('supplier','Suppliers')}${chip('promoter','Promoters')}
-        <button class="fchip genre-btn ${picked.length ? 'on' : ''}" data-act="genre-toggle" aria-expanded="${!!S.netGOpen}" aria-controls="genre-panel"><span>Genre</span>${picked.length ? ` <span class="mono" data-notr>${picked.length}</span>` : ''} <span class="genre-chev" aria-hidden="true">${S.netGOpen ? '▴' : '▾'}</span></button></div>
+      <div class="fchips">${chip('all','All')}${chip('artist','Artists')}${chip('supplier','Suppliers')}${chip('promoter','Promoters')}</div>
     </div>
-    ${S.netGOpen ? `<div class="genre-panel" id="genre-panel" role="group" aria-label="Genre">
-      ${genres.map(g => `<button class="fchip ${picked.includes(g) ? 'on' : ''}" data-act="net-genre" data-id="${esc(g)}" aria-pressed="${picked.includes(g)}">${esc(g)}</button>`).join('')}
-      ${picked.length ? '<button class="linkbtn" data-act="genre-clear">All genres</button>' : ''}</div>` : ''}
+    ${facet ? `<div class="genre-panel" role="group" aria-label="${facet.label}"><b class="facet-l">${facet.label}</b>
+      <button class="fchip ${picked.length ? '' : 'on'}" data-act="genre-clear" aria-pressed="${!picked.length}">All</button>
+      ${options.map(g => `<button class="fchip ${picked.includes(g) ? 'on' : ''}" data-act="net-genre" data-id="${esc(g)}" aria-pressed="${picked.includes(g)}">${esc(g)}</button>`).join('')}</div>` : ''}
     <div class="net-list">${list.map(netCard).join('')}</div>
     <div class="empty net-empty ${list.some(netMatches)?'hide':''}">${tab === 'mine' ? 'No one in your network matches.' : 'No one new matches your search.'}
       ${elsewhere ? `<div><button class="btn sm solid" data-act="net-tab" data-id="${tab === 'mine' ? 'find' : 'mine'}">${tab === 'mine' ? 'Look in “Find new people”' : 'Look in “My network”'}</button></div>` : ''}</div>
@@ -4195,7 +4238,7 @@ function messagesView(){
       <div class="thread-hd">
         <button class="icon-btn mobile-only" data-act="msg-list" aria-label="All chats" title="All chats">${I.back}</button>
         ${avatar(convoName(active,role))}
-        <div><b data-notr>${role === 'promoter' ? `<button class="linkbtn thread-name" data-act="view-person" data-id="${active.with}">${esc(convoName(active,role))}</button>` : esc(convoName(active,role))}</b><small>${active.typing ? 'typing…' : esc(convoSub(active,role))}</small>
+        <div><b data-notr><button class="linkbtn thread-name" data-act="view-person" data-id="${role === 'promoter' ? active.with : MY_PROMOTER.id}">${esc(convoName(active,role))}</button></b><small>${active.typing ? 'typing…' : esc(convoSub(active,role))}</small>
           ${evs.length ? `<span class="thread-ev"><span>Booked for</span> ${evs.map(e => `<button class="linkbtn" data-notr data-act="${role === 'promoter' ? 'open-event' : 'open-mine'}" data-id="${role === 'promoter' ? e.id : e.parties.find(p => p.name === profile(active.with).name).id}">${esc(e.name)}</button>`).join(', ')}</span>` : ''}</div>
         ${(role === 'promoter' ? canReach(profile(active.with), 'call') : canReachPromoter('call')) ? `<button class="btn sm ghost call-start" data-act="call" data-id="${active.id}" aria-label="Call">${I.phone}<span>Call</span></button>`
           : `<button class="btn sm ghost call-start" disabled title="Doesn’t accept calls from you" aria-label="Call — not possible">${I.phone}<span>Call</span></button>`}
@@ -5260,15 +5303,14 @@ const ACTIONS = {
 
   /* ---- network ---- */
   network(){ S.id = null; go('network'); },
-  'net-filter'(f){ S.netF = f; if (f !== 'artist'){ S.netG = []; S.netGOpen = false; } render(); },
-  'genre-toggle'(){ S.netGOpen = !S.netGOpen; render(); $('.genre-btn').focus({ preventScroll:true }); },
+  'net-filter'(f){ if (f !== S.netF) S.netG = []; S.netF = f; render(); },
   'net-genre'(g){
     const l = S.netG || []; S.netG = l.includes(g) ? l.filter(x => x !== g) : [...l, g];
-    S.netF = 'artist'; render();   // genres only exist for artists
+    render();
     const b = [...document.querySelectorAll('[data-act="net-genre"]')].find(x => x.dataset.id === g); if (b) b.focus({ preventScroll:true });
   },
-  'genre-clear'(){ S.netG = []; render(); $('.genre-btn').focus({ preventScroll:true }); },
-  'genre-find'(g){ S.netG = [g]; S.netF = 'artist'; S.netQ = ''; S.netGOpen = true; go('network'); },
+  'genre-clear'(){ S.netG = []; render(); $('[data-act="genre-clear"]').focus({ preventScroll:true }); },
+  'genre-find'(g){ S.netG = [g]; S.netF = profile(S.id).kind; S.netTab = profile(S.id).inNetwork ? 'mine' : 'find'; S.netQ = ''; go('network'); },
   'net-tab'(t){ S.netTab = t; S.netOpen = null; render(); },
   'view-person'(id){ closeModal(); go('person', id); },
   'me-menu'(id, t){

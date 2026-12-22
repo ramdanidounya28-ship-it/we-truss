@@ -161,7 +161,6 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .guide-ic svg{width:18px;height:18px}
 .guide h3{margin:0 0 4px;font-size:16.5px}
 .guide p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-.guide-more{margin:14px 0 0;color:var(--muted);font-size:13px}
 @media (max-width:760px){ .guide{grid-template-columns:1fr;gap:10px} .guide li{display:flex;gap:14px;padding:14px} .guide-ic{margin:0} }
 .plan-grid{display:grid;gap:16px;width:100%;margin-top:24px;text-align:left}
 .plan-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
@@ -2654,7 +2653,6 @@ const TR_ROWS = [
 ['Tap “Flag a problem” and describe what’s wrong. The promoter sees it right away.','Tik op “Meld een probleem” en beschrijf wat er mis is. De organisator ziet het meteen.','Touchez « Signaler un problème » et décrivez le problème. L’organisateur le voit tout de suite.','Tippe auf „Problem melden“ und beschreibe, was nicht stimmt. Der Veranstalter sieht es sofort.'],
 ['How it works for you','Zo werkt het voor jou','Comment ça marche pour vous','So funktioniert’s für dich'],
 ['Tap a question to see the steps.','Tik op een vraag om de stappen te zien.','Touchez une question pour voir les étapes.','Tippe auf eine Frage, um die Schritte zu sehen.'],
-['You’ll find a longer guide in the app, under Settings → Help.','Een uitgebreidere uitleg vind je in de app, onder Instellingen → Help.','Un guide plus détaillé se trouve dans l’application, sous Paramètres → Aide.','Eine ausführlichere Anleitung findest du in der App unter Einstellungen → Hilfe.'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -3427,7 +3425,6 @@ function plansView(){
     <button class="linkbtn" data-act="to-login">← All roles</button>
     <h1 class="plans-h">How it works for you</h1>
     ${guideSteps(r)}
-    <p class="guide-more">You’ll find a longer guide in the app, under Settings → Help.</p>
     <h2 class="plans-h plans-h2">${title}</h2>
     <p class="tagline">${r === 'promoter' ? 'Everything you need to run your events.' : 'Start for free — no credit card needed. More plans are on the way.'}</p>
     <div class="plan-grid cols-${list.length}">${list.map(card).join('')}</div>

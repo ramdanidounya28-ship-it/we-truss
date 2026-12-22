@@ -2552,10 +2552,17 @@ const TR_ROWS = [
 ['Type of events','Type events','Types d’événements','Art der Events'],
 ['Other promoters can filter by these in their network.','Andere organisatoren kunnen hierop filteren in hun netwerk.','Les autres organisateurs peuvent filtrer par type dans leur réseau.','Andere Veranstalter können in ihrem Netzwerk danach filtern.'],
 ['Events per year','Events per jaar','Événements par an','Events pro Jahr'],
-['Photos from your events','Foto’s van je events','Photos de tes événements','Fotos von deinen Events'],
-['Which events you organise, for whom, and what makes them special…','Welke events je organiseert, voor wie, en wat ze bijzonder maakt…','Quels événements tu organises, pour qui, et ce qui les rend uniques…','Welche Events du machst, für wen, und was sie besonders macht…'],
+['Photos from your events','Foto’s van je events','Photos de vos événements','Fotos von deinen Events'],
+['Which events you organise, for whom, and what makes them special…','Welke events je organiseert, voor wie, en wat ze bijzonder maakt…','Quels événements vous organisez, pour qui, et ce qui les rend uniques…','Welche Events du machst, für wen, und was sie besonders macht…'],
 ['e.g. Club Kelderman','bv. Club Kelderman','ex. Club Kelderman','z. B. Club Kelderman'],
 ['Choose…','Kies…','Choisir…','Auswählen…'],
+['Show my ratings publicly','Mijn beoordelingen openbaar tonen','Afficher mes évaluations publiquement','Meine Bewertungen öffentlich zeigen'],
+['If off, only you can see your stars and reviews. Others see “Ratings private”.','Als dit uit staat, zie alleen jij je sterren en reviews. Anderen zien “Beoordelingen privé”.','Si désactivé, vous seul·e voyez vos étoiles et avis. Les autres voient « Évaluations privées ».','Wenn aus, siehst nur du deine Sterne und Bewertungen. Andere sehen „Bewertungen privat“.'],
+['Ratings private','Beoordelingen privé','Évaluations privées','Bewertungen privat'],
+['Private','Privé','Privé','Privat'],
+['Only you can see your ratings. You can change this in Settings.','Alleen jij ziet je beoordelingen. Je kunt dit wijzigen in Instellingen.','Vous seul·e voyez vos évaluations. Vous pouvez changer cela dans les paramètres.','Nur du siehst deine Bewertungen. Das kannst du in den Einstellungen ändern.'],
+['Keeps their ratings private.','Houdt de beoordelingen privé.','Garde ses évaluations privées.','Hält die eigenen Bewertungen privat.'],
+['★ Rating saved.','★ Beoordeling opgeslagen.','★ Évaluation enregistrée.','★ Bewertung gespeichert.'],
 ['Price to be announced','Prijs volgt','Prix à venir','Preis folgt'],['Start for free','Gratis starten','Commencer gratuitement','Kostenlos starten'],
 ['Demo: you’ll continue as','Demo: je gaat verder als','Démo : vous continuez en tant que','Demo: du machst weiter als'],
 ['Prototype — no real account is created and nothing is charged.','Prototype — er wordt geen echt account aangemaakt en niets aangerekend.','Prototype — aucun vrai compte n’est créé et rien n’est facturé.','Prototyp — es wird kein echtes Konto erstellt und nichts berechnet.'],
@@ -2997,7 +3004,7 @@ function personView(id){
   const chat = theirs && convosFor(S.role)[0];
   const withYou = theirs ? myParties(S.role).map(({ e }) => ({ name:e.name, date:e.date, past:false })) : EVENTS.filter(e => e.parties.some(p => p.name === d.name)).map(e => ({ name:e.name, date:e.date, past:false }))
     .concat(PAST_EVENTS.filter(pe => pe.artists.some(a => a.name === d.name)).map(pe => ({ name:pe.name, date:pe.date, past:true })));
-  const reviews = REVIEWS[d.name] || [];
+  const reviews = sc.hidden ? [] : REVIEWS[d.name] || [], onlyMe = me && !isP && !settingsOf(d.user).showRatings;
   const own = d.user ? settingsOf(d.user) : null;
   const facts = (isP ? [['Events per year', PER_YEAR.includes(d.perYear) ? d.perYear : ''], ['Usual venues', d.venues], ['City', d.city]] : [['Fee', feeOf(d)], ['City', d.city]])
     .concat(own && own.showEmail && own.account.email ? [['Email', own.account.email]] : [], own && own.showPhone && own.account.phone ? [['Phone', own.account.phone]] : []);
@@ -3025,9 +3032,10 @@ function personView(id){
           ${d.tags.length ? `<div class="net-tags pp-tags">${d.tags.map(t => canAct && FACETS[d.kind].list.includes(t) ? `<button data-act="genre-find" data-id="${esc(t)}" title="Show everyone with this">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('')}</div>` : ''}</section>
         ${d.gallery.length ? `<section class="card"><h2 class="pp-h">Photos</h2><div class="pp-gallery">${d.gallery.map(src => `<img src="${src}" alt="">`).join('')}</div></section>` : ''}
         ${!isP ? `<section class="card"><h2 class="pp-h">Reviews from promoters</h2>
+          ${onlyMe ? '<p class="muted">Only you can see your ratings. You can change this in Settings.</p>' : ''}
           ${reviews.length ? reviews.map(x => `<div class="review"><div class="rv-hd">${starsHtml(x.stars,'sm')}<span>${esc(x.by)} · ${esc(x.date)}</span></div>
             ${x.tags.length ? `<div class="rv-tags">${x.tags.map(t => `<span class="${BAD_TAGS.includes(t)?'neg':''}">${esc(t)}</span>`).join('')}</div>` : ''}
-            ${x.note ? `<p>${esc(x.note)}</p>` : ''}</div>`).join('') : '<p class="muted">No reviews yet.</p>'}</section>` : ''}
+            ${x.note ? `<p>${esc(x.note)}</p>` : ''}</div>`).join('') : `<p class="muted">${sc.hidden ? 'Keeps their ratings private.' : 'No reviews yet.'}</p>`}</section>` : ''}
       </div>
       <aside class="pp-side">
         <section class="card"><h2 class="pp-h">Details</h2>
@@ -3128,7 +3136,10 @@ function agreed(p){
 function daysToGo(e){ const n = daysUntil(e.date); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`; }
 
 /* ratings helpers */
+// artists and suppliers decide in Settings whether others see their ratings; they always see their own
+function ratingsHidden(name){ const d = DIRECTORY.find(x => x.name === name); return !!(d && d.user && d.user !== S.role && !settingsOf(d.user).showRatings); }
 function artistScore(name){
+  if (ratingsHidden(name)) return { avg:0, count:0, hidden:true };
   const r = REVIEWS[name] || [];
   if (!r.length) return { avg:0, count:0 };
   return { avg: r.reduce((n,x) => n + x.stars, 0) / r.length, count: r.length };
@@ -3136,6 +3147,7 @@ function artistScore(name){
 function starsHtml(n, cls){ return `<span class="stars ${cls||''}" aria-label="${n} out of 5 stars">${[1,2,3,4,5].map(i => `<i class="${i <= Math.round(n) ? 'on' : ''}">★</i>`).join('')}</span>`; }
 function scoreChip(name){
   const s = artistScore(name);
+  if (s.hidden) return '<span class="score none">Ratings private</span>';
   if (!s.count) return '<span class="score none">No ratings yet</span>';
   return `<span class="score" title="Average of ${s.count} rating${s.count>1?'s':''} from promoters"><b>★ ${s.avg.toFixed(1)}</b> · ${s.count} review${s.count>1?'s':''}</span>`;
 }
@@ -3886,7 +3898,7 @@ function netCard(d){
         ${avatar(d.name)}
         <span class="net-row-id"><b>${esc(d.name)}</b><small><span>${kindLabel(d)}</span> · ${(S.netG || []).length && d.kind === S.netF ? facetsOf(d).map(g => `<span>${esc(g)}</span>`).join(', ') : `<span>${esc(person(d).sub)}</span>`}</small></span>
         <span class="net-row-city">${I.pin} ${esc(d.city)}</span>
-        <span class="net-row-score">${d.kind === 'promoter' ? '' : sc.count ? `★ <b class="mono">${sc.avg.toFixed(1)}</b>` : '<small>New</small>'}</span>
+        <span class="net-row-score">${d.kind === 'promoter' ? '' : sc.count ? `★ <b class="mono">${sc.avg.toFixed(1)}</b>` : sc.hidden ? '<small>Private</small>' : '<small>New</small>'}</span>
         <span class="prow-chev">›</span>
       </button>
       <div class="net-row-act">${main}</div>
@@ -4048,7 +4060,7 @@ const NOTIF_TYPES = [['msg','New message'], ['call','Calls'], ['update','Event u
 const DEMO_EMAIL = { promoter:'jonas@example.com', artist:'noor@example.com', supplier:'pieter@example.com' };
 function defaultSettings(role){
   const notif = {}; NOTIF_TYPES.forEach(([k]) => notif[k] = { push:true });
-  return { msgWho:'all', callWho:'all', profileWho:'all', showPhone:false, showEmail:false, showFee:true, readReceipts:true, lastSeen:true,
+  return { msgWho:'all', callWho:'all', profileWho:'all', showPhone:false, showEmail:false, showFee:true, showRatings:true, readReceipts:true, lastSeen:true,
     discoverable:true, blocked:[], notif, twofa:false, tz:'Europe/Brussels', datefmt:'dmy', currency:'EUR',
     cookies:{ analytics:false, marketing:false }, account:{ email: DEMO_EMAIL[role], phone:'' } };
 }
@@ -4113,6 +4125,7 @@ function settingsView(){
       ${row('Who can call me?', '', seg('callWho', who))}
       ${row('Who can see my profile?', '', seg('profileWho', [['all','Everyone on we.TRUSS'], ['network','Only my network']]))}
       ${!isP ? row('Show my fee on my profile', 'If off, promoters see “On request”.', sw('showFee', st.showFee, 'Show my fee')) : ''}
+      ${!isP ? row('Show my ratings publicly', 'If off, only you can see your stars and reviews. Others see “Ratings private”.', sw('showRatings', st.showRatings, 'Show my ratings publicly')) : ''}
       ${row('Show my email on my profile', '', sw('showEmail', st.showEmail, 'Show my email'))}
       ${row('Show my phone number on my profile', '', sw('showPhone', st.showPhone, 'Show my phone number'))}
       ${row('Read receipts', 'If off, you don’t send or see ✓✓ “Seen”.', sw('readReceipts', st.readReceipts, 'Read receipts'))}
@@ -5498,7 +5511,8 @@ const ACTIONS = {
     closeModal(); render();
     if (S.pastOpen === peId) openPastEvent(peId);
     const s = artistScore(a.name);
-    toast(`★ Rating saved. ${esc(a.name)} now has ★ ${s.avg.toFixed(1)} from ${s.count} review${s.count>1?'s':''}.`, 'ok');
+    if (s.hidden) toast('★ Rating saved.', 'ok');
+    else toast(`★ Rating saved. ${esc(a.name)} now has ★ ${s.avg.toFixed(1)} from ${s.count} review${s.count>1?'s':''}.`, 'ok');
   },
   'close-modal'(){ closeModal(); },
   'submit-problem'(pid){
